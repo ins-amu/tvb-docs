@@ -15,6 +15,7 @@ from pathlib import Path
 from typing import Any
 
 from tvb_phaseplane import ModelSpec, PhasePlaneWidget
+from adex_mean_field_widget import adex_mean_field_equations
 
 
 @dataclass(frozen=True)
@@ -192,6 +193,22 @@ MODEL_CARD_SPECS: dict[str, CardModelConfig] = {
         t_max=200.0,
         x0=0.2,
         y0=0.1,
+    ),
+    "adex_mean_field": CardModelConfig(
+        name="AdExMeanField",
+        tvb_class=None,  # 2D view of a 5-variable model; tested in test_adex_mean_field_widget.py
+        equations=adex_mean_field_equations(),
+        state_vars={"nu_e": (0.0, 200.0), "nu_i": (0.0, 200.0)},
+        params={
+            "nu_ext": (2.0, 0.0, 10.0, 0.1),
+            "W_e": (40.0, 0.0, 500.0, 5.0),  # within the transfer-function fit range
+        },
+        visible_parameters=["nu_ext", "W_e"],
+        dt=0.1,
+        t_max=300.0,
+        x0=20.0,
+        y0=20.0,
+        bounds={"nu_e": (0.0, None), "nu_i": (0.0, None)},
     ),
 }
 

@@ -138,8 +138,8 @@ when you set a value yourself.
 | `g` | 0.01 – 0.4 | 0.2 | fraction of inhibitory neurons |
 | `p_connect_e` | 0.001 – 0.2 | 0.05 | connection probability from excitatory neurons |
 | `p_connect_i` | 0.001 – 0.2 | 0.05 | connection probability from inhibitory neurons |
-| `K_ext_e` | 0 – 10000 | 400 | number of external excitatory inputs per neuron |
-| `K_ext_i` | 0 – 10000 | 0 | number of external inhibitory inputs per neuron |
+| `K_ext_e` | 0 – 10000 | 400 | number of external excitatory synapses per neuron (independent of `p_connect_e`) |
+| `K_ext_i` | 0 – 10000 | 0 | number of external inhibitory synapses per neuron (independent of `p_connect_i`) |
 | `T` | 1 – 20 | 20.0 | coarse-graining time scale (ms) |
 | **Input and noise** | | | |
 | `external_input_ex_ex` | 0 – 0.1 | 0.0 | external excitatory drive to the excitatory population (kHz) |
@@ -156,12 +156,34 @@ when you set a value yourself.
 
 ## Dynamical regimes
 
-```{phaseplane} montbrio_pazo_roxin
+Although the transfer function is derived assuming
+{term}`asynchronous irregular <Asynchronous irregular state>` activity,
+the mean-field model has a broader dynamical repertoire. As the external
+drive increases, the low-rate asynchronous fixed point eventually loses
+stability, and a second fixed point appears close to the maximal firing rate
+set by the refractory period (about 200 Hz), giving a range of
+bistability with hysteresis [@kusch2025]. Spike-frequency adaptation adds a
+slow process: adaptation builds up during high activity and suppresses it,
+which can turn steady activity into slow alternations between up and down
+states. Not all of these regimes respect the model's assumptions: in
+simulations of the corresponding spiking network, the high-rate state is
+synchronous and regular rather than asynchronous irregular, even though the
+mean field still captures its mean firing rate [@kusch2025]. Results in
+these regimes should therefore be interpreted with care.
+
+```{phaseplane} adex_mean_field
 ```
 
+The phase plane shows the fast subsystem: the excitatory and inhibitory
+firing rates (in Hz), with the adaptation current $W_e$ held fixed. Use the
+sliders to vary the external drive $\nu_{\mathrm{ext}}$ and the adaptation
+level $W_e$. At the default settings there are three fixed points: a stable
+low-rate state (about 2.4 Hz), a stable high-rate state close to 193 Hz,
+and a saddle between them. As the drive increases, trajectories starting
+near rest end up in the high-rate state. Increasing $W_e$ lowers the
+low-rate state and lets it persist to higher drive.
 
-Based on the parameter settings, the model dynamics are organized around three fixed points (see the phase-plane above). Depending on the parameter settings, the model exhibits one of the three three regimes: low firing rate stable node (down state), high firing rate unstable focus (up state), and bistability (coexistence of up- and down-state). The regioins in the parameter space spanned by $\eta$ and $J$ are shown in the figure below together with the bifurcation diagrams of $r$ and $V$ wrt aprameter $\eta$. 
+% REVIEW: add bifurcation diagram (drive vs b_e) and fast–slow (nu_e, W_e) figure.
 
-![](figures/montbrio_bifurcation.png)
-
-See [bifurcation](../../user-guide/sweep/bifurcation.md) page for more details on how to perform bifurcation analysis yourself.
+See the [bifurcation analysis](../../user-guide/sweep/bifurcation.md) page
+for how to perform bifurcation analysis yourself.

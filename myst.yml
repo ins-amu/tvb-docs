@@ -8,15 +8,20 @@ project:
   # static widgets in the HTML build (requires Node >= 22 and uv).
   plugins:
     - plugins/glossary-links.mjs
+    - plugins/page-authors.mjs
     - plugins/phaseplane.mjs
     - plugins/py-xref.mjs
     - https://github.com/developmentseed/myst-anywidget-static-export/releases/latest/download/plugin.mjs
     # marimo islands: reactive {marimo} cells in MyST pages (see content/_code/tvbl_docs.py)
     - plugins/marimo-lazy.mjs
+    - plugins/about-theme.mjs
   # Static assets copied verbatim into the built site (basename preserved).
   # The standalone phase-plane widget is embedded via iframe from here.
   static_files:
     - content/_static/phase-plane-standalone.html
+    - _static/the-hillside.jpg
+    - _static/the-goat.jpg
+    - _static/goat.opus
 
 site:
   title: TVB Simulation Documentation

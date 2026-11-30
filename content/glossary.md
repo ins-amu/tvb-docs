@@ -1,12 +1,13 @@
 # Glossary
 
+(search-glossary)=
 [Search glossary terms and definitions](#search-glossary), or browse the entries below. Hover over a green link to preview its definition.
 
 ## A–B
 
 :::{glossary}
 Additive noise
-: Stochastic forcing applied during integration with an amplitude independent of the current state.
+: Noise added during integration with an amplitude independent of the current state.
 
 Adjacency matrix
 : A matrix whose entries indicate or weight edges between pairs of network nodes.
@@ -62,7 +63,7 @@ Brain atlas
 
 :::{glossary}
 Coloured noise
-: Temporally correlated stochastic forcing; TVB generates exponentially correlated noise when `ntau` is positive.
+: Temporally correlated noise; TVB generates exponentially correlated noise when `ntau` is positive.
 
 Conductance-based synapse
 : A synapse whose input changes a membrane conductance, so its current scales with the distance between membrane potential and reversal potential.
@@ -112,7 +113,7 @@ Dynamic functional connectivity
 : Variation in estimated {term}`functional connectivity <Functional connectivity>` over time, often assessed using sliding windows.
 
 Dynamical noise
-: Stochastic forcing $g(\psi_i)\xi_i(t)$ applied during integration; $g$ sets its amplitude and can depend on the node's state.
+: A noise term $g(\psi_i)\xi_i(t)$ applied during integration; $g$ sets its amplitude and can depend on the node's state.
 
 Dynamical system
 : A set of states together with a rule specifying how the state evolves over time.
@@ -186,7 +187,7 @@ Homogeneous connectivity
 : A connectivity rule whose coupling depends on spatial separation and is invariant under translation across the cortical sheet.
 
 History
-: The record of a node's past states over its {term}delay <Delay>, allowing states from previous integration steps to influence neighbouring nodes.
+: The record of a node's past states over its {term}`delay <Delay>`, allowing states from previous integration steps to influence neighbouring nodes.
 
 Hopf bifurcation
 : A {term}`bifurcation <Bifurcation>` in which a fixed point changes stability and a nearby periodic orbit appears or disappears.
@@ -244,8 +245,13 @@ MEG
 Monitor
 : A TVB component that samples, aggregates, or transforms simulation states into outputs.
 
+Mode
+: An index for parallel components of a local model at each node; reduced-set models use several modes to represent population heterogeneity.
+
+  [Building Blocks: Simulator](user-guide/bb-simulator.md)
+
 Multiplicative noise
-: Stochastic forcing applied during integration with an amplitude that depends on the current state.
+: Noise added during integration with an amplitude that depends on the current state.
 
 :::
 
@@ -336,6 +342,9 @@ R-hat
 Reduced model
 : A simplified model that retains selected behaviour while using fewer variables, parameters, or mechanisms.
 
+Reduced-set model
+: A low-dimensional approximation of a heterogeneous neuronal population obtained by projecting its dynamics onto a small set of modes.
+
 Resting state
 : Brain activity without an instructed task. In dynamical-system discussions, the phrase can also refer to a stable baseline regime.
 
@@ -364,6 +373,11 @@ Simulation-based inference
 : Inference that uses simulations to learn about unknown parameters when evaluating the likelihood directly is difficult.
 
   [Inference overview](user-guide/inference.md)
+
+Simulator
+: TVB component that coordinates connectivity, local dynamics, coupling, integration, delayed history, and monitors to generate activity over time.
+
+  [Building Blocks: Simulator](user-guide/bb-simulator.md)
 
 Sparse connectivity
 : A network in which each neuron receives connections from only a small fraction of the others.

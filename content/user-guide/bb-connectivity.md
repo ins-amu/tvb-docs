@@ -198,8 +198,7 @@ causality across scales. It is kept for reference only: TVB 3.0 supersedes it.
 :::
 
 Short-range connections on a cortical surface are treated as instantaneous within one integration step. Their
-influence spreads one step at a time. See [local connectivity
-page](bb-local-connectivity.md) for more information.
+influence spreads one step at a time.
 
 ---
 
@@ -245,7 +244,7 @@ conn.speed = np.array([3.0])          # mm/ms, whole network. This is the defaul
 conn.speed = np.inf                   # effectively no delays
 ```
 
-### 4. Attach it to a simulation
+### 3. Attach it to a simulation
 
 ```python
 from tvb.simulator.lab import coupling, models, integrators, monitors, simulator
@@ -262,6 +261,10 @@ results = sim.run()
 ```
 
 Do not call `configure()` or `set_idelays()` yourself. `Simulator.configure()` does it for you.
+
+## Local connectivity
+
+In addition to the connectome-based connectivity, TVB has provided a way to define high-resolution simulations through local connectivity : zero-delay, surface-based connectivity with nodes derived from a cortical mesh with mapping to a parcellation regions. The weights form sparse matrix with weights computed by translationally invariant geodesic distance dependent kernel on the cortical surface mesh. This functionality is currently superseded by the [hybrid API](hybrid/hybrid-concepts.md).
 
 ---
 

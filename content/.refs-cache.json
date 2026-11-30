@@ -76,6 +76,16 @@
     "title": "Self-entrainment of a population of coupled non-linear oscillators",
     "year": null
   },
+  "10.1007/s10827-017-0668-2": {
+    "authors": [
+      "Chavane",
+      "Chemla",
+      "Destexhe",
+      "Zerlaut"
+    ],
+    "title": "Modeling mesoscopic cortical dynamics using a mean-field model of conductance-based networks of adaptive exponential integrate-and-fire neurons",
+    "year": 2017
+  },
   "10.1007/s10827-022-00811-1": {
     "authors": [
       "Bernard",
@@ -87,6 +97,14 @@
     ],
     "title": "A unified physiological framework of transitions between seizures, sustained ictal activity and depolarization block at the single neuron level",
     "year": 2022
+  },
+  "10.1007/s10827-024-00867-1": {
+    "authors": [
+      "Destexhe",
+      "Tahvili"
+    ],
+    "title": "A mean-field model of gamma-frequency oscillations in networks of excitatory and inhibitory neurons",
+    "year": 2024
   },
   "10.1016/S0006-3495(61)86902-6": {
     "authors": [
@@ -626,6 +644,14 @@
     "title": "Active Subspace Methods in Theory and Practice: Applications to Kriging Surfaces",
     "year": 2014
   },
+  "10.1152/jn.00686.2005": {
+    "authors": [
+      "Brette",
+      "Gerstner"
+    ],
+    "title": "Adaptive Exponential Integrate-and-Fire Model as an Effective Description of Neuronal Activity",
+    "year": 2005
+  },
   "10.1162/neco.2006.18.12.3052": {
     "authors": [
       "Faugeras",
@@ -633,6 +659,24 @@
     ],
     "title": "Bifurcation Analysis of Jansen's Neural Mass Model",
     "year": 2006
+  },
+  "10.1162/neco.2009.02-08-710": {
+    "authors": [
+      "Destexhe",
+      "El Boustani"
+    ],
+    "title": "A Master Equation Formalism for Macroscopic Modeling of Asynchronous Irregular Activity States",
+    "year": 2009
+  },
+  "10.1162/neco_a_01173": {
+    "authors": [
+      "Capone",
+      "Destexhe",
+      "Romagnoni",
+      "di Volo"
+    ],
+    "title": "Biologically Realistic Mean-Field Models of Conductance-Based Networks of Spiking Neurons with Adaptation",
+    "year": 2019
   },
   "10.1162/neco_a_01300": {
     "authors": [
@@ -653,6 +697,16 @@
     ],
     "title": "Inference on the Macroscopic Dynamics of Spiking Neurons",
     "year": 2024
+  },
+  "10.1162/neco_a_01758": {
+    "authors": [
+      "Depannemaecker",
+      "Destexhe",
+      "Jirsa",
+      "Kusch"
+    ],
+    "title": "Dynamics and Bifurcation Structure of a Mean-Field Model of Adaptive Exponential Integrate-and-Fire Networks",
+    "year": 2025
   },
   "10.1214/20-BA1221": {
     "authors": [

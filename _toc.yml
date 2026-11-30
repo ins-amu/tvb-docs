@@ -93,6 +93,7 @@ parts:
           - file: content/howtos/jansen-rit-alpha-network.md
           - file: content/howtos/hopf-whole-brain-model.md
           # add others
+          - file: content/model-zoo/cards/adex-mean-field.md
       - title: Adding a new model
         sections:
           - file: content/model-zoo/new-model-subclass.md

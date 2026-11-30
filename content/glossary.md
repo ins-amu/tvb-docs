@@ -6,6 +6,9 @@
 ## A–B
 
 :::{glossary}
+Adaptation current
+: A slow, hyperpolarising current (e.g. through K⁺ channels) that grows with each spike (or with depolarisation level), reducing a neuron's excitability during sustained firing.
+
 Additive noise
 : Noise added during integration with an amplitude independent of the current state.
 
@@ -19,6 +22,9 @@ Amortised inference
 : Training an estimator once so that the posterior for any new observation is obtained from a single fast evaluation, without retraining.
 
   [Tutorial: simulation-based inference](user-guide/inference/npe-montbrio.md)
+
+Asynchronous irregular state
+: A network regime with irregular interspike intervals and low pairwise spike synchrony, arising from balanced excitation and inhibition, so that spiking is fluctuation-driven.
 
 Attractor
 : A set of states that nearby trajectories approach over time.
@@ -61,6 +67,9 @@ Brain atlas
 :::{glossary}
 Coloured noise
 : Temporally correlated noise; TVB generates exponentially correlated noise when `ntau` is positive.
+
+Conductance-based synapse
+: A synapse whose input changes a membrane conductance, so its current scales with the distance between membrane potential and reversal potential.
 
 Conduction speed
 : The assumed speed of signal propagation along a tract, used with {term}`tract length <Tract length>` to calculate a delay.
@@ -292,6 +301,9 @@ Phase plane
 Phase portrait
 : A visualisation of representative trajectories or flow in {term}`state space <State space>`.
 
+PING
+: Pyramidal–interneuron network gamma: an oscillation in which excitatory cells drive interneurons, whose delayed inhibition briefly silences the excitatory cells.
+
 Posterior
 : The probability distribution of parameters after conditioning on observed data or summaries.
 
@@ -373,6 +385,9 @@ Simulator
 
   [Building Blocks: Simulator](user-guide/bb-simulator.md)
 
+Sparse connectivity
+: A network in which each neuron receives connections from only a small fraction of the others.
+
 Sparse coupling
 : A representation or computation that stores or evaluates only the connections present in the network.
 
@@ -404,6 +419,9 @@ Structural connectivity
 
 Summary statistic
 : A quantity calculated from data or simulations to capture features used in comparison or inference.
+
+Synaptic delay
+: The time between a presynaptic spike and the onset of the postsynaptic response, including axonal conduction and synaptic transmission.
 
 Synaptic time constant
 : A characteristic timescale controlling the rise, decay, or filtering of a synaptic response.

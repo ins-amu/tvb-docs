@@ -6,6 +6,9 @@
 ## A–B
 
 :::{glossary}
+Adaptation current
+: A slow, hyperpolarising current (e.g. through K⁺ channels) that grows with each spike (or with depolarisation level), reducing a neuron's excitability during sustained firing.
+
 Additive noise
 : Noise added during integration with an amplitude independent of the current state.
 
@@ -21,7 +24,7 @@ Amortised inference
   [Tutorial: simulation-based inference](user-guide/inference/npe-montbrio.md)
 
 Asynchronous irregular state
-: A network regime with irregular interspike intervals and low pairwise spike synchrony, typically arising from balanced excitation and inhibition, so that spiking is fluctuation-driven.
+: A network regime with irregular interspike intervals and low pairwise spike synchrony, arising from balanced excitation and inhibition, so that spiking is fluctuation-driven.
 
 Attractor
 : A set of states that nearby trajectories approach over time.
@@ -298,6 +301,9 @@ Phase plane
 Phase portrait
 : A visualisation of representative trajectories or flow in {term}`state space <State space>`.
 
+PING
+: Pyramidal–interneuron network gamma: an oscillation in which excitatory cells drive interneurons, whose delayed inhibition briefly silences the excitatory cells.
+
 Posterior
 : The probability distribution of parameters after conditioning on observed data or summaries.
 
@@ -413,6 +419,9 @@ Structural connectivity
 
 Summary statistic
 : A quantity calculated from data or simulations to capture features used in comparison or inference.
+
+Synaptic delay
+: The time between a presynaptic spike and the onset of the postsynaptic response, including axonal conduction and synaptic transmission.
 
 Synaptic time constant
 : A characteristic timescale controlling the rise, decay, or filtering of a synaptic response.

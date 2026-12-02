@@ -51,8 +51,8 @@ The main components of a TVB simulation are:
 ## Getting help
 
 % REVIEW: link to the Community & contributing page once it exists.
-For help, the user forum and ways to get involved, see Community &
-contributing (TO ADD).
+For help, the user forum and ways to get involved, see [Community &
+contributing](/about-this-site).
 
 ## Citing TVB
 

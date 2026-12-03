@@ -27,7 +27,7 @@ Step-by-step demonstrations walking through fundamental simulation setups:
 
 - **[Simulate Region Jansen-Rit](../demos/simulate_region_jansen_rit.ipynb)** — Simulating the classic Jansen-Rit visual cortex model at the region level.
 - **[Simulate Reduced Wong-Wang](../demos/simulate_reduced_wong_wang.ipynb)** — Simulating the Reduced Wong-Wang model for resting-state dynamics.
-- **[Simulate Hybrid Getting Started](../demos/simulate_hybrid_getting_started.ipynb)** — Getting started with hybrid multiscale modeling in TVB.
+- **[Simulate Mosaic Getting Started](../demos/simulate_mosaic_getting_started.ipynb)** — Getting started with mosaic multiscale modeling in TVB.
 - **[Exploring Longer Time Series](../demos/exploring_longer_time_series.ipynb)** — Managing memory and analyzing long-duration recordings.
 - **[Exploring the BOLD Monitor](../demos/exploring_the_bold_monitor.ipynb)** — Modeling the hemodynamic response function (HRF) to compute fMRI BOLD signals.
 - **[Exploring a Surface Mesh](../demos/exploring_a_surface_mesh.ipynb)** — Working with high-resolution triangular cortical meshes.

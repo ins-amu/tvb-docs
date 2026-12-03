@@ -31,7 +31,7 @@ Two layers consume it:
 | Layer | What it does with the pattern |
 |---|---|
 | Classic `Simulator(stimulus=…)` | calls `configure_time(time)` once, then `stimulus(step)` each step and adds the result to the state-variables selected by `model.stvar` |
-| Hybrid `Stim` (`tvb.simulator.hybrid.stimulus`) | wraps the pattern, `configure(simulation_length)` sets `dt`/`time`, then `get_coupling(step)` adds the (optionally weighted, scaled) value into the target subnetwork's coupling buffer for the cvars you name |
+| Mosaic `Stim` (`tvb.simulator.mosaic.stimulus`) | wraps the pattern, `configure(simulation_length)` sets `dt`/`time`, then `get_coupling(step)` adds the (optionally weighted, scaled) value into the target subnetwork's coupling buffer for the cvars you name |
 
 Consequently, any object implementing the pattern contract can be used as a stimulus —
 which is exactly what makes subclassing work.
@@ -118,13 +118,13 @@ plt.plot(t, stimulus.temporal.evaluate(t))
 plt.xlabel("t (ms)"); plt.ylabel("stimulus"); plt.title("Ramp waveform");
 ```
 
-### Using it in a hybrid simulation
+### Using it in a mosaic simulation
 
-The hybrid layer wraps the pattern with `create_stimulus`, which resolves the
+The mosaic layer wraps the pattern with `create_stimulus`, which resolves the
 target state-variable by **name** and builds the bookkeeping for you:
 
 ```python
-from tvb.simulator.hybrid.stimulus_utils import create_stimulus
+from tvb.simulator.mosaic.stimulus_utils import create_stimulus
 
 stim = create_stimulus(
     target_subnet=cortex,          # your Subnetwork
@@ -239,5 +239,5 @@ buffer in the subclass, mutate it from a monitor callback or between runs, and
   the nullclines and shifts the operating point of a model.
 - [Wilson–Cowan model card](../reference/model-cards/wilson-cowan.md) — parameter
   reference for the model used in the examples above.
-- Source of truth: `tvb.simulator.hybrid.stimulus` / `stimulus_utils` in the
+- Source of truth: `tvb.simulator.mosaic.stimulus` / `stimulus_utils` in the
   tvb-library source, and `tvb.datatypes.patterns` / `tvb.datatypes.equations`.

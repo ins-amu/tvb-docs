@@ -16,10 +16,11 @@ rm -rf \
   "$SRC_ROOT/CMakeInit.txt" \
   "$SRC_ROOT/.skbuild-info.json" \
   "$SRC_ROOT/build" \
+  "$SRC_ROOT/_tvb_gen" \
   "$SRC_ROOT/generated" \
-  "$SRC_ROOT"/tvb/simulator/backend/cpp_hybrid/*.so \
-  "$SRC_ROOT"/tvb/simulator/backend/cpp_hybrid/*.pyd \
-  "$SRC_ROOT"/tvb/simulator/backend/cpp_hybrid/*.dylib
+  "$SRC_ROOT"/tvb/simulator/backend/cpp/*.so \
+  "$SRC_ROOT"/tvb/simulator/backend/cpp/*.pyd \
+  "$SRC_ROOT"/tvb/simulator/backend/cpp/*.dylib
 
 BUILD_PYTHON="$BUILD_PREFIX/bin/python"
 if [ ! -x "$BUILD_PYTHON" ]; then
@@ -27,19 +28,19 @@ if [ ! -x "$BUILD_PYTHON" ]; then
   exit 1
 fi
 
-if [ -n "${TVB_CPP_PREGENERATED_DIR:-}" ] && [ -f "$TVB_CPP_PREGENERATED_DIR/models_gen.cpp" ]; then
+if [ -n "${TVB_CPP_PREGENERATED_DIR:-}" ] && [ -f "$TVB_CPP_PREGENERATED_DIR/models_manifest.json" ]; then
   GEN_DIR="$TVB_CPP_PREGENERATED_DIR"
   echo "Using pre-generated dfuns from $GEN_DIR"
 else
   GEN_DIR="$SRC_DIR/generated"
   mkdir -p "$GEN_DIR"
   PYTHONPATH="$SRC_ROOT${PYTHONPATH:+:$PYTHONPATH}" \
-    "$BUILD_PYTHON" "$SRC_ROOT/tvb/simulator/backend/cpp_hybrid/dfungen.py" \
-    --emit "$GEN_DIR/models_gen.cpp" \
-    --meta "$GEN_DIR/models_gen.json" \
-    --entry-name cph_builtin_dfun \
+    "$BUILD_PYTHON" "$SRC_ROOT/tvb/simulator/backend/cpp/dfungen.py" \
     --strict \
-    --only-supported
+    --only-supported \
+    --hermetic \
+    --entry-name tvb_builtin_dfun \
+    --out-dir "$GEN_DIR"
 fi
 
 NANOBIND_DIR="$("$BUILD_PYTHON" -c 'import nanobind; print(nanobind.cmake_dir())')"
@@ -77,6 +78,7 @@ emcmake cmake \
   -DCMAKE_BUILD_TYPE=Release \
   -DCMAKE_FIND_ROOT_PATH_MODE_PACKAGE=BOTH \
   -DCMAKE_USER_MAKE_RULES_OVERRIDE_CXX="$CMAKE_RULES_OVERRIDE" \
+  -DCMAKE_MODULE_LINKER_FLAGS="-sEXPORTED_FUNCTIONS=_PyInit__cpp" \
   -DTVB_CPP_BUILD_EXTENSION=ON \
   -DTVB_CPP_GENERATE_MODELS=ON \
   -DTVB_CPP_PREGENERATED_DIR="$GEN_DIR" \
@@ -89,30 +91,49 @@ emcmake cmake \
 command cmake --build "$BUILD_DIR" --parallel "${CPU_COUNT:-4}"
 command cmake --install "$BUILD_DIR" --prefix "$STAGE_DIR"
 
-SO_PATH="$(find "$STAGE_DIR" -type f -name '_cpp_hybrid*.so' | head -n 1)"
+SO_PATH="$(find "$STAGE_DIR" -type f -name '_cpp*.so' | head -n 1)"
 if [ -z "$SO_PATH" ]; then
-  echo "Built _cpp_hybrid*.so not found under $STAGE_DIR" >&2
+  echo "Built _cpp*.so not found under $STAGE_DIR" >&2
   exit 1
 fi
+"$BUILD_PREFIX/bin/node" -e '
+  const fs = require("fs");
+  const bytes = fs.readFileSync(process.argv[1]);
+  if (bytes.length < 100000) {
+    throw new Error("Unexpectedly small WASM side module (" + bytes.length + " bytes); check EXPORTED_FUNCTIONS");
+  }
+  if (!WebAssembly.validate(bytes)) {
+    throw new Error("Invalid WebAssembly binary: " + process.argv[1]);
+  }
+  const mod = new WebAssembly.Module(bytes);
+  if (WebAssembly.Module.customSections(mod, "dylink.0").length !== 1) {
+    throw new Error("Missing dylink.0 side-module section");
+  }
+  const exps = WebAssembly.Module.exports(mod).map(e => e.name);
+  if (!exps.includes("PyInit__cpp")) {
+    throw new Error("PyInit__cpp missing from WASM exports: " + exps.join(", "));
+  }
+  console.log("Verified WASM _cpp side module:", bytes.length, "bytes, exports:", exps);
+' "$SO_PATH"
 SO_NAME="$(basename "$SO_PATH")"
 
-DEST_PKG="$TARGET_SP/tvb/simulator/backend/cpp_hybrid"
+DEST_PKG="$TARGET_SP/tvb/simulator/backend/cpp"
 mkdir -p "$DEST_PKG"
 install -m 755 "$SO_PATH" "$DEST_PKG/$SO_NAME"
 
-DIST_INFO_NAME="tvb_cpp_hybrid-${PKG_VERSION}.dist-info"
+DIST_INFO_NAME="tvb_cpp-${PKG_VERSION}.dist-info"
 DIST_INFO="$TARGET_SP/$DIST_INFO_NAME"
 mkdir -p "$DIST_INFO"
 cat > "$DIST_INFO/METADATA" <<EOF
 Metadata-Version: 2.1
-Name: tvb-cpp-hybrid
+Name: tvb-cpp
 Version: ${PKG_VERSION}
-Summary: Prebuilt WebAssembly C++ hybrid simulator extension (_cpp_hybrid) for tvb-library
+Summary: Prebuilt WebAssembly C++ simulator extension (_cpp) for tvb-library
 License: GPL-3.0-or-later
 EOF
 printf 'conda\n' > "$DIST_INFO/INSTALLER"
 
-"$BUILD_PYTHON" - "$TARGET_SP" "$DIST_INFO_NAME" "tvb/simulator/backend/cpp_hybrid/$SO_NAME" <<'PY'
+"$BUILD_PYTHON" - "$TARGET_SP" "$DIST_INFO_NAME" "tvb/simulator/backend/cpp/$SO_NAME" <<'PY'
 import base64
 import hashlib
 import os

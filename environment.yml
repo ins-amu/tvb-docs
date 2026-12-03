@@ -53,12 +53,12 @@ dependencies:
     - corner
     - pooch
     # tvb-library is pure Python but PyPI's latest release (2.10.0) predates
-    # the numba/hybrid backends.  Install it from the monorepo instead; pip
+    # the C++/mosaic backends.  Install it from the monorepo instead; pip
     # supports a git ref (branch, tag or commit) plus a subdirectory.
     # Pin the ref to a commit for reproducible deploys, e.g.
     #   git ls-remote https://github.com/the-virtual-brain/tvb-root.git refs/heads/master
     # and append @<sha> before the "#".
-    - "tvb-library @ git+https://github.com/the-virtual-brain/tvb-root.git@8241da2b95eb28f1b6224e6e1fe38bbf10231e1d#subdirectory=tvb_library"
+    - "tvb-library @ git+https://github.com/the-virtual-brain/tvb-root.git@c275c225d12fccddf14581e368e52ea7722ea4d0#subdirectory=tvb_library"
     - tvb-data
     # the demos use %matplotlib widget
     - ipympl

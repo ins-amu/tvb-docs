@@ -14,7 +14,7 @@ TVB provides a wide collection of demonstration notebooks that illustrate how to
 
 Most domain-specific demonstration notebooks have been organized into the four [Diátaxis](https://diataxis.fr) documentation quadrants:
 
-- **[Tutorials](../tutorials/index.md)**: Guided walkthroughs including regional simulation with Jansen-Rit and Reduced Wong-Wang, hybrid modeling, surface mesh exploration, and structural lesion studies.
+- **[Tutorials](../tutorials/index.md)**: Guided walkthroughs including regional simulation with Jansen-Rit and Reduced Wong-Wang, mosaic modeling, surface mesh exploration, and structural lesion studies.
 - **[How-to guides](../howtos/index.md)**: Practical task recipes for connectivity manipulation, stimuli definition, forward models (EEG, MEG, SEEG), HPC/GPU backends, RateML DSL, and framework REST APIs.
 - **[Reference](../reference/index.md)**: Detailed model cards and interactive explorers for model phase planes, power spectra, and state variables.
 - **[Explanation](../explanation/index.md)**: Deep dives into numerical integrators, resting-state dynamics in epilepsy, mouse brain simulations, and reproductions of published papers.

@@ -186,9 +186,6 @@ History
 Hopf bifurcation
 : A {term}`bifurcation <Bifurcation>` in which a fixed point changes stability and a nearby periodic orbit appears or disappears.
 
-Hybrid simulation
-: A TVB simulation that combines different local models within one coupled network.
-
 :::
 
 ## I–M
@@ -243,6 +240,11 @@ Mode
 : An index for parallel components of a local model at each node; reduced-set models use several modes to represent population heterogeneity.
 
   [Building Blocks: Simulator](user-guide/bb-simulator.md)
+
+Mosaic simulation
+: A TVB simulation that combines different local models, integration steps, or coupling pathways within one coupled network via `tvb.simulator.mosaic`.
+
+  [Mosaic Simulation](user-guide/mosaic/mosaic-concepts.md)
 
 Multiplicative noise
 : Noise added during integration with an amplitude that depends on the current state.

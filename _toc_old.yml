@@ -9,7 +9,7 @@
         sections:
           - file: content/demos/simulate_region_jansen_rit.ipynb
           - file: content/demos/simulate_reduced_wong_wang.ipynb
-          - file: content/demos/simulate_hybrid_getting_started.ipynb
+          - file: content/demos/simulate_mosaic_getting_started.ipynb
           - file: content/demos/exploring_longer_time_series.ipynb
           - file: content/demos/exploring_the_bold_monitor.ipynb
           - file: content/demos/exploring_a_surface_mesh.ipynb
@@ -39,14 +39,16 @@
           - file: content/demos/analyze_region_corrcoef.ipynb
           - file: content/demos/analyze_power_spectra.ipynb
           - file: content/demos/display_source_sensor_geometry.ipynb
-      - title: Backends, Hybrid & HPC
+      - title: Backends, Mosaic & HPC
         sections:
           - file: content/demos/using_backends.ipynb
-          - file: content/demos/simulate_hybrid_parameter_sweeps.ipynb
-          - file: content/demos/simulate_hybrid_stimuli_and_advanced.ipynb
-          - file: content/demos/simulate_hybrid_stochastic_and_bold.ipynb
-          - file: content/demos/simulate_hybrid_multi_dt.ipynb
-          - file: content/demos/cpp_hybrid_sweep.ipynb
+          - file: content/demos/simulate_mosaic_parameter_sweeps.ipynb
+          - file: content/demos/simulate_mosaic_stimuli_and_advanced.ipynb
+          - file: content/demos/simulate_mosaic_stochastic_and_bold.ipynb
+          - file: content/demos/simulate_mosaic_multi_dt.ipynb
+          - file: content/demos/cpp_sweep.ipynb
+          - file: content/demos/cpp_balloon_windkessel.ipynb
+          - file: content/demos/cpp_multirate_bw_sweep.ipynb
           - file: content/demos/gpu_parallel_parameter_sweeps.ipynb
           - file: content/demos/model_generation_using_dsl.ipynb
           - file: content/demos/RateML_Python_TVB.ipynb

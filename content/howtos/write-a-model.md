@@ -278,7 +278,7 @@ what it looks like:
   simply ignore it; `AdaptRate` adds $\lambda x$ so you can see the difference.
 
 **`stvar`** is the sibling hook for input rather than output: it names the state variables
-that a stimulus is added to (`Simulator(stimulus=…)` and the hybrid `Stim` layer both
+that a stimulus is added to (`Simulator(stimulus=…)` and the mosaic `Stim` layer both
 resolve variables by name). See
 [Write a custom stimulus](../howtos/custom-stimulus.md) for that side of the API.
 

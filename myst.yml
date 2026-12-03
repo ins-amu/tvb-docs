@@ -66,5 +66,5 @@ site:
     - title: Glossary
       url: /glossary
     - title: Launch Lab
-      url: /lite/lab/index.html
+      url: https://ins-amu.github.io/tvb-docs/lite/lab/index.html
 

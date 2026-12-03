@@ -99,6 +99,10 @@ parts:
           - file: content/model-zoo/new-model-testing.md
           - file: content/model-zoo/new-model-notebook-phaseplane.md
 
+  - caption: Tutorials and Applications
+    chapters:
+      - file: content/tutorials/tut-index.md
+    
   - caption: Reference
     chapters:
       - file: content/reference/api/index.md

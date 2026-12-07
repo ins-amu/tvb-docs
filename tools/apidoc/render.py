@@ -705,6 +705,7 @@ def write_merged_myst_config(repo_root: Path, pkg: LoadedPackage, out_config: Pa
 
     walk_toc(myst_toc[1:])
     nav_file_map = {
+        "API reference": "content/reference/api/index.md",
         "Tutorials": "content/tutorials/index.md",
         "How-to guides": "content/howtos/index.md",
         "Reference": "content/reference/index.md",

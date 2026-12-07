@@ -57,14 +57,16 @@ site:
   nav:
     - title: Getting started
       url: /what-is-tvb
-    - title: API reference
-      url: /index-1
+    - title: User guide
+      url: /mathematical-framework
     - title: Model zoo
       url: /intro
     - title: Tutorials
       url: /tut-index
+    - title: API reference
+      url: /index-1
     - title: Glossary
       url: /glossary
     - title: Launch Lab
-      url: https://ins-amu.github.io/tvb-docs/lite/lab/index.html
+      url: /lite/lab/index.html
 

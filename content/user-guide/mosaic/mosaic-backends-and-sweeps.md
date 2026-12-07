@@ -18,17 +18,17 @@ Use the decision diagram and capability matrix below to choose the optimal execu
 
 ```{mermaid}
 flowchart TD
-    Start["What is your task?"] --> ClassicAuto["Classic single-model Simulator<br/>(automatic C++ w/ Python fallback)"]
-    ClassicAuto --> ClassicSim["Simulator(..., backend='auto' | 'cpp')<br/>scientific_profile='classic_compat'"]
+    Start["What is your task?"] --> ClassicAuto["Classic single-model<br/>auto C++ / Python"]
+    ClassicAuto --> ClassicSim["Simulator(..., backend='auto')<br/>classic_compat profile"]
 
-    Start --> Prototyping["Exact float64 Python reference<br/>or uniform-dt prototyping"]
-    Prototyping --> PythonRef["Mosaic Simulator(..., backend='python')"]
+    Start --> Prototyping["Exact float64 Python<br/>uniform-dt prototyping"]
+    Prototyping --> PythonRef["Mosaic Simulator<br/>backend='python'"]
 
-    Start --> SingleCpp["Fast mosaic run, multi-dt, or<br/>BalloonWindkessel / Bold / EEG"]
-    SingleCpp --> CppSingle["Mosaic Simulator(..., backend='cpp')<br/>or CppBackend().compile(ns).run(...)"]
+    Start --> SingleCpp["Fast mosaic, multi-dt,<br/>BOLD / EEG / BW"]
+    SingleCpp --> CppSingle["Mosaic Simulator<br/>backend='cpp'"]
 
-    Start --> FastSweep["Fast parameter sweeps<br/>(coupling, model, stimulus, BW, features)"]
-    FastSweep --> CppSimd["C++ SIMD sweep (SweepRunner)<br/>CppBackend.sweep / notebook.sweep"]
+    Start --> FastSweep["Fast parameter sweeps<br/>coupling / model / BW"]
+    FastSweep --> CppSimd["C++ SIMD SweepRunner<br/>CppBackend.sweep"]
 ```
 
 ### Capability Matrix

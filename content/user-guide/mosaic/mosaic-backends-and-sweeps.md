@@ -105,4 +105,5 @@ When brain regions evolve on disparate timescales, the multirate extension allow
 
 - Review the [Conceptual model](mosaic-concepts.md) for architectural foundations.
 - Consult [API contracts and common pitfalls](mosaic-contracts.md) for debugging tips.
+- Explore excitability, local coupling, and three long-range connections on a 128-site ring, with activity maps and sweep timings, in [A sparse 1D field](mosaic-1d-field.ipynb).
 - Explore hands-on examples in [Hands-on tutorials](mosaic-tutorials.md), or open the standalone demo notebooks in JupyterLite Lab ([C++ SIMD sweeps](/lite/lab/index.html?path=demos/cpp_sweep.ipynb), [C++ Balloon–Windkessel BOLD](/lite/lab/index.html?path=demos/cpp_balloon_windkessel.ipynb), [Multirate BW sweeps](/lite/lab/index.html?path=demos/cpp_multirate_bw_sweep.ipynb), [Multirate stepping](/lite/lab/index.html?path=demos/simulate_mosaic_multi_dt.ipynb)).

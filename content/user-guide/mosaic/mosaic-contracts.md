@@ -6,7 +6,7 @@ bibliography:
 
 # API Contracts & Common Pitfalls
 
-The TVB Hybrid Simulator decouples subnetworks and projections so you can compose heterogeneous local models, integration schemes, and pathway-specific couplings. Because several conventions differ subtly from classic single-model TVB, this page surfaces the six essential contracts up front to prevent silent bugs.
+The TVB Mosaic Simulator (`tvb.simulator.mosaic`) decouples subnetworks and projections so you can compose heterogeneous local models, integration schemes, and pathway-specific couplings. Because several conventions differ subtly from classic single-model TVB, this page surfaces the essential contracts up front to prevent silent bugs.
 
 ---
 
@@ -33,7 +33,7 @@ When projecting from a 68-node cortex to an 8-node thalamus, the inter-projectio
 ```python
 import numpy as np
 import scipy.sparse as sp
-from tvb.simulator.hybrid.projection_utils import extract_connectivity_subset
+from tvb.simulator.mosaic.projection_utils import extract_connectivity_subset
 
 # Extracts weights and lengths of shape (n_target, n_source)
 weights, lengths = extract_connectivity_subset(
@@ -174,7 +174,7 @@ t_ctx, y_ctx = cortex.monitors[0].to_arrays()
 ```
 
 :::{note} Numerical precision across paths
-Python state integration and global `Simulator` monitors run in `float64`, whereas projection history buffers, per-subnetwork `Recorder` accumulators, and compiled Numba / C++ / CUDA kernels operate in `float32`.
+Python state integration (`backend="python"`) and global `Simulator` monitors run in `float64`, whereas projection history buffers, per-subnetwork `Recorder` accumulators, and compiled C++ (`backend="cpp"`) inner loops operate primarily in `float32` (with `float64` accumulators for time axes and numerically sensitive monitors/models such as `BalloonWindkessel` and `KIonEx`).
 :::
 
 ---
@@ -212,6 +212,6 @@ subnet.add_stimulus(
 
 ## Next Steps
 
-- Review the [Conceptual model](hybrid-concepts.md) for architecture and ownership seams.
-- Compare runtimes in [Backends and parameter sweeps](hybrid-backends-and-sweeps.md).
-- Run complete examples in [Hands-on tutorials](hybrid-tutorials.md).
+- Review the [Conceptual model](mosaic-concepts.md) for architecture and ownership seams.
+- Compare runtimes in [Backends and parameter sweeps](mosaic-backends-and-sweeps.md).
+- Run complete examples in [Hands-on tutorials](mosaic-tutorials.md).

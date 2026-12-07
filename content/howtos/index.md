@@ -41,14 +41,18 @@ Recipes for computing neuroimaging projections and post-processing signals:
 - **[Analyze Power Spectra](../demos/analyze_power_spectra.ipynb)** — Spectral analysis (FFT, Welch, spectrograms) of simulated time series.
 - **[Display Source Sensor Geometry](../demos/display_source_sensor_geometry.ipynb)** — Visualizing sensors, lead fields, and anatomical source spaces.
 
-## Backends, Hybrid & HPC
+## Backends, Mosaic & HPC
 
-Recipes for high-performance computing, GPU acceleration, and hybrid co-simulation:
+Recipes for high-performance computing, GPU acceleration, and mosaic co-simulation:
 
-- **[Using Backends](../demos/using_backends.ipynb)** — Switching between computational backends (NumPy, Numba, SciPy) for simulation execution.
-- **[Simulate Hybrid Parameter Sweeps](../demos/simulate_hybrid_parameter_sweeps.ipynb)** — Automated parameter explorations across hybrid model configurations.
-- **[Simulate Hybrid Stimuli & Advanced](../demos/simulate_hybrid_stimuli_and_advanced.ipynb)** — Complex stimulation paradigms in multiscale hybrid architectures.
-- **[Simulate Hybrid Stochastic & BOLD](../demos/simulate_hybrid_stochastic_and_bold.ipynb)** — Stochastic multiscale integration coupled with hemodynamic monitor pipelines.
+- **[Using Backends](../demos/using_backends.ipynb)** — Switching between computational backends (NumPy, Numba, C++) for simulation execution.
+- **[Simulate Mosaic Parameter Sweeps](../demos/simulate_mosaic_parameter_sweeps.ipynb)** — Automated parameter explorations across mosaic model configurations.
+- **[Simulate Mosaic Stimuli & Advanced](../demos/simulate_mosaic_stimuli_and_advanced.ipynb)** — Complex stimulation paradigms in multiscale mosaic architectures.
+- **[Simulate Mosaic Stochastic & BOLD](../demos/simulate_mosaic_stochastic_and_bold.ipynb)** — Stochastic multiscale integration coupled with hemodynamic monitor pipelines.
+- **[Simulate Mosaic Multi-dt](../demos/simulate_mosaic_multi_dt.ipynb)** — Integer-multiple multirate stepping across subnetworks.
+- **[C++ SIMD Parameter Sweeps](../demos/cpp_sweep.ipynb)** — Multithreaded SIMD parameter sweeps with `tvb.simulator.backend.cpp`.
+- **[C++ Balloon–Windkessel BOLD](../demos/cpp_balloon_windkessel.ipynb)** — Fractional BOLD change with the `BalloonWindkessel` monitor on the C++ backend.
+- **[C++ Multi-Rate Balloon–Windkessel Sweeps](../demos/cpp_multirate_bw_sweep.ipynb)** — Mixed neural clocks and SIMD sweeps with global and local Balloon–Windkessel monitors.
 - **[GPU Parallel Parameter Sweeps](../demos/gpu_parallel_parameter_sweeps.ipynb)** — Massively parallel sweeps across parameter spaces utilizing GPU acceleration.
 - **[Model Generation using DSL](../demos/model_generation_using_dsl.ipynb)** — Defining neural mass models using TVB's domain-specific language (DSL).
 - **[RateML Python TVB](../demos/RateML_Python_TVB.ipynb)** — Generating efficient Python code from RateML model specifications.

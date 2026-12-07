@@ -1,7 +1,7 @@
 # %% [markdown]
-# # TVB Hybrid Simulation — External Stimulation, Per-Subnetwork Monitors, and Advanced Features
+# # TVB Mosaic Simulation — External Stimulation, Per-Subnetwork Monitors, and Advanced Features
 #
-# Building on `simulate_hybrid_getting_started.ipynb` (subnetworks,
+# Building on `simulate_mosaic_getting_started.ipynb` (subnetworks,
 # `InterProjection`, `NetworkSet`, and `Simulator`), this notebook covers four
 # advanced topics:
 #
@@ -17,7 +17,7 @@
 #    connectivity to create anatomically informed projections between cortex and
 #    thalamus, and seeding the random-number generator for exact reproducibility.
 #
-# By the end of this notebook you will be able to build a complete hybrid
+# By the end of this notebook you will be able to build a complete mosaic
 # simulation workflow from stimulus design through output alignment and
 # reproducible analysis.
 
@@ -29,7 +29,7 @@ import matplotlib.pyplot as plt
 from tvb.datatypes.connectivity import Connectivity
 from tvb.datatypes import patterns, equations
 from tvb.simulator import models, integrators, monitors
-from tvb.simulator.hybrid import (
+from tvb.simulator.mosaic import (
     Subnetwork,
     NetworkSet,
     Simulator,
@@ -746,7 +746,7 @@ plt.show()
 # ---
 # ## Summary
 #
-# This notebook demonstrated the full advanced feature set of the TVB Hybrid
+# This notebook demonstrated the full advanced feature set of the TVB Mosaic
 # Simulation API:
 #
 # | Topic | Key API |
@@ -778,8 +778,8 @@ plt.show()
 # - [TVB Documentation](https://docs.thevirtualbrain.org)
 # - [TVB Scientific Publications](https://www.thevirtualbrain.org/tvb/zwei/neuroscience-publications)
 # - Companion notebooks in this series:
-#   `simulate_hybrid_getting_started.ipynb`,
-#   `simulate_hybrid_stochastic_and_bold.ipynb`,
-#   `simulate_hybrid_parameter_sweeps.ipynb`,
-#   `cpp_hybrid_sweep.ipynb`,
-#   `simulate_hybrid_multi_dt.ipynb`
+#   `simulate_mosaic_getting_started.ipynb`,
+#   `simulate_mosaic_stochastic_and_bold.ipynb`,
+#   `simulate_mosaic_parameter_sweeps.ipynb`,
+#   `cpp_sweep.ipynb`,
+#   `simulate_mosaic_multi_dt.ipynb`

@@ -41,8 +41,7 @@ jobs:
       - name: Install uv
         uses: astral-sh/setup-uv@v5
         with:
-          # tvb-library compiles _cpp_hybrid with -march=native; caching wheels
-          # across heterogeneous x86-64 runners causes SIGILL on older CPUs.
+          # Avoid sharing cached uv wheels across heterogeneous x86-64 runners.
           enable-cache: false
 
       - name: Install pinned dependencies
@@ -136,7 +135,7 @@ jobs:
             -c microsoft \
             -m wasm-tests/recipes/variant.yaml
 
-      - name: Build the tvb-cpp-hybrid wasm package
+      - name: Build the tvb-cpp wasm package
         if: steps.cache-lite.outputs.cache-hit != 'true' && steps.cache-wasm.outputs.cache-hit != 'true'
         shell: bash -l {0}
         env:
@@ -145,7 +144,7 @@ jobs:
         run: |
           mkdir -p "$GITHUB_WORKSPACE/local-channel"
           rattler-build build \
-            --recipe wasm-tests/recipes/tvb-cpp-hybrid \
+            --recipe wasm-tests/recipes/tvb-cpp \
             --target-platform emscripten-wasm32 \
             --test skip \
             --output-dir "$GITHUB_WORKSPACE/local-channel" \
@@ -155,7 +154,7 @@ jobs:
             -c microsoft \
             -m wasm-tests/recipes/variant.yaml
 
-      - name: Add tvb-gdist and tvb-cpp-hybrid to the kernel environment
+      - name: Add tvb-gdist and tvb-cpp to the kernel environment
         if: steps.cache-lite.outputs.cache-hit != 'true'
         shell: bash -l {0}
         run: |
@@ -174,7 +173,7 @@ jobs:
               out.append(line)
               if line.strip() == "dependencies:":
                   out.append("  - tvb-gdist")
-                  out.append("  - tvb-cpp-hybrid")
+                  out.append("  - tvb-cpp")
           Path("environment.ci.yml").write_text("\n".join(out) + "\n")
           PY
 

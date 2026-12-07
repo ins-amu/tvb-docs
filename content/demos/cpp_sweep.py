@@ -13,10 +13,10 @@
 # ---
 
 # %% [markdown]
-# # Multithreaded SIMD parameter sweeps with the C++ hybrid backend
+# # Multithreaded SIMD parameter sweeps with the C++ backend
 #
-# This notebook shows how to use the SIMD-enabled C++ hybrid backend for
-# parameter sweeps on an arbitrarily complex hybrid network (multi-subnet,
+# This notebook shows how to use the SIMD-enabled C++ backend for
+# parameter sweeps on an arbitrarily complex mosaic network (multi-subnet,
 # multi-mode, arbitrary model params, projection scaling), and how to compute
 # data features on the monitor output for each sweep member.
 #
@@ -28,18 +28,18 @@ import numpy as np
 from scipy import sparse
 import matplotlib.pyplot as plt
 
-from tvb.simulator.backend.cpp_hybrid import notebook as nb
+from tvb.simulator.backend.cpp import notebook as nb
 
-from tvb.simulator.hybrid.network import NetworkSet
-from tvb.simulator.hybrid.subnetwork import Subnetwork
-from tvb.simulator.hybrid.coupling import Linear
-from tvb.simulator.hybrid.inter_projection import InterProjection
+from tvb.simulator.mosaic.network import NetworkSet
+from tvb.simulator.mosaic.subnetwork import Subnetwork
+from tvb.simulator.mosaic.coupling import Linear
+from tvb.simulator.mosaic.inter_projection import InterProjection
 from tvb.simulator.models.infinite_theta import MontbrioPazoRoxin
 from tvb.simulator.integrators import HeunDeterministic
 
 # %% [markdown]
 # ## 1. Build a network (here: two coupled MPR subnetworks)
-# Any hybrid `NetworkSet` works — subnets, modes, model params, projections.
+# Any mosaic `NetworkSet` works — subnets, modes, model params, projections.
 
 # %%
 def subnet(name, n, dt=0.1):
@@ -115,7 +115,7 @@ plt.xlabel('coupling_scale'); plt.legend(); plt.show()
 # array (time first), e.g. a single-channel monitor output.
 
 # %%
-from tvb.simulator.backend.cpp_hybrid import features as feat
+from tvb.simulator.backend.cpp import features as feat
 ts = np.random.default_rng(0).standard_normal((500, 8))   # 500 samples, 8 nodes
 print('feature table shape (nodes x features):',
       feat.feature_table(ts, fs=10.0).shape)

@@ -1,10 +1,9 @@
 name: xeus-kernel
 channels:
   # NOTE: emscripten-forge-4x MUST come before emscripten-forge-dev.
-  # numba/llvmlite only exist on 4x (emscripten-abi 4.x), while dev is the
-  # emscripten 3.1.73 channel -- dev-first would silently mix both ABIs and
-  # hand us a broken kernel env (solver happily picks python from 4x and
-  # matplotlib from dev).
+  # The tvb-cpp and tvb-gdist WASM packages target emscripten-abi 4.x on 4x,
+  # while dev uses the older emscripten 3.1.73 ABI -- dev-first would mix both
+  # ABIs and produce a broken kernel environment.
   - https://repo.prefix.dev/emscripten-forge-4x
   - https://repo.prefix.dev/emscripten-forge-dev
   - https://repo.prefix.dev/conda-forge
@@ -23,9 +22,7 @@ dependencies:
   - ipywidgets
   - joblib
   - setuptools
-  - jupyterlite-terminal
   - pandas
-  - numba
   - networkx
   - numexpr
   - mako
@@ -48,17 +45,16 @@ dependencies:
     - specparam
     - ebrains-drive
     - pyunicore
-    - tslearn
     - catppuccin-jupyterlab
     - corner
     - pooch
     # tvb-library is pure Python but PyPI's latest release (2.10.0) predates
-    # the numba/hybrid backends.  Install it from the monorepo instead; pip
+    # the C++/mosaic backends.  Install it from the monorepo instead; pip
     # supports a git ref (branch, tag or commit) plus a subdirectory.
     # Pin the ref to a commit for reproducible deploys, e.g.
     #   git ls-remote https://github.com/the-virtual-brain/tvb-root.git refs/heads/master
     # and append @<sha> before the "#".
-    - "tvb-library @ git+https://github.com/the-virtual-brain/tvb-root.git@8241da2b95eb28f1b6224e6e1fe38bbf10231e1d#subdirectory=tvb_library"
+    - "tvb-library @ git+https://github.com/the-virtual-brain/tvb-root.git@6ab8236677f4912167ead6cc76b2cd70143cc7fa#subdirectory=tvb_library"
     - tvb-data
     # the demos use %matplotlib widget
     - ipympl

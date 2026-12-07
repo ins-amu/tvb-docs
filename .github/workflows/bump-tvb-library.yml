@@ -101,6 +101,7 @@ jobs:
           git checkout -B "$BRANCH"
           git add requirements/base.txt requirements/uv.lock
           git commit -m "Bump tvb-library wheel to ${NEW_VER}"
+          git fetch origin "refs/heads/${BRANCH}:refs/remotes/origin/${BRANCH}" 2>/dev/null || true
           git push --force-with-lease origin "$BRANCH"
 
           TITLE="Bump tvb-library wheel to ${NEW_VER}"

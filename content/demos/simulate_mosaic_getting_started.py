@@ -1,8 +1,8 @@
 # %% [markdown]
-# # Getting Started with Hybrid Brain Simulation
+# # Getting Started with Mosaic Brain Simulation
 #
 # Classic TVB simulates a single homogeneous network — every node runs the same
-# model with the same equations.  The **Hybrid Simulation API** lifts that
+# model with the same equations.  The **Mosaic Simulation API** lifts that
 # restriction: you can partition your network into *subnetworks*, assign a
 # different neural-mass model to each, and wire them together with
 # inter-subnetwork projections.
@@ -30,7 +30,7 @@ import matplotlib.pyplot as plt
 from tvb.simulator.models import JansenRit, ReducedSetFitzHughNagumo
 from tvb.simulator.integrators import HeunDeterministic
 from tvb.simulator.monitors import TemporalAverage
-from tvb.simulator.hybrid import (
+from tvb.simulator.mosaic import (
     Subnetwork,
     InterProjection,
     NetworkSet,
@@ -236,7 +236,7 @@ axes[1].set_xlabel("Time (ms)")
 axes[1].set_ylabel("ξ (a.u.)")
 axes[1].grid(alpha=0.3)
 
-fig.suptitle("Hybrid simulation: coupled cortex → thalamus", fontsize=13)
+fig.suptitle("Mosaic simulation: coupled cortex → thalamus", fontsize=13)
 plt.tight_layout()
 plt.savefig("coupled_timeseries.png", dpi=100, bbox_inches="tight")
 plt.show()
@@ -327,7 +327,7 @@ def _build_sim(backend="python"):
 sim_r1 = _build_sim()
 sim_r2 = _build_sim()
 
-# 1. Explicit initial conditions on the hybrid cortex-thalamus simulator
+# 1. Explicit initial conditions on the mosaic cortex-thalamus simulator
 ic_r = [np.zeros((6, nnodes, 1)), np.zeros((4, nnodes, 3))]
 ((_, y_r1),) = sim_r1.run(initial_conditions=ic_r)
 ((_, y_r2),) = sim_r2.run(initial_conditions=ic_r)
@@ -397,11 +397,11 @@ assert not np.any(np.isnan(y_cpp)), "NaN in C++ backend output!"
 #
 # **Companion notebooks**
 #
-# - `simulate_hybrid_stimuli_and_advanced.ipynb` — External stimulation,
+# - `simulate_mosaic_stimuli_and_advanced.ipynb` — External stimulation,
 #   per-subnetwork monitors, connectome-ordered output, and structural wiring.
-# - `simulate_hybrid_stochastic_and_bold.ipynb` — Stochastic integration and
+# - `simulate_mosaic_stochastic_and_bold.ipynb` — Stochastic integration and
 #   the BOLD monitor.
-# - `simulate_hybrid_parameter_sweeps.ipynb` / `cpp_hybrid_sweep.ipynb` —
+# - `simulate_mosaic_parameter_sweeps.ipynb` / `cpp_sweep.ipynb` —
 #   Multi-core and SIMD parameter sweeps.
-# - `simulate_hybrid_multi_dt.ipynb` — Per-subnetwork integration time steps
+# - `simulate_mosaic_multi_dt.ipynb` — Per-subnetwork integration time steps
 #   (multi-dt).

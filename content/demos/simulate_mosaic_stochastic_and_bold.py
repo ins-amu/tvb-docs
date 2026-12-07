@@ -1,15 +1,15 @@
 # %% [markdown]
-# # TVB Hybrid Simulation — Stochastic Integration and the BOLD Monitor
+# # TVB Mosaic Simulation — Stochastic Integration and the BOLD Monitor
 #
 # This notebook demonstrates two features that previously required special
-# handling in hybrid simulations:
+# handling in mosaic simulations:
 #
 # 1. **Stochastic integration** — adding additive noise to drive
 #    subnetwork dynamics and produce more biologically realistic variability.
 # 2. **BOLD monitor** — computing the Balloon–Windkessel haemodynamic
 #    response from neural activity to produce a simulated fMRI signal.
 #
-# Both features work out of the box with the hybrid `Simulator` after
+# Both features work out of the box with the mosaic `Simulator` after
 # configuration of integrator noise and proper monitor initialisation.
 #
 # **What you'll learn**
@@ -17,7 +17,7 @@
 # - How to create a `HeunStochastic` integrator with additive noise
 # - How to attach a `Bold` monitor alongside a `TemporalAverage` monitor
 # - How to extract and visualise neural time series and the simulated BOLD
-#   signal from a two-subnetwork hybrid simulation
+#   signal from a two-subnetwork mosaic simulation
 #
 # **Setup**: 38-node cortex (JansenRit) + 38-node thalamus
 # (Generic2dOscillator), connected by bidirectional projections, integrated
@@ -35,7 +35,7 @@ import matplotlib.pyplot as plt
 from tvb.simulator.models import JansenRit, Generic2dOscillator
 from tvb.simulator.integrators import HeunStochastic, noise
 from tvb.simulator.monitors import TemporalAverage, Bold
-from tvb.simulator.hybrid import (
+from tvb.simulator.mosaic import (
     Subnetwork,
     InterProjection,
     NetworkSet,
@@ -164,7 +164,7 @@ print("Projections configured: cortex↔thalamus (bidirectional)")
 # %% [markdown]
 # ## 4. Run with TemporalAverage + Bold Monitors
 #
-# The hybrid `Simulator` handles both monitor types simultaneously:
+# The mosaic `Simulator` handles both monitor types simultaneously:
 #
 # - `TemporalAverage(period=10.0)` records neural activity every 10 ms.
 # - `Bold(period=2000.0)` computes the haemodynamic response and outputs
@@ -251,7 +251,7 @@ axes[1].set_xlabel("Time (ms)")
 axes[1].set_title("Thalamus — Generic2dOscillator V (mean over 38 nodes)")
 axes[1].grid(alpha=0.3)
 
-fig.suptitle("Hybrid simulation with stochastic integration (20 s)", fontsize=13)
+fig.suptitle("Mosaic simulation with stochastic integration (20 s)", fontsize=13)
 plt.tight_layout()
 plt.savefig("stochastic_neural_timeseries.png", dpi=100, bbox_inches="tight")
 plt.show()
@@ -293,7 +293,7 @@ axes[1].set_xlabel("Time (ms)")
 axes[1].set_title("Thalamus BOLD — Generic2dOscillator V (mean over 38 nodes)")
 axes[1].grid(alpha=0.3)
 
-fig.suptitle("Simulated BOLD signal from hybrid network", fontsize=13)
+fig.suptitle("Simulated BOLD signal from mosaic network", fontsize=13)
 plt.tight_layout()
 plt.savefig("bold_signal.png", dpi=100, bbox_inches="tight")
 plt.show()
@@ -334,7 +334,7 @@ print("Node variability plotted.")
 # %% [markdown]
 # ## 9. Summary
 #
-# This notebook demonstrated that the hybrid simulation framework now
+# This notebook demonstrated that the mosaic simulation framework now
 # supports:
 #
 # - **Stochastic integration** — `HeunStochastic` with additive noise is
@@ -343,14 +343,14 @@ print("Node variability plotted.")
 # - **BOLD monitoring** — the `Bold` monitor's haemodynamic response
 #   function is properly initialised (via `compute_hrf()`) before the
 #   stock buffer is allocated, so the full Balloon–Windkessel pipeline
-#   works alongside other monitors in the hybrid simulator.
+#   works alongside other monitors in the mosaic simulator.
 # - **Multi-monitor output** — `TemporalAverage` and `Bold` can be
-#   attached simultaneously to the same hybrid simulation, returning
+#   attached simultaneously to the same mosaic simulation, returning
 #   independent `(times, data)` tuples.
 #
 # **Companion notebooks in this series**
 #
-# - `simulate_hybrid_getting_started.ipynb` — Getting started with subnetworks and projections.
-# - `simulate_hybrid_stimuli_and_advanced.ipynb` — Stimulation, per-subnetwork monitors, connectome-ordered output.
-# - `simulate_hybrid_parameter_sweeps.ipynb` / `cpp_hybrid_sweep.ipynb` — Multi-core and SIMD parameter sweeps.
-# - `simulate_hybrid_multi_dt.ipynb` — Per-subnetwork integration time steps (multi-dt).
+# - `simulate_mosaic_getting_started.ipynb` — Getting started with subnetworks and projections.
+# - `simulate_mosaic_stimuli_and_advanced.ipynb` — Stimulation, per-subnetwork monitors, connectome-ordered output.
+# - `simulate_mosaic_parameter_sweeps.ipynb` / `cpp_sweep.ipynb` — Multi-core and SIMD parameter sweeps.
+# - `simulate_mosaic_multi_dt.ipynb` — Per-subnetwork integration time steps (multi-dt).

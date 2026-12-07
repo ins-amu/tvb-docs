@@ -1080,14 +1080,13 @@ def task_lite() -> None:
         and _lite_has_xeus_config()
         and state.get("lite_env") == cur_env
     ):
-        print("JupyterLite incremental path: contents changed (skipping Xeus/Terminal addons).", flush=True)
+        print("JupyterLite incremental path: contents changed (skipping Xeus addon).", flush=True)
         run(
             [
                 jupyter_cmd(),
                 "lite",
                 "build",
                 "--disable-addons=jupyterlite-xeus",
-                "--disable-addons=jupyterlite-terminal",
                 "--contents",
                 "_build/lite_contents",
                 "--output-dir",

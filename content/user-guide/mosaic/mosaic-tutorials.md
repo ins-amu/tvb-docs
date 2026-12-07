@@ -8,15 +8,15 @@ bibliography:
   - ../../references.bib
 ---
 
-# Hands-On Hybrid Simulation Tutorials
+# Hands-On Mosaic Simulation Tutorials
 
 :::{tip} Run interactively
 Run these tutorials interactively in your browser with zero installation:
-- **[Open in JupyterLite Lab](/lite/lab/index.html?path=user-guide/hybrid/hybrid-tutorials.ipynb)**
-- **[Download Notebook](/notebooks/user-guide/hybrid/hybrid-tutorials.ipynb)**
+- **[Open in JupyterLite Lab](/lite/lab/index.html?path=user-guide/mosaic/mosaic-tutorials.ipynb)**
+- **[Download Notebook](/notebooks/user-guide/mosaic/mosaic-tutorials.ipynb)**
 :::
 
-This page walks through five end-to-end hybrid simulation workflows: mixed-model coupling, localized stimulation and per-subnetwork recording, multi-slot cerebellar pathway routing, stochastic dynamics with BOLD observation, and accelerated parameter sweeps with multirate stepping.
+This page walks through five end-to-end mosaic simulation workflows: mixed-model coupling, localized stimulation and per-subnetwork recording, multi-slot cerebellar pathway routing, stochastic dynamics with BOLD observation, and accelerated parameter sweeps with multirate stepping.
 
 ## Setup and imports
 
@@ -47,16 +47,16 @@ from tvb.simulator.integrators import (
     noise,
 )
 from tvb.simulator.monitors import Raw, TemporalAverage, Bold
-from tvb.simulator.hybrid import (
+from tvb.simulator.mosaic import (
     Subnetwork,
     IntraProjection,
     InterProjection,
     NetworkSet,
     Simulator,
 )
-from tvb.simulator.hybrid.coupling import Linear as HybridLinear
-from tvb.simulator.backend.cpp_hybrid.backend import CppHybridBackend
-from tvb.simulator.backend.cpp_hybrid import notebook as cpp_nb
+from tvb.simulator.mosaic.coupling import Linear as MosaicLinear
+from tvb.simulator.backend.cpp.backend import CppBackend
+from tvb.simulator.backend.cpp import notebook as cpp_nb
 
 # Load the vendored 76-region TVB connectome
 _conn_path = Path("../../tutorials/data/connectivity_76.zip").resolve()
@@ -357,7 +357,7 @@ plt.show()
 
 ---
 
-## Tutorial 5 — Parameter sweeps (`CppHybridBackend`) and multirate stepping (`multi-dt`)
+## Tutorial 5 — Parameter sweeps (`CppBackend`) and multirate stepping (`multi-dt`)
 
 ### Part 5a: Zero-JIT C++ SIMD sweeps (`coupling_scale` and `cortex.mu`)
 
@@ -375,7 +375,7 @@ ctx_sw.projections = [
         target_cvar=np.array([0], dtype=np.int_),
         weights=sp.csr_matrix(conn76.weights[:n_ctx, :n_ctx].astype(np.float32)),
         lengths=sp.csr_matrix(conn76.tract_lengths[:n_ctx, :n_ctx].astype(np.float32)),
-        cv=1.0, dt=dt_sw, scale=1.0, cfun=HybridLinear(a=np.array([0.03])),
+        cv=1.0, dt=dt_sw, scale=1.0, cfun=MosaicLinear(a=np.array([0.03])),
     )
 ]
 ctx_sw.configure()
@@ -389,7 +389,7 @@ c2t_sw = InterProjection(
     source_cvar=1, target_cvar=0,
     weights=sp.csr_matrix(conn76.weights[n_ctx:76, :n_ctx].astype(np.float32)),
     lengths=sp.csr_matrix(conn76.tract_lengths[n_ctx:76, :n_ctx].astype(np.float32)),
-    cv=1.0, dt=dt_sw, scale=1.0, cfun=HybridLinear(a=np.array([0.01])),
+    cv=1.0, dt=dt_sw, scale=1.0, cfun=MosaicLinear(a=np.array([0.01])),
 )
 ns_sw = NetworkSet(subnets=[ctx_sw, thal_sw], projections=[c2t_sw]).configure()
 
@@ -420,7 +420,7 @@ plt.show()
 
 ### Part 5b: Integer-multiple multirate stepping (`multi-dt`)
 
-Build a 2:1 multirate `MontbrioPazoRoxin` network (`dt=0.01` ms cortex, `dt=0.02` ms thalamus), run it with `CppHybridBackend`, and confirm that a non-integer step ratio (`1.5 * dt0`) is rejected cleanly.
+Build a 2:1 multirate `MontbrioPazoRoxin` network (`dt=0.01` ms cortex, `dt=0.02` ms thalamus), run it with `CppBackend`, and confirm that a non-integer step ratio (`1.5 * dt0`) is rejected cleanly.
 
 ```{code-cell} ipython3
 dt0 = 0.01
@@ -434,10 +434,10 @@ w_mr = sp.csr_matrix(np.full((4, 4), 0.05, dtype=np.float32) * (1 - np.eye(4, dt
 p_f2s = InterProjection(
     source=fast_sn, target=slow_sn, source_cvar=np.array([0]), target_cvar=np.array([0]),
     weights=w_mr, lengths=sp.csr_matrix((w_mr != 0).astype(np.float32) * dt0),
-    cfun=HybridLinear(), scale=0.02, cv=1.0, dt=dt0,
+    cfun=MosaicLinear(), scale=0.02, cv=1.0, dt=dt0,
 )
 ns_mr = NetworkSet(subnets=[fast_sn, slow_sn], projections=[p_f2s]).configure()
-mr_out = CppHybridBackend().compile(ns_mr).run(500)
+mr_out = CppBackend().compile(ns_mr).run(500)
 t_mr, d_mr, _ = mr_out[0]
 assert np.isfinite(d_mr).all()
 print(f"2:1 multirate C++ run OK — cortex output shape: {np.asarray(d_mr).shape}")
@@ -446,7 +446,7 @@ print(f"2:1 multirate C++ run OK — cortex output shape: {np.asarray(d_mr).shap
 bad_sn = make_mpr("bad", 1.5 * dt0)
 ns_bad = NetworkSet(subnets=[fast_sn, bad_sn], projections=[]).configure()
 try:
-    CppHybridBackend().compile(ns_bad)
+    CppBackend().compile(ns_bad)
 except ValueError as exc:
     print("Non-integer ratio rejected as expected:", exc)
 ```
@@ -455,6 +455,6 @@ except ValueError as exc:
 
 ## Next steps
 
-- Revisit the [Conceptual model](hybrid-concepts.md) for architecture and ownership seams.
-- Keep [API contracts and common pitfalls](hybrid-contracts.md) handy when wiring custom models or connectomes.
-- See [Backends and parameter sweeps](hybrid-backends-and-sweeps.md) for full backend capability tables and CUDA sweep options.
+- Revisit the [Conceptual model](mosaic-concepts.md) for architecture and ownership seams.
+- Keep [API contracts and common pitfalls](mosaic-contracts.md) handy when wiring custom models or connectomes.
+- See [Backends and parameter sweeps](mosaic-backends-and-sweeps.md) for full C++ v2 backend capabilities and sweep options.

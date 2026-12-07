@@ -63,9 +63,9 @@ Prototype only. CI builds it green in a clean env (~48 s) with the SBI scaled do
 
 ## Next steps
 
-- Port the **hybrid** scheme into the browser substrate — likely as a js/pyodide‑friendly
-  backend in `tvb-root` (the hybrid `Simulator._run_python` path is already numpy‑only,
+- Port the **mosaic** scheme into the browser substrate — likely as a js/pyodide‑friendly
+  backend in `tvb-root` (the mosaic `Simulator` Python path is already numpy‑only,
   so it is a lift, not a rewrite). Then the same 4‑way pipeline can host interactive
-  hybrid views.
+  mosaic views.
 - Consider productionising the explorer as a **JS‑backend anywidget** (Tier 1: no Pyodide
   download) by generalising `tvbl._js_cfun` / the `tvb-phaseplane` widget.

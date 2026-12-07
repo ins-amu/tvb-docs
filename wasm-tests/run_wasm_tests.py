@@ -46,63 +46,27 @@ WASM_SKIPS = [
         "simulator_test.py::TestSimulator::test_simulator_surface[False-False]",
         "requires tvb-gdist (not available for emscripten-wasm32)",
     ),
-    # Numba's analysis pass for this generated kernel needs > 2 GiB.  The
-    # pyjs runtime's WebAssembly memory is capped at 2 GiB (maximum:32768
-    # pages), so compilation aborts with MemoryError.  The other Zerlaut
-    # kernels compile and run fine.
+    # Emscripten cannot spawn a host Python subprocess for isolated dfungen
+    # or backend import tests.
     (
-        "test_nb_hybrid.py::TestNbHybridZerlautSecondOrder",
-        "numba JIT for this kernel exceeds the 2 GiB wasm memory limit",
-    ),
-    # Emscripten has no process support, which these tests explicitly
-    # exercise through loky/joblib/multiprocessing.
-    (
-        "test_nb_hybrid_regression_prange_native.py::"
-        "test_sjr_native_abort_prange_sweep_bounds_and_thread_matrix",
-        "emscripten does not support processes (multiprocessing/joblib)",
+        "test_cpp_codegen_and_packaging.py::test_dfungen_pure_numpy_isolated_and_no_std_complex",
+        "requires spawning a Python subprocess (not supported in Emscripten/WASM)",
     ),
     (
-        "test_nb_hybrid_regression_prange_native.py::"
-        "test_requested_workers_and_threads_reach_real_parallel_backend",
-        "emscripten does not support processes (multiprocessing/joblib)",
+        "test_cpp_codegen_and_packaging.py::test_dfungen_expr2cpp_hardening_and_hermetic_pregen",
+        "requires spawning a Python subprocess (not supported in Emscripten/WASM)",
     ),
     (
-        "test_nb_hybrid_regression_prange_performance.py::"
-        "test_warmed_cpu_prange_median_throughput_and_dispatch",
-        "emscripten does not support processes (_multiprocessing missing)",
-    ),
-    # This benchmark allocates ~290 MiB on top of the live simulation and
-    # hits the 2 GiB wasm memory ceiling.  Benchmarks are not meaningful in
-    # the browser anyway.
-    (
-        "test_unified_sweep.py::TestBenchmark::test_throughput_kiter",
-        "benchmark exceeds the 2 GiB wasm memory limit",
-    ),
-    # Emscripten cannot spawn a runtime g++ subprocess (dfungen.generate_lib);
-    # stock generic models run from the build-time compiled table instead.
-    (
-        "test_cpp_hybrid_buildgen.py::test_user_model_ids_are_disjoint_from_builtin_range",
-        "requires runtime g++ compilation via dfungen.generate_lib",
+        "test_cpp_codegen_and_packaging.py::test_dfungen_hermetic_cold_process_isolation",
+        "requires spawning a Python subprocess (not supported in Emscripten/WASM)",
     ),
     (
-        "test_cpp_hybrid_buildgen.py::test_runtime_range_starts_at_100_without_builtin_kernels",
-        "requires runtime g++ compilation via dfungen.generate_lib",
+        "test_cpp_codegen_and_packaging.py::test_dfungen_hermetic_detaches_all_parent_package_bindings",
+        "requires spawning a Python subprocess (not supported in Emscripten/WASM)",
     ),
     (
-        "test_cpp_hybrid_buildgen.py::test_runtime_fallback_model_matches_numba",
-        "requires runtime g++ compilation via dfungen.generate_lib",
-    ),
-    (
-        "test_cpp_hybrid_buildgen.py::test_runtime_library_has_no_builtin_kernels",
-        "requires runtime g++ compilation via dfungen.generate_lib",
-    ),
-    (
-        "test_cpp_hybrid_buildgen.py::test_generate_lib_exclude_filters_discovered_models",
-        "requires runtime g++ compilation via dfungen.generate_lib",
-    ),
-    (
-        "test_cpp_hybrid_buildgen.py::test_unsupported_stock_model_still_runs_via_runtime_fallback",
-        "requires runtime g++ compilation via dfungen.generate_lib",
+        "test_cpp_codegen_and_packaging.py::test_classic_python_backend_does_not_import_cpp",
+        "requires spawning a Python subprocess (not supported in Emscripten/WASM)",
     ),
 ]
 

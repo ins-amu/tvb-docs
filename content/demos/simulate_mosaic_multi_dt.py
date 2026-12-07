@@ -1,7 +1,7 @@
 # %% [markdown]
-# # TVB Hybrid Simulation – Per-Subnetwork Integration Time Steps (multi-dt)
+# # TVB Mosaic Simulation – Per-Subnetwork Integration Time Steps (multi-dt)
 #
-# Every hybrid network so far integrated all subnetworks on one shared time
+# Every mosaic network so far integrated all subnetworks on one shared time
 # step.  With **multi-dt** each subnetwork keeps its *own* integration step:
 # a fast cortical population can run at 0.01 ms while a slow thalamic
 # population integrates at 0.04 ms, and the two remain causally consistent.
@@ -15,12 +15,12 @@
 #   slow target reading a fast source gets exact bracketing samples;
 # - that monitors, stimuli, RNG scaling and output **time axes all live on
 #   the master `dt0` grid**, whatever each subnetwork's own dt is;
-# - that the numba reference backend (`nb_hybrid`) and the compiled C++
-#   backend (`cpp_hybrid`) agree to tolerance on the same multi-dt network.
+# - that the compiled C++ backend (`tvb.simulator.backend.cpp`) agrees closely with a
+#   uniform-`dt0` reference on the same physical network.
 #
-# Both the Numba (`nb_hybrid`) and compiled C++ (`cpp_hybrid`) backends
-# follow these multirate scheduling, coupling-interpolation, and master-grid
-# monitoring rules so results remain consistent across backends.
+# The compiled C++ (`tvb.simulator.backend.cpp`) backend enforces these multirate scheduling,
+# coupling-interpolation, and master-grid monitoring rules so results remain
+# consistent across single-rate and multirate configurations.
 
 # %% Imports
 import warnings
@@ -33,13 +33,12 @@ import matplotlib.pyplot as plt
 from tvb.simulator.models import MontbrioPazoRoxin, Linear
 from tvb.simulator.integrators import HeunDeterministic
 from tvb.simulator.monitors import Raw
-from tvb.simulator.hybrid.network import NetworkSet
-from tvb.simulator.hybrid.subnetwork import Subnetwork
-from tvb.simulator.hybrid.inter_projection import InterProjection
-from tvb.simulator.hybrid.coupling import Linear as LinearCfun
-from tvb.simulator.hybrid.stimulus_utils import constant_stim
-from tvb.simulator.backend.nb_hybrid import NbHybridBackend
-from tvb.simulator.backend.cpp_hybrid.backend import CppHybridBackend
+from tvb.simulator.mosaic.network import NetworkSet
+from tvb.simulator.mosaic.subnetwork import Subnetwork
+from tvb.simulator.mosaic.inter_projection import InterProjection
+from tvb.simulator.mosaic.coupling import Linear as LinearCfun
+from tvb.simulator.mosaic.stimulus_utils import constant_stim
+from tvb.simulator.backend.cpp.backend import CppBackend
 
 # %% [markdown]
 # ## 1. A 2:1 network — fast cortex, slow thalamus
@@ -108,54 +107,60 @@ for sn in ns.subnets:
 # A subnetwork dt must be an **integer multiple of `dt0`** — the master clock
 # ticks at `dt0`, and subnet `j` advances exactly one of its own (larger)
 # steps every `k_j` ticks.  A dt like `1.5 * dt0` cannot be scheduled on the
-# master grid and is rejected loudly by both backends:
+# master grid and is rejected loudly by the C++ backend:
 
 # %% Section 1.1 – non-integer multiples are rejected
-from tvb.simulator.models import Generic2dOscillator
-
 bad = mpr_subnet("bad", 1.5 * DT0, 3)            # 1.5 master ticks: invalid
 ns_bad = NetworkSet(subnets=[cortex, bad], projections=[])
 ns_bad.configure()
 try:
-    NbHybridBackend().compile(ns_bad)
+    CppBackend().compile(ns_bad)
 except ValueError as exc:
-    print("nb_hybrid rejected the network:")
-    print(" ", exc)
-try:
-    CppHybridBackend().compile(ns_bad)
-except ValueError as exc:
-    print("cpp_hybrid rejected the network:")
+    print("C++ backend rejected the network:")
     print(" ", exc)
 
 # %% [markdown]
-# ## 2. Run it: both backends, one trajectory
+# ## 2. Run it: multi-dt vs uniform-dt reference
 #
-# Both backends run the same network; the numba backend is the reference
-# implementation, the C++ backend must match it.  Output time axes are
-# master-grid times `t * dt0` (one sample per master tick at
+# We run the 2:1 multi-dt network on `CppBackend` alongside a uniform-dt
+# reference (`dt = dt0 = 0.01` ms on both subnets, preserving the same physical
+# delays) to verify that the two trajectories closely agree.  Output time axes
+# are master-grid times `t * dt0` (one sample per master tick at
 # `chunk_size=1`), regardless of each subnet's own dt.
 
-# %% Section 2 – run the numba reference and the C++ backend
+# %% Section 2 – run the uniform-dt reference and the multi-dt network
 NSTEP = 1500
 
-nb_out = NbHybridBackend().compile(ns, eager=True).run(NSTEP)
-cpp_out = CppHybridBackend().compile(ns).run(NSTEP)
+# Uniform-dt reference with identical physical delays (thalamus delay = 0.02 ms = 2 * DT0)
+cortex_ref = mpr_subnet("cortex", DT0, 5)
+thalamus_ref = mpr_subnet("thalamus", DT0, 5)
+ns_ref = NetworkSet(
+    subnets=[cortex_ref, thalamus_ref],
+    projections=[
+        projection(cortex_ref, thalamus_ref, DT0, delay_steps=1, scale=0.02, seed=7),
+        projection(thalamus_ref, cortex_ref, DT0, delay_steps=2, scale=0.02, seed=11),
+    ],
+)
+ns_ref.configure()
 
-t_nb, d_nb, c_nb = nb_out[0]
+ref_out = CppBackend().compile(ns_ref).run(NSTEP)
+cpp_out = CppBackend().compile(ns).run(NSTEP)
+
+t_ref, d_ref, c_ref = ref_out[0]
 t_cp, d_cp, c_cp = cpp_out[0]
-print("times identical:", np.array_equal(t_nb, t_cp))
-print("max |data diff| :", np.abs(np.asarray(d_nb) - np.asarray(d_cp)).max())
+print("times identical:", np.array_equal(t_ref, t_cp))
+print("max |data diff| :", np.abs(np.asarray(d_ref) - np.asarray(d_cp)).max())
 
 # %% Section 2 – plot the trajectory (r variable of the cortex)
 fig, axes = plt.subplots(1, 2, figsize=(11, 3.5), sharey=True)
-d_nb_arr = np.asarray(d_nb)[:, 0, :, :]     # (T, n_voi, nodes, modes)
+d_ref_arr = np.asarray(d_ref)[:, 0, :, :]     # (T, n_voi, nodes, modes)
 d_cp_arr = np.asarray(d_cp)[:, 0, :, :]
-axes[0].plot(t_nb, d_nb_arr[:, 0, 0], label="nb_hybrid (reference)")
-axes[0].plot(t_cp, d_cp_arr[:, 0, 0], "--", label="cpp_hybrid (C++)")
+axes[0].plot(t_ref, d_ref_arr[:, 0, 0], label="uniform-dt (k = 1, 1)")
+axes[0].plot(t_cp, d_cp_arr[:, 0, 0], "--", label="multi-dt (k = 1, 2)")
 axes[0].set_xlabel("time (ms)"); axes[0].set_ylabel("cortex r")
 axes[0].set_title("fast subnet (k = 1)"); axes[0].legend()
-axes[1].plot(t_nb, np.asarray(nb_out[1][1])[:, 0, 0, 0], label="nb_hybrid")
-axes[1].plot(t_cp, np.asarray(cpp_out[1][1])[:, 0, 0, 0], "--", label="cpp_hybrid")
+axes[1].plot(t_ref, np.asarray(ref_out[1][1])[:, 0, 0, 0], label="uniform-dt")
+axes[1].plot(t_cp, np.asarray(cpp_out[1][1])[:, 0, 0, 0], "--", label="multi-dt")
 axes[1].set_xlabel("time (ms)"); axes[1].set_ylabel("thalamus r")
 axes[1].set_title("slow subnet (k = 2)"); axes[1].legend()
 plt.tight_layout()
@@ -239,7 +244,7 @@ for ax, delay_steps, title in (
         (axes[0], 0, "idelay = 0: zero-order hold between source pushes"),
         (axes[1], 1, "idelay = 1: exact linear interpolation")):
     net, sc = ramp_net(0.02, 0.01, delay_steps, scale=0.5)
-    out = CppHybridBackend().compile(net).run(nstep)
+    out = CppBackend().compile(net).run(nstep)
     got = np.asarray(out[1][2])[:, 0, 0, 0]     # target ctavg (the coupling)
     expected = analytic_ramp(0.02, delay_steps, sc, nstep, 0.01)
     ax.plot(np.arange(1, nstep + 1) * 0.01, got, label="coupling into target")
@@ -255,7 +260,7 @@ plt.show()
 # both match the pinned read rule to float32 round-off
 for delay_steps in (0, 1):
     net, sc = ramp_net(0.02, 0.01, delay_steps, scale=0.5)
-    got = np.asarray(CppHybridBackend().compile(net).run(nstep)[1][2])[:, 0, 0, 0]
+    got = np.asarray(CppBackend().compile(net).run(nstep)[1][2])[:, 0, 0, 0]
     expected = analytic_ramp(0.02, delay_steps, sc, nstep, 0.01)
     print(f"idelay = {delay_steps}: max |coupling - analytic| = "
           f"{np.abs(got - expected).max():.3e}")
@@ -270,7 +275,7 @@ for delay_steps in (0, 1):
 # A `Raw` monitor at `chunk_size = 1` makes the hold visible:
 
 # %% Section 4 – Raw monitor: the slow subnet's held state
-raw_out = CppHybridBackend().compile(ns).run(
+raw_out = CppBackend().compile(ns).run(
     40, chunk_size=1, monitors=[Raw()])
 
 per_subnet = raw_out[0]          # one entry per monitor
@@ -304,8 +309,8 @@ plt.show()
 # - **Stochastic noise** is scaled by each subnet's *own* dt
 #   (`sqrt(2 * nsig * dt_j)`), and **merged (connectome-ordered) output**
 #   requires all merged subnetworks to share the same dt.
-# - The **kernel caches** (numba disk/in-process and the C++ topology key)
-#   include the dt vector, so changing any dt recompiles.
+# - The **kernel cache** (the C++ topology key) includes the dt vector, so
+#   changing any dt recompiles.
 # - **Single-dt compatibility**: when every subnetwork uses the same dt,
 #   `dt0` equals that common step (`k_j = 1` for all subnetworks), reducing
 #   seamlessly to standard single-rate execution.

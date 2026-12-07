@@ -50,10 +50,10 @@ parts:
       - title: Parameter Sweeps
         sections:
           - file: content/user-guide/sweep/theory.md
-          - file: content/user-guide/sweep/bifurcation.md
-          - file: content/user-guide/sweep/mc-sampling.md
-          - file: content/user-guide/sweep/parameter-types.md
-          - file: content/user-guide/sweep/backends.md
+          - file: content/user-guide/sweep/parameter-types.ipynb
+          - file: content/user-guide/sweep/bifurcation.ipynb
+          - file: content/user-guide/sweep/mc-sampling.ipynb
+          - file: content/user-guide/sweep/backends.ipynb
 
       - title: Inference
         sections:
@@ -67,6 +67,7 @@ parts:
           - file: content/user-guide/hpc/general.md
           # vbi, 
           - file: content/user-guide/hpc/tvb-implementations.md
+          - file: content/user-guide/hpc/cpp-backend.md
           - file: content/user-guide/hpc/ebrains.md
 
       - title: High Resolution

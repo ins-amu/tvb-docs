@@ -8,6 +8,23 @@
     "title": "Electric field calculations in brain stimulation based on finite elements: An optimized processing pipeline for the generation and usage of accurate individual head models",
     "year": 2011
   },
+  "10.1006/nimg.1998.0419": {
+    "authors": [
+      "Glover"
+    ],
+    "title": "Deconvolution of Impulse Response in Event-Related BOLD fMRI1",
+    "year": 1999
+  },
+  "10.1006/nimg.2000.0630": {
+    "authors": [
+      "Friston",
+      "Mechelli",
+      "Price",
+      "Turner"
+    ],
+    "title": "Nonlinear Responses in fMRI: The Balloon Model, Volterra Kernels, and Other Hemodynamics",
+    "year": 2000
+  },
   "10.1007/978-1-4757-3978-7": {
     "authors": [
       "Kuznetsov"
@@ -76,6 +93,16 @@
     "title": "Self-entrainment of a population of coupled non-linear oscillators",
     "year": null
   },
+  "10.1007/s10827-017-0668-2": {
+    "authors": [
+      "Chavane",
+      "Chemla",
+      "Destexhe",
+      "Zerlaut"
+    ],
+    "title": "Modeling mesoscopic cortical dynamics using a mean-field model of conductance-based networks of adaptive exponential integrate-and-fire neurons",
+    "year": 2017
+  },
   "10.1007/s10827-022-00811-1": {
     "authors": [
       "Bernard",
@@ -87,6 +114,14 @@
     ],
     "title": "A unified physiological framework of transitions between seizures, sustained ictal activity and depolarization block at the single neuron level",
     "year": 2022
+  },
+  "10.1007/s10827-024-00867-1": {
+    "authors": [
+      "Destexhe",
+      "Tahvili"
+    ],
+    "title": "A mean-field model of gamma-frequency oscillations in networks of excitatory and inhibitory neurons",
+    "year": 2024
   },
   "10.1016/S0006-3495(61)86902-6": {
     "authors": [
@@ -152,6 +187,17 @@
     "title": "Dynamic causal modeling of evoked responses in EEG and MEG",
     "year": 2006
   },
+  "10.1016/j.neuroimage.2007.07.040": {
+    "authors": [
+      "Drysdale",
+      "Friston",
+      "Robinson",
+      "Stephan",
+      "Weiskopf"
+    ],
+    "title": "Comparing hemodynamic models with DCM",
+    "year": 2007
+  },
   "10.1016/j.neuroimage.2009.12.027": {
     "authors": [
       "Bullmore",
@@ -172,6 +218,25 @@
     ],
     "title": "Systematic approximations of neural fields through networks of neural masses in the virtual brain",
     "year": 2013
+  },
+  "10.1016/j.neuroimage.2014.09.007": {
+    "authors": [
+      "Leonardi",
+      "Van De Ville"
+    ],
+    "title": "On spurious and real fluctuations of dynamic functional connectivity during rest",
+    "year": 2015
+  },
+  "10.1016/j.neuroimage.2014.11.001": {
+    "authors": [
+      "Battaglia",
+      "Deco",
+      "Hansen",
+      "Jirsa",
+      "Spiegler"
+    ],
+    "title": "Functional connectivity dynamics: Modeling the switching behavior of the resting state",
+    "year": 2015
   },
   "10.1016/j.neuroimage.2015.01.002": {
     "authors": [
@@ -202,6 +267,35 @@
     ],
     "title": "An automated pipeline for constructing personalized virtual brains from multimodal neuroimaging data",
     "year": 2015
+  },
+  "10.1016/j.neuroimage.2015.11.055": {
+    "authors": [
+      "Adhikari",
+      "Deco",
+      "Ganzetti",
+      "Hindriks",
+      "Logothetis",
+      "Mantini",
+      "Murayama"
+    ],
+    "title": "Can sliding-window correlations reveal dynamic functional connectivity in resting-state fMRI?",
+    "year": 2016
+  },
+  "10.1016/j.neuroimage.2020.117156": {
+    "authors": [
+      "Battaglia",
+      "Boudou",
+      "Chettouf",
+      "Daffertshofer",
+      "Hansen",
+      "Jirsa",
+      "Lombardo",
+      "McIntosh",
+      "Ritter",
+      "Zimmermann"
+    ],
+    "title": "Dynamic Functional Connectivity between order and randomness and its evolution across the human adult lifespan",
+    "year": 2020
   },
   "10.1016/j.neuroimage.2022.118973": {
     "authors": [
@@ -253,6 +347,23 @@
     "title": "Brain simulation as a cloud service: The Virtual Brain on EBRAINS",
     "year": 2022
   },
+  "10.1016/j.neuroimage.2023.120403": {
+    "authors": [
+      "Bittner",
+      "Caspers",
+      "Fousek",
+      "Hashemi",
+      "Jirsa",
+      "Jockwitz",
+      "Lavanga",
+      "Petkoski",
+      "Sheheitli",
+      "Stumme",
+      "Yalcinkaya"
+    ],
+    "title": "The virtual aging brain: Causal inference supports interhemispheric dedifferentiation in healthy aging",
+    "year": 2023
+  },
   "10.1023/A:1008202821328": {
     "authors": [
       "Price",
@@ -260,6 +371,17 @@
     ],
     "title": "Differential Evolution – A Simple and Efficient Heuristic for global Optimization over Continuous Spaces",
     "year": 1997
+  },
+  "10.1038/35084005": {
+    "authors": [
+      "Augath",
+      "Logothetis",
+      "Oeltermann",
+      "Pauls",
+      "Trinath"
+    ],
+    "title": "Neurophysiological investigation of the basis of the fMRI signal",
+    "year": 2001
   },
   "10.1038/s41540-025-00543-9": {
     "authors": [
@@ -626,6 +748,14 @@
     "title": "Active Subspace Methods in Theory and Practice: Applications to Kriging Surfaces",
     "year": 2014
   },
+  "10.1152/jn.00686.2005": {
+    "authors": [
+      "Brette",
+      "Gerstner"
+    ],
+    "title": "Adaptive Exponential Integrate-and-Fire Model as an Effective Description of Neuronal Activity",
+    "year": 2005
+  },
   "10.1162/neco.2006.18.12.3052": {
     "authors": [
       "Faugeras",
@@ -633,6 +763,24 @@
     ],
     "title": "Bifurcation Analysis of Jansen's Neural Mass Model",
     "year": 2006
+  },
+  "10.1162/neco.2009.02-08-710": {
+    "authors": [
+      "Destexhe",
+      "El Boustani"
+    ],
+    "title": "A Master Equation Formalism for Macroscopic Modeling of Asynchronous Irregular Activity States",
+    "year": 2009
+  },
+  "10.1162/neco_a_01173": {
+    "authors": [
+      "Capone",
+      "Destexhe",
+      "Romagnoni",
+      "di Volo"
+    ],
+    "title": "Biologically Realistic Mean-Field Models of Conductance-Based Networks of Spiking Neurons with Adaptation",
+    "year": 2019
   },
   "10.1162/neco_a_01300": {
     "authors": [
@@ -653,6 +801,16 @@
     ],
     "title": "Inference on the Macroscopic Dynamics of Spiking Neurons",
     "year": 2024
+  },
+  "10.1162/neco_a_01758": {
+    "authors": [
+      "Depannemaecker",
+      "Destexhe",
+      "Jirsa",
+      "Kusch"
+    ],
+    "title": "Dynamics and Bifurcation Structure of a Mean-Field Model of Adaptive Exponential Integrate-and-Fire Networks",
+    "year": 2025
   },
   "10.1214/20-BA1221": {
     "authors": [
@@ -886,6 +1044,18 @@
     ],
     "title": "Biophysically inspired mean-field model of neuronal populations driven by ion-exchange mechanisms",
     "year": 2026
+  },
+  "10.7554/eLife.106194": {
+    "authors": [
+      "Domide",
+      "Hashemi",
+      "Jirsa",
+      "Petkoski",
+      "Woodman",
+      "Ziaeemehr"
+    ],
+    "title": "Virtual Brain Inference (VBI), a flexible and integrative toolkit for efficient probabilistic inference on whole-brain models",
+    "year": 2025
   },
   "10.7554/eLife.56261": {
     "authors": [

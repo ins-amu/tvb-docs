@@ -139,7 +139,7 @@ def test_callgraph_and_star_import_backlinks() -> None:
 
     hierarchy = build_class_hierarchy(pkg, known)
     g2d_path = "tvb.simulator.models.oscillator.Generic2dOscillator"
-    assert "tvb.simulator.models.base.ModelNumbaDfun" in hierarchy.bases.get(g2d_path, [])
+    assert "tvb.simulator.models.base.Model" in hierarchy.bases.get(g2d_path, [])
 
     uses = extract_static_uses(pkg, known, hierarchy)
     sim_run = "tvb.simulator.simulator.Simulator.run"

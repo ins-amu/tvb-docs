@@ -6,6 +6,9 @@
 ## A–B
 
 :::{glossary}
+Adaptation current
+: A slow, hyperpolarising current (e.g. through K⁺ channels) that grows with each spike (or with depolarisation level), reducing a neuron's excitability during sustained firing.
+
 Additive noise
 : Noise added during integration with an amplitude independent of the current state.
 
@@ -19,6 +22,9 @@ Amortised inference
 : Training an estimator once so that the posterior for any new observation is obtained from a single fast evaluation, without retraining.
 
   [Tutorial: simulation-based inference](user-guide/inference/npe-montbrio.md)
+
+Asynchronous irregular state
+: A network regime with irregular interspike intervals and low pairwise spike synchrony, arising from balanced excitation and inhibition, so that spiking is fluctuation-driven.
 
 Attractor
 : A set of states that nearby trajectories approach over time.
@@ -61,6 +67,9 @@ Brain atlas
 :::{glossary}
 Coloured noise
 : Temporally correlated noise; TVB generates exponentially correlated noise when `ntau` is positive.
+
+Conductance-based synapse
+: A synapse whose input changes a membrane conductance, so its current scales with the distance between membrane potential and reversal potential.
 
 Conduction speed
 : The assumed speed of signal propagation along a tract, used with {term}`tract length <Tract length>` to calculate a delay.
@@ -105,6 +114,8 @@ Directional bias
 
 Dynamic functional connectivity
 : Variation in estimated {term}`functional connectivity <Functional connectivity>` over time, often assessed using sliding windows.
+
+  [User guide: Functional connectivity dynamics and fluidity](user-guide/outward/fcd-fluidity.md)
 
 Dynamical noise
 : A noise term $g(\psi_i)\xi_i(t)$ applied during integration; $g$ sets its amplitude and can depend on the node's state.
@@ -152,6 +163,11 @@ Firing rate
 Fixed point
 : A state that remains unchanged under the dynamics. In continuous time, its time derivatives vanish.
 
+Fluidity
+: The variance of {term}`FCD <Functional connectivity dynamics>` values between non-overlapping windows; higher values indicate switching among recurring connectivity patterns.
+
+  [User guide: Functional connectivity dynamics and fluidity](user-guide/outward/fcd-fluidity.md)
+
 fMRI
 : Functional magnetic resonance imaging maps changes related to brain activity, most commonly using {term}`BOLD` contrast.
 
@@ -164,6 +180,11 @@ Functional connectivity
 : Statistical dependence between activity signals from different locations, commonly estimated with correlations.
 
   [Explanation: Functional connectivity](explanation/functional-connectivity.md)
+
+Functional connectivity dynamics
+: A matrix of correlations between the {term}`functional connectivity <Functional connectivity>` patterns of every pair of time windows, showing when connectivity persists, changes, or recurs.
+
+  [User guide: Functional connectivity dynamics and fluidity](user-guide/outward/fcd-fluidity.md)
 
 Global coupling
 : A shared scale factor controlling the overall strength of long-range input in a network simulation.
@@ -185,9 +206,6 @@ History
 
 Hopf bifurcation
 : A {term}`bifurcation <Bifurcation>` in which a fixed point changes stability and a nearby periodic orbit appears or disappears.
-
-Hybrid simulation
-: A TVB simulation that combines different local models within one coupled network.
 
 :::
 
@@ -244,6 +262,11 @@ Mode
 
   [Building Blocks: Simulator](user-guide/bb-simulator.md)
 
+Mosaic simulation
+: A TVB simulation that combines different local models, integration steps, or coupling pathways within one coupled network via `tvb.simulator.mosaic`.
+
+  [Mosaic Simulation](user-guide/mosaic/mosaic-concepts.md)
+
 Multiplicative noise
 : Noise added during integration with an amplitude that depends on the current state.
 
@@ -291,6 +314,9 @@ Phase plane
 
 Phase portrait
 : A visualisation of representative trajectories or flow in {term}`state space <State space>`.
+
+PING
+: Pyramidal–interneuron network gamma: an oscillation in which excitatory cells drive interneurons, whose delayed inhibition briefly silences the excitatory cells.
 
 Posterior
 : The probability distribution of parameters after conditioning on observed data or summaries.
@@ -373,6 +399,9 @@ Simulator
 
   [Building Blocks: Simulator](user-guide/bb-simulator.md)
 
+Sparse connectivity
+: A network in which each neuron receives connections from only a small fraction of the others.
+
 Sparse coupling
 : A representation or computation that stores or evaluates only the connections present in the network.
 
@@ -404,6 +433,9 @@ Structural connectivity
 
 Summary statistic
 : A quantity calculated from data or simulations to capture features used in comparison or inference.
+
+Synaptic delay
+: The time between a presynaptic spike and the onset of the postsynaptic response, including axonal conduction and synaptic transmission.
 
 Synaptic time constant
 : A characteristic timescale controlling the rise, decay, or filtering of a synaptic response.

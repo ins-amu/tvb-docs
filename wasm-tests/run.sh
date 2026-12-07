@@ -27,7 +27,7 @@ PYJS_RUNNER="${PYJS_RUNNER:-$HOME/.venvs/pyjs-runner/bin/pyjs_code_runner}"
 HOST_PYTHON="${HOST_PYTHON:-python3}"
 CACHE_DIR="${PYJS_CACHE_DIR:-$ROOT/wasm-tests/.cache}"
 PATCHED_PYJS="${PYJS_PATCH_DIR:-$ROOT/wasm-tests/.pyjs-patched}"
-TVB_LIBRARY_SPEC="${TVB_LIBRARY_SPEC:-tvb-library @ git+https://github.com/the-virtual-brain/tvb-root.git@c275c225d12fccddf14581e368e52ea7722ea4d0#subdirectory=tvb_library}"
+TVB_LIBRARY_SPEC="${TVB_LIBRARY_SPEC:-tvb-library @ git+https://github.com/the-virtual-brain/tvb-root.git@6ab8236677f4912167ead6cc76b2cd70143cc7fa#subdirectory=tvb_library}"
 
 if [ -z "${LD_LIBRARY_PATH:-}" ] && [ -d /tmp/marmaduke-tvb/micromamba/envs/rattler-build/lib ]; then
     export LD_LIBRARY_PATH="/tmp/marmaduke-tvb/micromamba/envs/rattler-build/lib"
@@ -55,7 +55,7 @@ if [ ! -d "$ENV_PREFIX" ] && [ "${TVBL_SKIP_ENV:-0}" != 1 ]; then
         -c https://repo.prefix.dev/emscripten-forge-dev \
         -c https://repo.prefix.dev/conda-forge \
         python numpy scipy 'matplotlib<3.11' autograd tqdm scikit-learn ipywidgets \
-        joblib setuptools pandas numba pytest pytest-benchmark pyjs \
+        joblib setuptools pandas pytest pytest-benchmark pyjs \
         networkx numexpr mako deprecated six autopep8 docutils packaging \
         pip h5py
 fi

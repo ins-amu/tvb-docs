@@ -10,8 +10,8 @@
 #   TVBL_WASM_ENV       existing emscripten env prefix (default: $MAMBA_ROOT_PREFIX/envs/tvbl-wasm)
 #   TVB_LIBRARY_SRC     local tvb_library checkout (default: ../tvb/tvb_library)
 #   TVB_LIBRARY_SPEC    pip requirement to use when TVB_LIBRARY_SRC is absent
-#   TVB_CPP_WASM_SO     prebuilt _cpp_hybrid*.so to stage into site-packages
-#   TVB_CPP_WASM_CONDA  prebuilt tvb-cpp-hybrid-*.conda to extract _cpp_hybrid*.so from
+#   TVB_CPP_WASM_SO     prebuilt _cpp*.so to stage into site-packages
+#   TVB_CPP_WASM_CONDA  prebuilt tvb-cpp-*.conda to extract _cpp*.so from
 #   PYJS_RUNNER         pyjs_code_runner binary
 #   HOST_PYTHON         host Python used only to build/copy pure-Python wheels
 #   TVBL_SKIP_ENV=1     do not create/recreate the wasm env
@@ -27,7 +27,7 @@ PYJS_RUNNER="${PYJS_RUNNER:-$HOME/.venvs/pyjs-runner/bin/pyjs_code_runner}"
 HOST_PYTHON="${HOST_PYTHON:-python3}"
 CACHE_DIR="${PYJS_CACHE_DIR:-$ROOT/wasm-tests/.cache}"
 PATCHED_PYJS="${PYJS_PATCH_DIR:-$ROOT/wasm-tests/.pyjs-patched}"
-TVB_LIBRARY_SPEC="${TVB_LIBRARY_SPEC:-tvb-library @ git+https://github.com/the-virtual-brain/tvb-root.git@8241da2b95eb28f1b6224e6e1fe38bbf10231e1d#subdirectory=tvb_library}"
+TVB_LIBRARY_SPEC="${TVB_LIBRARY_SPEC:-tvb-library @ git+https://github.com/the-virtual-brain/tvb-root.git@6ab8236677f4912167ead6cc76b2cd70143cc7fa#subdirectory=tvb_library}"
 
 if [ -z "${LD_LIBRARY_PATH:-}" ] && [ -d /tmp/marmaduke-tvb/micromamba/envs/rattler-build/lib ]; then
     export LD_LIBRARY_PATH="/tmp/marmaduke-tvb/micromamba/envs/rattler-build/lib"
@@ -55,7 +55,7 @@ if [ ! -d "$ENV_PREFIX" ] && [ "${TVBL_SKIP_ENV:-0}" != 1 ]; then
         -c https://repo.prefix.dev/emscripten-forge-dev \
         -c https://repo.prefix.dev/conda-forge \
         python numpy scipy 'matplotlib<3.11' autograd tqdm scikit-learn ipywidgets \
-        joblib setuptools pandas numba pytest pytest-benchmark pyjs \
+        joblib setuptools pandas pytest pytest-benchmark pyjs \
         networkx numexpr mako deprecated six autopep8 docutils packaging \
         pip h5py
 fi
@@ -90,7 +90,7 @@ if [ "${TVBL_SKIP_INSTALL:-0}" != 1 ]; then
             "${PIP[@]}" -Ccmake.args=-DTVB_CPP_BUILD_EXTENSION=OFF \
             --target "$TMP/tvb" "$TVB_LIBRARY_SPEC"
     fi
-    rm -f "$TMP/tvb/tvb/simulator/backend/cpp_hybrid"/*.abi3.so
+    rm -f "$TMP/tvb/tvb/simulator/backend/cpp"/*.abi3.so
     "${PIP[@]}" --target "$TMP/tvb-data" tvb-data
 
     rm -rf "$SITE_PACKAGES/tvb" "$SITE_PACKAGES/tvb_data" \
@@ -98,34 +98,36 @@ if [ "${TVBL_SKIP_INSTALL:-0}" != 1 ]; then
     cp -R "$TMP/tvb/." "$SITE_PACKAGES/"
     cp -R "$TMP/tvb-data/." "$SITE_PACKAGES/"
 
-    # Stage prebuilt emscripten _cpp_hybrid*.so if provided via TVB_CPP_WASM_SO,
-    # TVB_CPP_WASM_CONDA, or the recipe output directory.
-    CPH_SO_STAGE=""
+    # Stage prebuilt emscripten _cpp*.so if provided via TVB_CPP_WASM_SO,
+    # TVB_CPP_WASM_CONDA, or the recipe/local-channel output directory.
+    CPP_SO_STAGE=""
     if [ -n "${TVB_CPP_WASM_SO:-}" ] && [ -f "$TVB_CPP_WASM_SO" ]; then
-        CPH_SO_STAGE="$TVB_CPP_WASM_SO"
+        CPP_SO_STAGE="$TVB_CPP_WASM_SO"
     else
-        CPH_CONDA="${TVB_CPP_WASM_CONDA:-}"
-        if [ -z "$CPH_CONDA" ]; then
-            for cand in "$ROOT/wasm-tests/recipes/tvb-cpp-hybrid/output/emscripten-wasm32"/tvb-cpp-hybrid-*.conda; do
+        CPP_CONDA="${TVB_CPP_WASM_CONDA:-}"
+        if [ -z "$CPP_CONDA" ]; then
+            for cand in \
+                "$ROOT/wasm-tests/recipes/tvb-cpp/output/emscripten-wasm32"/tvb-cpp-*.conda \
+                "$ROOT/local-channel/emscripten-wasm32"/tvb-cpp-*.conda; do
                 if [ -f "$cand" ]; then
-                    CPH_CONDA="$cand"
+                    CPP_CONDA="$cand"
                 fi
             done
         fi
-        if [ -n "$CPH_CONDA" ] && [ -f "$CPH_CONDA" ]; then
-            echo "extracting _cpp_hybrid from $CPH_CONDA" >&2
-            rm -rf "$TMP/cph-pkg"
-            micromamba package extract "$CPH_CONDA" "$TMP/cph-pkg"
-            CPH_SO_STAGE="$(find "$TMP/cph-pkg" -type f -name '_cpp_hybrid*.so' | head -n 1)"
+        if [ -n "$CPP_CONDA" ] && [ -f "$CPP_CONDA" ]; then
+            echo "extracting _cpp from $CPP_CONDA" >&2
+            rm -rf "$TMP/cpp-pkg"
+            micromamba package extract "$CPP_CONDA" "$TMP/cpp-pkg"
+            CPP_SO_STAGE="$(find "$TMP/cpp-pkg" -type f -name '_cpp*.so' | head -n 1)"
         fi
     fi
-    if [ -n "$CPH_SO_STAGE" ] && [ -f "$CPH_SO_STAGE" ]; then
-        SO_NAME="$(basename "$CPH_SO_STAGE")"
-        rm -f "$SITE_PACKAGES/tvb/simulator/backend/cpp_hybrid"/*.abi3.so
-        install -m 755 "$CPH_SO_STAGE" "$SITE_PACKAGES/tvb/simulator/backend/cpp_hybrid/$SO_NAME"
+    if [ -n "$CPP_SO_STAGE" ] && [ -f "$CPP_SO_STAGE" ]; then
+        SO_NAME="$(basename "$CPP_SO_STAGE")"
+        rm -f "$SITE_PACKAGES/tvb/simulator/backend/cpp"/*.abi3.so
+        install -m 755 "$CPP_SO_STAGE" "$SITE_PACKAGES/tvb/simulator/backend/cpp/$SO_NAME"
         for dist in "$SITE_PACKAGES"/tvb_library-*.dist-info; do
             if [ -f "$dist/RECORD" ]; then
-                printf 'tvb/simulator/backend/cpp_hybrid/%s,,\n' "$SO_NAME" >> "$dist/RECORD"
+                printf 'tvb/simulator/backend/cpp/%s,,\n' "$SO_NAME" >> "$dist/RECORD"
             fi
         done
         echo "staged WASM extension: $SO_NAME" >&2
@@ -210,23 +212,30 @@ if should_run_chunk simulator "$@"; then
     run_chunk "simulator (top-level)" \
         simulator \
         --ignore=simulator/backend \
-        --ignore=simulator/hybrid
+        --ignore=simulator/mosaic
 fi
 if should_run_chunk simulator/backend "$@"; then
-    run_chunk "simulator/backend (nb)" \
+    run_chunk "simulator/backend (non-cpp)" \
         simulator/backend \
-        --ignore-glob=simulator/backend/test_cpp_hybrid_*.py
-    run_chunk "simulator/backend (cpp_hybrid battery)" \
-        simulator/backend/test_cpp_hybrid_battery.py
-    run_chunk "simulator/backend (cpp_hybrid models)" \
-        simulator/backend/test_cpp_hybrid_models.py
-    run_chunk "simulator/backend (cpp_hybrid)" \
-        "simulator/backend/test_cpp_hybrid_*.py" \
-        --ignore=simulator/backend/test_cpp_hybrid_battery.py \
-        --ignore=simulator/backend/test_cpp_hybrid_models.py
+        --ignore-glob=simulator/backend/test_cpp_*.py
+    run_chunk "simulator/backend (cpp models)" \
+        simulator/backend/test_cpp_models.py
+    run_chunk "simulator/backend (cpp classic & ir)" \
+        simulator/backend/test_cpp_classic_simulator.py \
+        simulator/backend/test_cpp_ir_and_runner.py
+    run_chunk "simulator/backend (cpp sweeps & bw)" \
+        simulator/backend/test_cpp_sweeps_and_features.py \
+        simulator/backend/test_cpp_balloon_windkessel.py
+    run_chunk "simulator/backend (cpp remaining)" \
+        "simulator/backend/test_cpp_*.py" \
+        --ignore=simulator/backend/test_cpp_models.py \
+        --ignore=simulator/backend/test_cpp_classic_simulator.py \
+        --ignore=simulator/backend/test_cpp_ir_and_runner.py \
+        --ignore=simulator/backend/test_cpp_sweeps_and_features.py \
+        --ignore=simulator/backend/test_cpp_balloon_windkessel.py
 fi
-if should_run_chunk simulator/hybrid "$@"; then
-    run_chunk "simulator/hybrid" simulator/hybrid
+if should_run_chunk simulator/mosaic "$@"; then
+    run_chunk "simulator/mosaic" simulator/mosaic
 fi
 
 exit "$STATUS"

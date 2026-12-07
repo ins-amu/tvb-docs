@@ -6,9 +6,9 @@ bibliography:
 
 # Conceptual Model
 
-The TVB Hybrid Simulator extends classic region-based TVB by allowing different brain regions or subnetworks to obey distinct local equations, state dimensions, integration steps, and coupling pathways. This page outlines the conceptual motivation, core building blocks, architectural ownership, time-stepping mechanics, and partition equivalence criteria for hybrid simulations.
+The TVB Mosaic Simulator (`tvb.simulator.mosaic`) extends classic region-based TVB by allowing different brain regions or subnetworks to obey distinct local equations, state dimensions, integration steps, and coupling pathways. This page outlines the conceptual motivation, core building blocks, architectural ownership, time-stepping mechanics, and partition equivalence criteria for mosaic simulations.
 
-## Why hybrid simulation?
+## Why mosaic simulation?
 
 Classic TVB models large-scale brain dynamics by coupling identical local neural mass or neural field models across a structural connectome [@sanzleon2013]. While powerful and computationally efficient, classic TVB assumes uniform local equations across all network nodes. In practice, distinct brain subsystems—such as sensory cortex, deep cerebellar nuclei, thalamic relay circuits, or striatum—exhibit specialized cytoarchitecture, local connectivity, and population compositions [@jansenRit1995; @stefanescu2008].
 
@@ -16,13 +16,13 @@ Researchers generally approach large-scale brain heterogeneity along two distinc
 1. **Spatial parameter variation within a shared model family:** Keeping a single local model family (e.g., Wilson-Cowan or Kuramoto) while allowing parameters, external drives, or structural connectivity weights to vary continuously or regionally across the cortex.
 2. **Heterogeneous multi-subnetwork modeling:** Assigning structurally distinct local model families (e.g., Jansen--Rit cortical columns versus reduced-set FitzHugh--Nagumo or thalamic population models) to distinct functional subnetworks.
 
-The hybrid simulator provides a unified framework for the second approach. It allows neuroinformatics users to assemble multi-model architectures within a single simulation framework while preserving rigorous control over structural connectivity, delays, and state routing.
+The mosaic simulator provides a unified framework for the second approach. It allows neuroinformatics users to assemble multi-model architectures within a single simulation framework while preserving rigorous control over structural connectivity, delays, and state routing.
 
 ---
 
 ## Core building blocks and ownership seams
 
-The hybrid architecture decomposes large-scale simulations into explicit hierarchical building blocks. Ownership is strictly stratified to prevent state corruption and race conditions:
+The mosaic architecture decomposes large-scale simulations into explicit hierarchical building blocks. Ownership is strictly stratified to prevent state corruption and race conditions:
 
 - **`Simulator`:** The global master orchestrator. It owns the overall `NetworkSet` and any global `Monitor`s (e.g., `TemporalAverage`, `Bold`, `Raw`), and maintains the master integration clock $\Delta t_0 = \min_b \Delta t_b$.
 - **`NetworkSet`:** The container owning the collection of `Subnetwork` instances and all `InterProjection`s that route activity between distinct subnetworks.
@@ -76,7 +76,7 @@ flowchart TB
 
 ## Time stepping: Single-rate and multirate clocks
 
-Hybrid simulations support two temporal execution modes:
+Mosaic simulations support two temporal execution modes:
 
 1. **Synchronous Single-Rate Stepping:** All subnetworks share a common integration time step $\Delta t$. At every tick, states are integrated, inter- and intra-projection histories are updated, and global monitors record state snapshots.
 2. **Integer-Multiple Multirate Stepping:** When subnetworks operate on disparate timescales (e.g., fast cortical spiking vs. slower metabolic or thalamic dynamics), subnetworks can declare integer-multiple time steps $\Delta t_b = \kappa_b \Delta t_0$, where $\Delta t_0 = \min_a \Delta t_a$ is the master clock interval.
@@ -88,9 +88,9 @@ Hybrid simulations support two temporal execution modes:
 
 ---
 
-## When does a hybrid partition match classic TVB?
+## When does a mosaic partition match classic TVB?
 
-A hybrid network partition reproduces classic TVB dynamics **in exact arithmetic** when:
+A mosaic network partition reproduces classic TVB dynamics **in exact arithmetic** when:
 - All subnetworks use the same local model family, parameters, integrators, initial states, and connectome blocks.
 - Post-summation coupling $g$ is strictly **linear** ($g\left(\sum_p z_p\right) = \sum_p g(z_p)$).
 
@@ -100,6 +100,6 @@ If coupling functions are nonlinear or include affine intercepts, splitting a co
 
 ## Next steps
 
-- Review [API contracts and pitfalls](hybrid-contracts.md) for strict matrix shapes, slot indexing conventions, and numerical precision notes.
-- Explore [Backends and parameter sweeps](hybrid-backends-and-sweeps.md) for executing Numba and C++ accelerated simulations.
-- Try out [Hands-on tutorials](hybrid-tutorials.md) for complete Python scripts implementing multi-model networks.
+- Review [API contracts and pitfalls](mosaic-contracts.md) for strict matrix shapes, slot indexing conventions, and numerical precision notes.
+- Explore [Backends and parameter sweeps](mosaic-backends-and-sweeps.md) for executing C++ SIMD accelerated simulations and parameter sweeps.
+- Try out [Hands-on tutorials](mosaic-tutorials.md) for complete Python scripts implementing multi-model networks.

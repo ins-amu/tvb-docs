@@ -13,7 +13,7 @@ real recordings such as EEG, MEG or fMRI (@sanzleon2013, @schirner2022).
 
 **New to TVB?** Read [What is TVB?](content/getting-started/what-is-tvb.md),
 then follow [Installation](content/getting-started/installation.md) instructions and the
-[Quickstart guide](content/getting-started/quickstart-guide.md).
+[Quickstart guide](content/getting-started/quickstart-guide.ipynb).
 
 ## Navigating the documentation
 
@@ -23,8 +23,8 @@ then follow [Installation](content/getting-started/installation.md) instructions
 | **Getting started** | What TVB is, how to install it, and a first simulation | [What is TVB?](content/getting-started/what-is-tvb.md) |
 | **User guide** | How to build, run and analyse simulations: building blocks, preparing data, understanding output, parameter sweeps, inference, high-performance computing and high-resolution simulations | [Mathematical framework](content/user-guide/mathematical-framework.md) |
 | **Model zoo** | Detailed explanations of the neural mass models available in TVB, and instructions how to add your own | [Introduction](content/model-zoo/intro.md) |
-| **API reference** | Technical reference for TVB's code | TO ADD |
-| **Extended tutorials** | Complete worked examples for specific research applications | TO ADD |
+| **API reference** | Technical reference for TVB's code | [API reference](content/reference/api/index.md) |
+| **Extended tutorials** | Complete worked examples for specific research applications | Will come soon |
 
 Look up unfamiliar terms in the [Glossary](content/glossary.md). If you have an issue or want to contribute to these docs, go to [Community & contributing](content/about/about-this-site.md).
 

@@ -83,8 +83,27 @@ class TestDevServerMascot(unittest.TestCase):
             self.assertEqual(resp.status, 200)
             html_bytes = resp.read()
         expected_tag = dev_server.ABOUT_MASCOT_TAG
-        self.assertIn(expected_tag + b"</body>", html_bytes)
+        self.assertIn(expected_tag, html_bytes)
         self.assertEqual(html_bytes.count(b'id="tvb-about-mascot-script"'), 1)
+        self.assertIn(dev_server.LITE_LINKS_TAG + b"</body>", html_bytes)
+
+    def test_single_fetch_data_redirects_for_lite_and_notebooks(self) -> None:
+        class _NoRedirectHandler(urllib.request.HTTPRedirectHandler):
+            def redirect_request(self, req, fp, code, msg, headers, newurl):
+                return None
+
+        opener = urllib.request.build_opener(_NoRedirectHandler)
+        url = (
+            f"{self.base_url}/lite/lab/index.html.data"
+            "?path=getting-started%2Fquickstart-guide.ipynb&_routes=routes%2F%24"
+        )
+        with opener.open(url) as resp:
+            self.assertEqual(resp.status, 204)
+            self.assertEqual(
+                resp.headers.get("X-Remix-Redirect"),
+                "/lite/lab/index.html?path=getting-started%2Fquickstart-guide.ipynb",
+            )
+            self.assertEqual(resp.headers.get("X-Remix-Reload-Document"), "true")
 
 
 if __name__ == "__main__":

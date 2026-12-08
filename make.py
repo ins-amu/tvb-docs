@@ -474,6 +474,7 @@ def fp_docs() -> str:
             "tools/build_glossary.mjs",
             "tools/build_site_search.mjs",
             "tools/stage_about_mascot.mjs",
+            "tools/stage_lite_links.mjs",
             "tools/build_contributors.py",
             "tools/stage_lite.py",
         ],
@@ -927,6 +928,7 @@ def task_docs() -> None:
     )
     run(["node", "tools/stage_phaseplane.mjs"])
     run(["node", "tools/stage_about_mascot.mjs"])
+    run(["node", "tools/stage_lite_links.mjs"])
     run(
         [
             venv_python(),
@@ -946,7 +948,7 @@ def task_docs() -> None:
 
 def task_test() -> None:
     ensure_venv()
-    run(["node", "--test", "tests/test_site_search.mjs", "tests/test_about_mascot.mjs"])
+    run(["node", "--test", "tests/test_site_search.mjs", "tests/test_about_mascot.mjs", "tests/test_lite_links.mjs"])
     run(
         ["uv", "run", "--with", "pytest", "pytest", "-q", "tests", tvbl_test_dir()],
         env=build_env({"PYTHONPATH": f".{os.pathsep}content/_code"}),

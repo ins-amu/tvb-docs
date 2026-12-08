@@ -30,6 +30,7 @@ import sys
 import threading
 import time
 from typing import Callable
+from urllib.parse import parse_qsl, urlencode
 import urllib.request
 
 _TOOLS_DIR = str(Path(__file__).resolve().parent)
@@ -51,6 +52,7 @@ HOP_BY_HOP = {
 
 SITE_SEARCH_TAG = b'<script id="tvb-site-search-script" type="module" src="/site-search.mjs"></script>'
 ABOUT_MASCOT_TAG = b'<script id="tvb-about-mascot-script" type="module" src="/about-mascot.mjs"></script>'
+LITE_LINKS_TAG = b'<script id="tvb-lite-links-script" type="module" src="/lite-links.mjs"></script>'
 
 
 @dataclass
@@ -350,6 +352,24 @@ class UnifiedDevHandler(SimpleHTTPRequestHandler):
             self.end_headers()
             return
 
+        # In live `myst start` mode (staticBuild=false), React Router intercepts
+        # `<Link>` clicks to /lite/* and /notebooks/* by fetching `<path>.data`.
+        # Reply with a Remix reload redirect so the browser loads the static route.
+        if path_only.startswith(("/lite/", "/notebooks/")) and path_only.endswith(".data"):
+            clean_path = path_only[: -len(".data")]
+            query = self.path.split("?", 1)[1] if "?" in self.path else ""
+            if query:
+                kept = [(k, v) for k, v in parse_qsl(query, keep_blank_values=True) if k != "_routes"]
+                if kept:
+                    clean_path = f"{clean_path}?{urlencode(kept)}"
+            self.send_response(204)
+            self.send_header("X-Remix-Redirect", clean_path)
+            self.send_header("X-Remix-Status", "302")
+            self.send_header("X-Remix-Reload-Document", "true")
+            self.send_header("Content-Length", "0")
+            self.end_headers()
+            return
+
         if path_only.startswith("/lite/"):
             if not self.lite_dir.is_dir():
                 msg = (
@@ -376,6 +396,12 @@ class UnifiedDevHandler(SimpleHTTPRequestHandler):
 
         if path_only == "/about-mascot.mjs":
             js_path = self.root / "content" / "_static" / "about-mascot.mjs"
+            if js_path.is_file():
+                self._send_bytes(200, "application/javascript; charset=utf-8", js_path.read_bytes())
+                return
+
+        if path_only == "/lite-links.mjs":
+            js_path = self.root / "content" / "_static" / "lite-links.mjs"
             if js_path.is_file():
                 self._send_bytes(200, "application/javascript; charset=utf-8", js_path.read_bytes())
                 return
@@ -461,6 +487,14 @@ class UnifiedDevHandler(SimpleHTTPRequestHandler):
                 and (self.root / "content" / "_static" / "about-mascot.mjs").is_file()
             ):
                 body = body.replace(b"</body>", ABOUT_MASCOT_TAG + b"</body>", 1)
+
+            if (
+                "text/html" in ctype
+                and b"</body>" in body
+                and b'id="tvb-lite-links-script"' not in body
+                and (self.root / "content" / "_static" / "lite-links.mjs").is_file()
+            ):
+                body = body.replace(b"</body>", LITE_LINKS_TAG + b"</body>", 1)
 
             self.send_response(resp.status, resp.reason)
             for k, v in resp.getheaders():

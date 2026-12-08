@@ -34,7 +34,7 @@ The main components of a TVB simulation are:
 
 - **As a Python library:** the `tvb-library` package, which these docs
   focus on. You build and run simulations in scripts or notebooks. See
-  [Installation](installation.md) and [Quickstart guide](quickstart-guide.md).
+  [Installation](installation.md) and [Quickstart guide](quickstart-guide.ipynb).
 
 % REVIEW: decide how prominently to feature the TVB website and web interface.
 - **Through the web interface:** TVB also has a graphical interface, available
@@ -51,8 +51,8 @@ The main components of a TVB simulation are:
 ## Getting help
 
 % REVIEW: link to the Community & contributing page once it exists.
-For help, the user forum and ways to get involved, see Community &
-contributing (TO ADD).
+For help, the user forum and ways to get involved, see [Community &
+contributing](../about/about-this-site.md).
 
 ## Citing TVB
 
@@ -64,4 +64,4 @@ If you use TVB, please cite the following papers:
 ## Next steps
 
 - [Installation](installation.md): install TVB on your computer.
-- [Quickstart guide](quickstart-guide.md): run your first simulation.
+- [Quickstart guide](quickstart-guide.ipynb): run your first simulation.

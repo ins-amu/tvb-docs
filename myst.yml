@@ -55,17 +55,18 @@ site:
   # -1, -2, ...). After renaming/adding source files, re-check the slugs
   # listed in _build/site/config.json and update these links.
   nav:
+    - title: Getting started
+      url: /what-is-tvb
+    - title: User guide
+      url: /mathematical-framework
+    - title: Model zoo
+      url: /intro
     - title: Tutorials
-      url: /index
-    - title: How-to guides
+      url: /tut-index
+    - title: API reference
       url: /index-1
-    - title: Reference
-      url: /index-2
-    - title: Explanation
-      url: /index-4
     - title: Glossary
       url: /glossary
-    - title: Demos
-      url: /index-5
     - title: Launch Lab
       url: /lite/lab/index.html
+

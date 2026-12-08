@@ -42,6 +42,6 @@ A three-part tutorial series investigating the structural and functional consequ
 
 ---
 
-For task-oriented recipes see [How-to guides](../howtos/index.md),
-for precise facts see [Reference](../reference/index.md), and for background
-concepts see [Explanation](../explanation/index.md).
+For in-depth guides see the [User Guide](../user-guide/mathematical-framework.md),
+for neural mass models see the [Model Zoo](../model-zoo/intro.md), and for
+technical details see the [API Reference](../reference/api/index.md).

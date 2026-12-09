@@ -118,15 +118,38 @@ parts:
           - file: content/demos/exploring_longer_time_series.ipynb
           - file: content/demos/exploring_the_bold_monitor.ipynb
           - file: content/demos/exploring_a_surface_mesh.ipynb
+      - title: Scripting Tutorials
+        sections:
+          - file: content/tutorials/region-simulation.ipynb
+          - file: content/tutorials/surface-simulation.ipynb
+          - file: content/tutorials/exploring-a-model.ipynb
+          - file: content/tutorials/visual-evoked-responses.ipynb
+          - file: content/tutorials/resting-state-networks.ipynb
+          - file: content/tutorials/epilepsy-modeling.ipynb
       - title: Structural Lesion Studies
         sections:
-          - file: content/demos/sandbox/tutorial_s7_ModelingTheImpactOfStructuralLesionsPart1.ipynb
-          - file: content/demos/sandbox/tutorial_s8_ModelingTheImpactOfStructuralLesionsPart2.ipynb
-          - file: content/demos/sandbox/tutorial_s9_ModelingTheImpactOfStructuralLesionsPart3.ipynb
+          - file: content/tutorials/structural-lesions-part1.ipynb
+          - file: content/tutorials/structural-lesions-part2.ipynb
+          - file: content/tutorials/structural-lesions-part3.ipynb
+      - title: GUI Tutorials
+        sections:
+          - file: content/gui/gui-getting-started.md
+          - file: content/gui/gui-brain-network-model.md
+          - file: content/gui/gui-modeling-epilepsy.md
+      - file: content/tutorials/video-lectures.md
     
   - caption: Reference
     chapters:
       - file: content/reference/api/index.md
+      - title: Web Interface Reference
+        sections:
+          - file: content/reference/gui/gui-ref-overview.md
+          - file: content/reference/gui/gui-ref-user-project.md
+          - file: content/reference/gui/gui-ref-simulator.md
+          - file: content/reference/gui/gui-ref-visualizers.md
+          - file: content/reference/gui/gui-ref-analyze.md
+          - file: content/reference/gui/gui-ref-stimulus.md
+          - file: content/reference/gui/gui-ref-connectivity.md
 
 
   - caption: Glossary

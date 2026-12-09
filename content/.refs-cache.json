@@ -162,6 +162,18 @@
     "title": "Modulation of excitatory synaptic coupling facilitates synchronization and complex dynamics in a nonlinear model of neuronal dynamics",
     "year": 2003
   },
+  "10.1016/j.jneumeth.2009.07.007": {
+    "authors": [
+      "Hagmann",
+      "Jirsa",
+      "Knock",
+      "Kötter",
+      "McIntosh",
+      "Sporns"
+    ],
+    "title": "The effects of physiologically plausible connectivity structure on local and global dynamics in large scale brain models",
+    "year": 2009
+  },
   "10.1016/j.neunet.2023.03.040": {
     "authors": [
       "Bartolomei",
@@ -210,6 +222,15 @@
     ],
     "title": "Whole-brain anatomical networks: Does the choice of nodes matter?",
     "year": 2010
+  },
+  "10.1016/j.neuroimage.2012.01.082": {
+    "authors": [
+      "Boynton",
+      "Engel",
+      "Heeger"
+    ],
+    "title": "Linear systems analysis of the fMRI signal",
+    "year": 2012
   },
   "10.1016/j.neuroimage.2013.06.018": {
     "authors": [
@@ -661,6 +682,16 @@
     "title": "A model of neuronal bursting using three coupled first order differential equations",
     "year": 1984
   },
+  "10.1103/PhysRevE.91.010701": {
+    "authors": [
+      "Bernard",
+      "El Houssaini",
+      "Ivanov",
+      "Jirsa"
+    ],
+    "title": "Seizures, refractory status epilepticus, and depolarization block as endogenous brain activities",
+    "year": 2015
+  },
   "10.1103/PhysRevLett.77.960": {
     "authors": [
       "Haken",
@@ -892,6 +923,26 @@
     "title": "A Low Dimensional Description of Globally Coupled Heterogeneous Neural Networks of Excitatory and Inhibitory Neurons",
     "year": 2008
   },
+  "10.1371/journal.pcbi.1000408": {
+    "authors": [
+      "Alstott",
+      "Breakspear",
+      "Cammoun",
+      "Hagmann",
+      "Sporns"
+    ],
+    "title": "Modeling the Impact of Lesions in the Human Brain",
+    "year": 2009
+  },
+  "10.1371/journal.pcbi.1004209": {
+    "authors": [
+      "Bernard",
+      "Jirsa",
+      "Naze"
+    ],
+    "title": "Computational Modeling of Seizure Dynamics Using Coupled Neuronal Networks: Factors Shaping Epileptiform Activity",
+    "year": 2015
+  },
   "10.1371/journal.pcbi.1007019": {
     "authors": [
       "Dumont",
@@ -984,6 +1035,20 @@
     ],
     "title": "The Virtual Brain: a simulator of primate brain network dynamics",
     "year": 2013
+  },
+  "10.3389/fninf.2014.00036": {
+    "authors": [
+      "Domide",
+      "Jirsa",
+      "Knock",
+      "McIntosh",
+      "Mersmann",
+      "Pezard",
+      "Sanz-Leon",
+      "Woodman"
+    ],
+    "title": "Integrating neuroinformatics tools in TheVirtualBrain",
+    "year": 2014
   },
   "10.3390/brainsci13081142": {
     "authors": [

@@ -36,13 +36,14 @@ The main components of a TVB simulation are:
   focus on. You build and run simulations in scripts or notebooks. See
   [Installation](installation.md) and [Quickstart guide](quickstart-guide.ipynb).
 
-% REVIEW: decide how prominently to feature the TVB website and web interface.
-- **Through the web interface:** TVB also has a graphical interface, available
-  as a downloadable distribution from the
-  [TVB website](https://www.thevirtualbrain.org). There, work is organised
-  into projects: you can import data such as connectivity files, run
-  simulations, share data between projects and users, and export results for
-  analysis in Python, MATLAB or R.
+- **Through the web interface:** TVB also provides a graphical web interface
+  (`tvb-framework`), available as a downloadable distribution from the
+  [TVB website](https://www.thevirtualbrain.org/tvb/zwei/brainsimulator-software).
+  Work is organised into projects: you can import data such as connectivity
+  files, run simulations, share data between projects and users, and export
+  results for analysis in Python, MATLAB or R. See the
+  [GUI Tutorials](../gui/gui-getting-started.md) and the
+  [Web Interface Reference](../reference/gui/gui-ref-overview.md).
 
 % REVIEW: decide whether JupyterLite stays part of the site (keep consistent with the README). Link only works in the full (CI) build.
 - **In your browser:** run simulations without installing anything, using

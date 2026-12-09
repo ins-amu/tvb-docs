@@ -2,10 +2,11 @@
 title: User & Project Areas
 ---
 
-# Web Interface: User & Project Areas
+# User & Project Areas
 
 ## User
 
+(tvb-settings)=
 ### TVB Settings
 
 Once started, TVB should automatically open your default browser and start on 
@@ -24,72 +25,72 @@ These are the configurable settings for TVB. Note that the `Name` of the adminis
 is the only one that cannot be changed later on. The others will be accessible afterward
 from the profile page of the administrator. These settings are:
 
-Administrator User Name:
-    the name of the administrator. Default value here is `admin`.
-    Remember it, as you will need this account for validating other accounts created with `Register` function.
+- **Administrator User Name:**
+  the name of the administrator. Default value here is `admin`.
+  Remember it, as you will need this account for validating other accounts created with `Register` function.
 
-Password:
-    the password of the administrator. Default value here is `pass`.
-    Remember it, as you will need it at a first login.
-    This password can be changed later by clicking the `Change password` link, from the profile page
-    (available only after a login).
+- **Password:**
+  the password of the administrator. Default value here is `pass`.
+  Remember it, as you will need it at a first login.
+  This password can be changed later by clicking the `Change password` link, from the profile page
+  (available only after a login).
 
-Administrator Email:
-    the email of the administrator. Emails requesting validations for new users will
-    be sent to this address. This can be changed by clicking the `edit` link from the
-    profile page.
+- **Administrator Email:**
+  the email of the administrator. Emails requesting validations for new users will
+  be sent to this address. This can be changed by clicking the `edit` link from the
+  profile page.
 
-Root folder for all projects:
-    this is the root storage for TVB. All your projects will be stored here, as well
-    as the logging file and the files used as input and output for the backend server.
-    Please provide here a valid folder path, on a drive which has enough space for storing TVB data.
-    This field will be present on the settings page later on, but you won't be able to change it.
-    In case you are forced to change this path/folder, we recommend that you export your
-    existing projects, stop TVB, start it with the clean option (and configure
-    new folder) and then import your projects back into the system.
+- **Root folder for all projects:**
+  this is the root storage for TVB. All your projects will be stored here, as well
+  as the logging file and the files used as input and output for the backend server.
+  Please provide here a valid folder path, on a drive which has enough space for storing TVB data.
+  This field will be present on the settings page later on, but you won't be able to change it.
+  In case you are forced to change this path/folder, we recommend that you export your
+  existing projects, stop TVB, start it with the clean option (and configure
+  new folder) and then import your projects back into the system.
 
-Max Disk Size (in MB):
-    Is the amount of disk space that you (as administrator) can specify as the
-    limit for each user, to occupy with TVB data. When a user exceeds this limit,
-    they are no longer allowed to run simulations or other operations producing
-    data. When this limit is exceeded, the user will still be able to
-    visualize their previously created data, and, if desired, to remove data for making space for new results.
-    For instance:
+- **Max Disk Size (in MB):**
+  Is the amount of disk space that you (as administrator) can specify as the
+  limit for each user, to occupy with TVB data. When a user exceeds this limit,
+  they are no longer allowed to run simulations or other operations producing
+  data. When this limit is exceeded, the user will still be able to
+  visualize their previously created data, and, if desired, to remove data for making space for new results.
+  For instance:
 
-        - A default region level simulation with length 1000 ms takes
-          approximatively 1 MB of disk space.
-        - A surface level simulation, with Local Connectivity pre-computed,
-          Raw monitor and length of 10 ms takes 280 MB.
+  - A default region level simulation with length 1000 ms takes
+    approximatively 1 MB of disk space.
+  - A surface level simulation, with Local Connectivity pre-computed,
+    Raw monitor and length of 10 ms takes 280 MB.
 
-    Default value here is 5GB. We validate upon setup that a value not greater than the available physical
-    disk free space is specified. In case you later get errors when running simulations (with `disk full`
-    messages), but you still have free space on your hard-drive, feel free to come on this settings page and
-    increase this value of space allocated to TVB.
+  Default value here is 5GB. We validate upon setup that a value not greater than the available physical
+  disk free space is specified. In case you later get errors when running simulations (with `disk full`
+  messages), but you still have free space on your hard-drive, feel free to come on this settings page and
+  increase this value of space allocated to TVB.
 
-DB engine:
-    For benchmarking purposes currently supported are *sqlite* and *postgresql*
-    databases. You will need to provide a valid database URL in case you choose
-    postgresql. In the case of sqlite a default `tvb-database.db` will always
-    be used. Please take into consideration that when switching to a new database
-    **your existing data will be lost**.
+- **DB engine:**
+  For benchmarking purposes currently supported are *sqlite* and *postgresql*
+  databases. You will need to provide a valid database URL in case you choose
+  postgresql. In the case of sqlite a default `tvb-database.db` will always
+  be used. Please take into consideration that when switching to a new database
+  **your existing data will be lost**.
 
-Server name:
-    usually the IP of the server that will run TVB. You can also leave it as the default
-    if you are just running TVB locally.
+- **Server name:**
+  usually the IP of the server that will run TVB. You can also leave it as the default
+  if you are just running TVB locally.
 
-Cherrypy port:
-    the port used by cherrypy. You need to make sure this port is not used by some other
-    application otherwise TVB will not start.
+- **Cherrypy port:**
+  the port used by cherrypy. You need to make sure this port is not used by some other
+  application otherwise TVB will not start.
 
-Deploy on cluster:
-    set true if you want to run TVB on a cluster environment.
+- **Deploy on cluster:**
+  set true if you want to run TVB on a cluster environment.
 
-RPC server:
-    if you are not running on a cluster, this will be the port used by the backend server. If
-    `Deploy on cluster` is checked this will not be used.
+- **RPC server:**
+  if you are not running on a cluster, this will be the port used by the backend server. If
+  `Deploy on cluster` is checked this will not be used.
 
-Maximum number of vertices: 
-    maximum number of vertices for a surface.
+- **Maximum number of vertices:**
+  maximum number of vertices for a surface.
 
 After selecting your desired settings press the `Apply` button. This will restart TVB with the
 new settings. The restart could take a few minutes.
@@ -182,11 +183,11 @@ It is although recommended for you to change the password and the email address 
 especially if you are working in a LAN and your computer is not having a strong firewall.
 
 ```{figure} figures/user_change_account.webp
-:alt: user change account
+:alt: Changing current user's email address and password
 :width: 90%
-```
 
 Changing current user's email address and password
+```
 
 If you are using TVB in a shared environment (e.g. installed on a server and accessed from remote by multiple
 people), you could follow the following steps:
@@ -227,8 +228,6 @@ more detail in the sections below:
 - Operations
 - Data Structure
 - Saved Figures
-    
-|
 
 ```{figure} figures/project.webp
 :alt: The Project second level menu
@@ -267,6 +266,7 @@ Upon first user registration, a default project is created for you:
 The default Project
 ```
 
+(basic-properties)=
 ### Basic Properties
 
 From this page you can export the project or delete it.
@@ -323,6 +323,7 @@ images from another project, you will have to switch to that project.
 The Image Archive page
 ```
 
+(operations)=
 ### Operations
 
 A table with the history of operations related to the currently selected
@@ -336,6 +337,7 @@ cancel any operation:
 The operation page with default operations
 ```
 
+(data-structure)=
 ### Data Structure
 
 This page shows all datatypes of a project in a tree view.
@@ -397,9 +399,5 @@ The data upload overlay
 
 For a detailed description of the supported file formats see [Data Requirements & Formats](../../user-guide/data/requirements.md)
 
-Launching any uploader with success will generate you a new leaf in the Tree 
+Launching any uploader with success will generate you a new leaf in the Tree
 displayed centrally on this page.
-
-.. this is a hack needed by the online help. The Project page docs have to include the
-   visualizers docs because visualizers launched from the project page live in it's context.
-   The body of the only directive is emitted only when the online_help tag is defined

@@ -2,7 +2,7 @@
 title: Stimulus Area
 ---
 
-# Web Interface: Stimulus Area
+# Stimulus Area
 
 ## Stimulus
 
@@ -33,11 +33,11 @@ On this page we can define a stimulus temporal profile for the connectivity node
 ```
 
 On the left column, we have configurable fields that allows us to:
-	
-    - load a preexisting `Region Stimulus` entity,
-    - enter the name for a new entity and
-    - select the associated `Connectivity` matrix that will be used to create a stimulus pattern.
-    - Most importantly, we can select the Temporal Equation that defines the profile and play with its parameters.
+
+- load a preexisting `Region Stimulus` entity,
+- enter the name for a new entity and
+- select the associated `Connectivity` matrix that will be used to create a stimulus pattern.
+- Most importantly, we can select the Temporal Equation that defines the profile and play with its parameters.
 
 On the right column, the stimulus temporal profile is presented, with constant refresh,
 as the user changes the Temporal Equation parameters on the left.
@@ -46,8 +46,8 @@ From the action bar in the most right side you can go to the next step in config
 
 **Set Region Scaling** page (step 2) where you can:
 
-    - select the nodes to which the temporal stimulus will be applied and
-    - set the scaling value (stimulus strength) for each of the nodes independently.
+- select the nodes to which the temporal stimulus will be applied and
+- set the scaling value (stimulus strength) for each of the nodes independently.
 
 ```{figure} figures/stimulus_region_set_scaling.webp
 :alt: Preview for node selection in Stimulus on region level
@@ -76,12 +76,12 @@ Preview for Stimulus Surface equations
 ```
 
 On the left column:
-    
-    - choose a preexisting `Surface Stimulus` or
-    - enter the name for a new entity and
-    - select the associated `Surface` datatype.
-    - select the Spatial Equation that describes the spatial spread of the stimulus and set its parameters.
-    - select the Temporal Equation and set its parameters.
+
+- choose a preexisting `Surface Stimulus` or
+- enter the name for a new entity and
+- select the associated `Surface` datatype.
+- select the Spatial Equation that describes the spatial spread of the stimulus and set its parameters.
+- select the Temporal Equation and set its parameters.
 
 On the right column, the stimulus temporal and spatial profiles are presented, with constant refresh,
 as the user changes the equation parameters on the left.
@@ -90,11 +90,9 @@ From the action bar in the right side you have access to:
 
 **Edit Focal Points and View** page (step 2) where you are able to select the spatial focal points:
 
-    - click on the surface, a pin will point you the selected vertex;
-    - click on `Add Focal Point` button to mark this vertex, an orange arrow will mark the added point;
-    - repeat for each focal point you want added.
-
-|
+- click on the surface, a pin will point you the selected vertex;
+- click on `Add Focal Point` button to mark this vertex, an orange arrow will mark the added point;
+- repeat for each focal point you want added.
 
 ```{figure} figures/stimulus_surface_set_focal_points.webp
 :alt: Preview for selecting the focal points of a Surface Level Stimulus
@@ -103,12 +101,12 @@ From the action bar in the right side you have access to:
 Preview for selecting the focal points of a Surface Level Stimulus
 ```
 
-On the right column you will have the list of the selected focal points. You can 
-delete them independently.  
+On the right column you will have the list of the selected focal points. You can
+delete them independently.
 
-.. hint :: 
-
-    The spatial pattern will be centered around the focal points.
+:::{hint}
+The spatial pattern will be centered around the focal points.
+:::
 
 Finally, click on **Save New Stimulus Surface** button to create the
 new stimulus entity; but do not forget to give it a meaningful name

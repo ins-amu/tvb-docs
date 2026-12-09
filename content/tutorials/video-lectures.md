@@ -2,9 +2,9 @@
 title: Video Lectures
 ---
 
-# Video Lectures (TVB EduCases)
+# Video Lectures
 
-The *TVB EduPack* on the main [The Virtual Brain website](https://www.thevirtualbrain.org/tvb/zwei/newswire-educase) hosts video lectures covering both the Web GUI and Python scripting interfaces, including lectures reproducing peer-reviewed neuroscience studies.
+The *TVB EduPack* (TVB EduCases) on the main [The Virtual Brain website](https://www.thevirtualbrain.org/tvb/zwei/newswire-educase) hosts video lectures covering both the Web GUI and Python scripting interfaces, including lectures reproducing peer-reviewed neuroscience studies.
 
 ## Web Interface & Basics
 

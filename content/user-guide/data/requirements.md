@@ -8,9 +8,6 @@ bibliography:
 
 This reference details TVB's supported import, export, and project-exchange file formats across connectivity matrices, cortical surfaces, region mappings, sensors, projection matrices, and time series. For a full anatomical walkthrough of TVB's default dataset, see [Default Data](default-data.md).
 
-﻿.. _data_formats:
-
-
 The purpose of this chapter is to provide some details about the way TVB
 instance/installation can exchange data with other TVB instances, or with 
 other applications available in the neuroscience community. Currently, there are
@@ -47,11 +44,11 @@ Before proceeding with more details about data exchange, it would be helpful to
 give you an idea how TVB stores its data. Basically there are two major
 storage areas:
 
-#. *Database* - where general information/metadata and relations between
+1. *Database* - where general information/metadata and relations between
    stored elements are stored (e.g. assignment of data to a project, data metadata
    - creation date, owner, etc...)
 
-#. *Disk* - here we store "the real" data in a HDF5 format 
+2. *Disk* - here we store "the real" data in a HDF5 format
    (http://www.hdfgroup.org/HDF5). This means that for each data type (e.g.
    surface, connectivity, time series) we store on the disk, we have a folder
    containing a HDF5 / H5 file which contains all data (e.g. vertices,
@@ -64,8 +61,6 @@ storage areas:
    - allows assignment of metadata on every level
    - is a format agreed upon by the community and can be used/opened with
      different tools/languages (Python, Matlab, java, C++ ...)
-
-|
 
 An important aspect of TVB storage is that each data/datatype has a GUID,
 which makes it unique on every system where that data exists.
@@ -100,8 +95,6 @@ each of the H5 files has a structure as described above in
 TVB Storage section.
 :::
 
-|
-
 ### Import Project
 
 A project exported on one system can now be imported on another machine. In the
@@ -126,9 +119,9 @@ choose to export individual pieces of data.
 The *Export Datatype* operation can be done in two ways: with or without links.
 
 Export in **TVB Format** (without links) results in a file with a format specific to TVB; it is not
-a standard format that can be used automatically by other software. This is 
+a standard format that can be used automatically by other software. This is
 basically HDF5/H5 format
-[[http://www.hdfgroup.org/HDF5](http://www.hdfgroup.org/HDF5)] which, for each
+([http://www.hdfgroup.org/HDF5](http://www.hdfgroup.org/HDF5)) which, for each
 data type, contains both data and metadata. These files can be easily opened in
 Python / Matlab / Java / C++ for additional processing.
 
@@ -139,8 +132,8 @@ in a ZIP file, which contains an HDF5/H5 file for each exported datatype.
 
 In case you want to process HDF5 files with Matlab you can find API
 documentation here:
-    
-    http://www.mathworks.com/help/matlab/ref/hdf5read.html
+
+[http://www.mathworks.com/help/matlab/ref/hdf5read.html](http://www.mathworks.com/help/matlab/ref/hdf5read.html)
 
 :::{note}
 The HDF5 functionality referenced above was only introduced in Matlab 2011a.
@@ -156,15 +149,15 @@ but for now, the HDF5 is the only format available at export time.
 As a result of a Simulation or Analyze function, TVB can generate either a data
 type or a group of data types. Each of such structures can be exported as follows:
 
-#. if a simple data type is exported, the result is a single HDF5 file.
-#. if a data type group is exported, the result is a ZIP file containing:
+1. if a simple data type is exported, the result is a single HDF5 file.
+2. if a data type group is exported, the result is a ZIP file containing:
 
    - a list of folders for each operation
    - each operation folder containing a list of HDF5 files, one for each data type
      included in the exported group. Each file has structure/details as described above in the case of
      simple data type export. *This format applies to any TVB data type.*
 
-#. if a simple data type is exported with links, the result is a ZIP file containing a HDF5 file for
+3. if a simple data type is exported with links, the result is a ZIP file containing a HDF5 file for
    the exported datatype and a HDF5 file for each linked datatype.
 
 ## Import Data
@@ -185,8 +178,6 @@ This MAX value is defined and can be changed in the Application Settings
 area, depending on the configuration/performance of your hardware. 
 :::
 
-|
-
 ### Import Data in TVB Format
 
 In correlation with export operations, TVB interface allows import of data in
@@ -196,38 +187,32 @@ follows:
 
 ### File Format
 
-#. If user uploads a ZIP file, the system has to decide if it represents
+1. If user uploads a ZIP file, the system has to decide if it represents
    a datatype with links or a datatype group. More specifically, if it finds
    folders inside the zip file, it will know it is a DatatypeGroup import, otherwise
    it is an import with links.
 
-#. If user uploads a simple HDF5/H5 file, the system assumes that a simple data
+2. If user uploads a simple HDF5/H5 file, the system assumes that a simple data
    type is imported and tries to process the file accordingly. Basically it
    reads the metadata stored in the root node group and determines the data type
    (e.g. connectivity, time series ...). Based on the detected type of data, the
    rest of the details are filled and the object is stored in the database.
 
-|
-|
-
 ### Import Volume Time Series from NIFTI-1 Format
 
-NIFTI [http://www.nitrc.org/projects/nifti ] is a standard format maintained by
+[NIFTI](http://www.nitrc.org/projects/nifti) is a standard format maintained by
 "The Neuroimaging Informatics Technology Initiative (NIfTI) and NIfTI Data
 Format Working Group" and allows the exchange of data with different meanings
 (imaging data, statistical values, etc.; stored as vectors, matrix, label set or
-mesh). NIFTI data can be stored in <.nii> or <.hdr+.img> files, or any of these
-in zipped format (<.gz> files).
+mesh). NIFTI data can be stored in `.nii` or `.hdr+.img` files, or any of these
+in zipped format (`.gz` files).
 
 For the moment, TVB accommodates import of Volume Time Series from NIFTI files.
 
 ### File Format
 
-For import, TVB users can upload either .nii or .gz files containing NIFTI data
-in the format specified by [http://www.nitrc.org/projects/nifti]
-
-|
-|
+For import, TVB users can upload either `.nii` or `.gz` files containing NIFTI data
+in the format specified by [http://www.nitrc.org/projects/nifti](http://www.nitrc.org/projects/nifti).
 
 ### Import Sensors
 
@@ -243,15 +228,13 @@ During import, the user might upload either a TXT file or a zipped TXT in bz2
 format. This TXT file should contain data separated by spaces and grouped as
 follows:
 
-#. each line contains details of a sensor
-#. for each sensor there are four or seven columns
+1. each line contains details of a sensor
+2. for each sensor there are four or seven columns
 
    - first column represents the name / label of the sensor
    - next three columns represents the position of sensor (x, y, z)
    - next three columns (if present) represents the orientation of sensor.
      These are required only for MEG sensors.
-
-|
 
 ### Import Connectivity from ZIP
 
@@ -262,14 +245,14 @@ contain files with connectivity details as follows:
 
 ZIP file should include files with the following naming schema and format:
 
-#. If any file name contains "weight", it will be considered as the container
+1. If any file name contains "weight", it will be considered as the container
    for connectivity weights and the parse process expects the following format:
 
    - text file containing values separated by spaces / tabs
    - contains a matrix of weights
    - any value greater than zero is considered as a connection. You should not have negative values in your weights file.
 
-#. If any file name contains "centres" it will be considered as the container
+2. If any file name contains "centres" it will be considered as the container
    for connectivity centers and the parse process expects the following format:
 
    - text file containing values separated by spaces / tabs
@@ -282,7 +265,7 @@ ZIP file should include files with the following naming schema and format:
      A region centre would be a single spatial location in 3D.
      This location is specified by three numbers (x,y,z), these numbers should ideally represent mm and must be relative to an origin (x=0, y=0, z=0).
 
-#. If any file name contains "tract" it will be considered as a container for
+3. If any file name contains "tract" it will be considered as a container for
    connectivity tract lengths and the parse process expects the following
    format:
 
@@ -290,7 +273,7 @@ ZIP file should include files with the following naming schema and format:
    - contains a matrix of tract lengths
    - any value greater than zero is considered as a connection. You should not have negative values in your tract file.
 
-#. If any file name contains "orientation" it will be considered as a container
+4. If any file name contains "orientation" it will be considered as a container
    for connectivity center orientations and parse process expects the following
    format:
 
@@ -298,23 +281,21 @@ ZIP file should include files with the following naming schema and format:
    - each row represents orientation for a region center
    - each row should have at least 3 columns for region center orientations (3 float values separated with spaces or tabs)
 
-#. If any file name contains "area" it will be considered as a container for
+5. If any file name contains "area" it will be considered as a container for
    connectivity areas and the parse process expects the following format:
 
    - text file containing one area on each line (as float value)
-   
-#. If any file name contains "cortical" it will be considered as a container for
+
+6. If any file name contains "cortical" it will be considered as a container for
    connectivity cortical/non-cortical region flags, and the parse process expects the following format:
 
    - text file containing one boolean value on each line (as 0 or 1 value) being 1 when corresponding region is cortical.
-   
-#. If any file name contains "hemisphere" it will be considered as a container for
+
+7. If any file name contains "hemisphere" it will be considered as a container for
    hemisphere inclusion flag for connectivity regions, and the parse process expects the following format:
 
    - text file containing one boolean value on each line (as 0 or 1 value) being 1 when corresponding
      region is in the right hemisphere and 0 when in left hemisphere.
-
-|
 
 ### Import Surface from ZIP
 
@@ -328,23 +309,23 @@ Surface, Brain Skull, Skull Skin or Skin Air).
 The uploaded ZIP file should contain files with a specified naming schema and format
 as follows:
 
-#. If any file name contains "vertices" it will be considered as a container for
+1. If any file name contains "vertices" it will be considered as a container for
    surface vertices and parse process expects the following format:
 
    - this is a space separated values file
    - each row represents position of a vertex
    - each row should have three columns (x, y, z as float values)
 
-#. If any file name contains "normals" it will be considered as a container for
+2. If any file name contains "normals" it will be considered as a container for
    surface vertices normals and parse process expects the following format:
-   
+
    - this is a space separated values file
    - each row represents a vertex normal
    - each row should have three columns (with float values)
 
-#. If any file name contains "triangles" it will be considered as a container for
+3. If any file name contains "triangles" it will be considered as a container for
    surface triangles and parse process expects the following format:
-   
+
    - this is a space separated values file
    - each row represents a triangle
    - each row should have three columns (int values) - each value representing
@@ -352,16 +333,11 @@ as follows:
      based or not, depending on the source which generated the surface.
      The user is required to specify this at import time.
 
-|
-
 There are systems/applications that generate and store surface data in two parts:
 for left and right side. If this is the case, the imported ZIP file is expected
 to contain text files with the same naming and format, but the name should
-contain the letter "r" or "l" at the end of the suffix (e.g. <trianglesl.txt> and
-<trianglesr.txt>)
-
-|
-|
+contain the letter "r" or "l" at the end of the suffix (e.g. `trianglesl.txt` and
+`trianglesr.txt`).
 
 ### Import Surface from wavefront obj
 
@@ -370,14 +346,10 @@ in this format.
 
 ### File Format
 
-An overview of the OBJ file format can be found on Wikipedia_
+An overview of the OBJ file format can be found on [Wikipedia](http://en.wikipedia.org/wiki/Wavefront_.obj_file).
 TVB supports only a subset of the specification, meaning that only geometry data is considered
 and accepted forms for faces attributes are: triangles or quads.
 We ignore at import time features such as texture coordinates, materials and groups.
-
-.. _Wikipedia: http://en.wikipedia.org/wiki/Wavefront_.obj_file
-
-|
 
 ### Import Surface and TimeSeries from GIFTI
 
@@ -399,17 +371,14 @@ Otherwise the import procedure will fail.
 
 This is a standard format, supported by a large community so all details about
 it and samples can be found here:
-    
-    http://www.nitrc.org/projects/gifti
+
+[http://www.nitrc.org/projects/gifti](http://www.nitrc.org/projects/gifti)
 
 :::{note}
 At this moment TVB supports only import of data from a single .gii file.
 It does not handle cases when metadata is defines in .gii (XML) file and
 real data in external files.
 :::
-
-|
-|
 
 ### Import Region Mapping
 
@@ -424,8 +393,6 @@ only numeric values separated with spaces.
 
 The file is expected to hold a vector of length number of vertices in the Cortical Surface. 
 The numeric values should be in the interval (0...n-1), where n is the number of regions in the connectivity.
-
-|
 
 ### Import Projection Matrix
 

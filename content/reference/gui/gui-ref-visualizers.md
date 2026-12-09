@@ -2,24 +2,14 @@
 title: Visualizers
 ---
 
-# Web Interface: Visualizers
+# Visualizers
 
 TVB provides interactive visualizers for time series, 3D cortical/volumetric activity, connectomes, sensors, spectra, and parameter space explorations (PSE).
 
-.. VISUALIZERS COLUMN
-
-.. This is orphan because it is ..included in other files.
-   The inclusion is forced by the need of the online help to have the visualizer docs on both the simulator and project pages in line.
-   The normal docs will not like that and would prefer a toctree.
-   This situation is handled by a conditional :only: include in the UserGuide-UI_Project.rst and a unconditional include in the simulator rst
-   This makes this file part of the simulator page.
-   Sphinx however will assume that we might do a double include and will complain with warnings.
-
-:orphan:
-
 ## Simple Visualizers
 
-## Brain Activity Visualizer
+(brain-activity-visualizer)=
+### Brain Activity Visualizer
 
 A 3D scene of the brain activity.
 
@@ -56,7 +46,8 @@ Use it to show activity only for the selected regions.
 Preview for Brain Activity Visualizer at the region level
 ```
 
-## Time Series Visualizer (svg/d3)
+(time-series-visualizer-svg-d3)=
+### Time Series Visualizer (svg/d3)
 
 In the center area you click and drag to zoom, click once to reset zoom and use the scroll wheel to scroll signals.
 
@@ -77,7 +68,7 @@ In the brain menu there is a slider you use to change the signal scaling.
 Preview for Time-Series Visualizer (svg/d3)
 ```
 
-## Animated Time Series Visualizer
+### Animated Time Series Visualizer
 
 ```{figure} figures/visualizer_timeseries_animated.webp
 :alt: Preview for Animated Time Series Visualizer
@@ -112,7 +103,7 @@ A side effect of this setting is that as you decrease this axis separation the a
 Selecting the "channels" to be displayed (available in several viewers of TVB).
 ```
 
-## Dual Brain Activity Visualizer
+### Dual Brain Activity Visualizer
 
 This visualizer combines the brain activity movie shown in a 3D display on the left,
 with the explicit channels recording lines on the right.
@@ -139,7 +130,7 @@ Brain activity with sEEG recordings.
 Brain activity with region level activity.
 ```
 
-## Volume Visualizer
+### Volume Visualizer
 
 This family of viewers display volumetric data, usually in an anatomical space.
 If the data has a time component then on the right side it will display timelines for selected voxels.
@@ -249,7 +240,7 @@ in the desired position, as seen on the picture bellow. Lines can be removed by
 dragging them to the top "trash bin area" that appears every time a line is
 selected to be dragged.
 
-## Connectivity Measure Visualizer
+### Connectivity Measure Visualizer
 
 This visualizer can be used for displaying various Brain Connectivity Measures, related to a given Connectivity.
 
@@ -262,7 +253,7 @@ On the X axis, we will see the Connectivity nodes listed, and for each of them, 
 Connectivity Measure Visualizer.
 ```
 
-## Topographic Visualizer
+### Topographic Visualizer
 
 This visualizer can be used for displaying various Brain Connectivity Measures, related to a given Connectivity.
 Its input is the same as for the previous visualizer (Connectivity Measure Visualizer), but the display is completely different.
@@ -275,7 +266,8 @@ Instead of a discrete view, this time, we can have a continous display (with gra
 Preview for Topographic Visualizer
 ```
 
-## Surface Visualizer
+(surface-visualizer)=
+### Surface Visualizer
 
 This visualizer can be used for displaying various Brain Surfaces. It is a static view,
 mainly for visual inspecting imported surfaces in TVB.
@@ -296,7 +288,7 @@ Surface Visualizer.
 Cortical Surface Visualizer with Region Mapping applied.
 ```
 
-## Sensor Visualizer
+### Sensor Visualizer
 
 This visualizer can be used for displaying EEG, MEEG, and internal sensors .
 It is a static view, intended for visual inspecting imported sensors in TVB.
@@ -331,7 +323,7 @@ MEG Sensors.
 Internal Sensors.
 ```
 
-## Local Connectivity Visualizer
+### Local Connectivity Visualizer
 
 Once a Local Connectivity DataTypes (which in fact is a huge sparse matrix of max size surface
 vertices x surface vertices, shaped after the cut-off) gets computed, one can view the correlation
@@ -352,18 +344,20 @@ In order to see actual correlations, one should pick (by mouse click) a vertex o
 surface once it loads in the canvas. The colors displayed nearby, show connected vertices with the
 selected point.
 
-## Annotations Visualizer
+### Annotations Visualizer
 
 This viewer shows ontology annotations linked with TVB connectivity regions. It is composed of two main display areas:
- - 3D left-side canvas with TVB regions. These regions are color coded, based on the connectivity region index
-   (similar to [Surface Visualizer](#surface-visualizer) when a Region Mapping entity is selected). From the most top-right corner menu,
-   you can change the color scheme used to draw these regions coloring.
- - 2D tree display of ontology annotations. A tooltip will appear if you go with the mouse over various nodes,
-   and will show you details imported from the ontology.
+
+- 3D left-side canvas with TVB regions. These regions are color coded, based on the connectivity region index
+  (similar to [Surface Visualizer](#surface-visualizer) when a Region Mapping entity is selected). From the most top-right corner menu,
+  you can change the color scheme used to draw these regions coloring.
+- 2D tree display of ontology annotations. A tooltip will appear if you go with the mouse over various nodes,
+  and will show you details imported from the ontology.
 
 The two areas (left and right) are linked, both ways:
- - You can pick a vertex in 3D and have the corresponding tree node highlighted on the right-side, or backwards:
- - Click on the tree, and have the corresponding region(s) highlighted in 3D.
+
+- You can pick a vertex in 3D and have the corresponding tree node highlighted on the right-side, or backwards:
+- Click on the tree, and have the corresponding region(s) highlighted in 3D.
 
 ```{figure} figures/visualizer_annotations.webp
 :alt: Pick a vertex in 3D and have the corresponding tree node selected on the right.
@@ -373,9 +367,10 @@ Pick a vertex in 3D and have the corresponding tree node selected on the right.
 ```
 
 Hints:
- - There is a checkbox on the top-right menu to draw region boundaries in the 3D canvas
- - When you click on an ontology node on the right, a message text will appear on the top area of the page,
-   telling you how many TVB regions are linked to this ontology term
+
+- There is a checkbox on the top-right menu to draw region boundaries in the 3D canvas
+- When you click on an ontology node on the right, a message text will appear on the top area of the page,
+  telling you how many TVB regions are linked to this ontology term
 
 ```{figure} figures/visualizer_annotations_back.webp
 :alt: Select a tree node on the right, and have the linked regions highlighted in 3D.
@@ -386,7 +381,7 @@ Select a tree node on the right, and have the linked regions highlighted in 3D.
 
 ## Group Display
 
-## Discrete PSE Visualizer
+### Discrete PSE Visualizer
 
 Discrete Parameter Space Exploration (**PSE**) View will show up information on multiple simulation results at once.
 
@@ -452,7 +447,7 @@ Explore Tool, with Region Selected
 Sparse results
 ```
 
-## Isocline PSE Visualizer
+### Isocline PSE Visualizer
 
 Continuous Parameter Space Exploration View, will show the effect of varying Simulator parameters in a continuous form.
 
@@ -474,7 +469,7 @@ you clicked.
 
 ## Analyzers + Visualizers
 
-## Covariance Visualizer
+### Covariance Visualizer
 
 Displays the covariance matrix. 
 The matrix size is `number of nodes` x `number of nodes`
@@ -486,7 +481,7 @@ The matrix size is `number of nodes` x `number of nodes`
 Preview for Covariance Visualizer
 ```
 
-## Cross Coherence Visualizer
+### Cross Coherence Visualizer
 
 Displays the cross-coherence matrix. Axes represent brain nodes.
 The matrix size is `number of nodes` x `number of nodes`.
@@ -500,7 +495,7 @@ The matrix size is `number of nodes` x `number of nodes`.
 Preview for Cross Coherence Visualizer
 ```
 
-## Complex Coherence Visualizer
+### Complex Coherence Visualizer
 
 Displays the complex-cross-coherence matrix. Axes represent brain nodes.
 The matrix is a complex ndarray that contains the `number of nodes` x `number of nodes` cross
@@ -514,12 +509,12 @@ The thick line represents the Mean and the colored area the SD of CohSpec.
 Preview for Complex Coherence Visualizer
 ```
 
-## Cross Correlation Visualizer
+### Cross Correlation Visualizer
 
 Displays the cross-correlation matrix.
 It is similar to the previous matrix visualizers.
 
-## Pearson Coefficients Visualizer
+### Pearson Coefficients Visualizer
 
 Displays the Pearson cross correlation coefficients matrix.
 As the correlation matrix is symmetric, only half of it is actually displayed.
@@ -531,7 +526,7 @@ As the correlation matrix is symmetric, only half of it is actually displayed.
 Preview for Pearson Cross Correlation Visualizer
 ```
 
-## Fourier Spectrum Visualizer
+### Fourier Spectrum Visualizer
 
 Plots the power spectrum of all nodes in a time-series.
 
@@ -546,7 +541,7 @@ After you change a selection in this top bar, the viewer will automatically refr
 Preview for Fourier Spectrum Visualizer
 ```
 
-## Principal Component Visualizer
+### Principal Component Visualizer
 
 On the left, the ring plot displays the fraction of the variance that is 
 explained by each component.
@@ -561,7 +556,7 @@ On the right, the first ten components are plotted against the brain nodes
 Preview for Principal Components Analysis Visualizer
 ```
 
-## Independent Component Visualizer
+### Independent Component Visualizer
 
 ICA takes time-points as observations and nodes as variables.
 
@@ -576,7 +571,7 @@ Mostly a problem for TimeSeriesSurface datatypes, which, if sampled at 1024Hz, w
 Preview for Independent Components Analysis Visualizer
 ```
 
-## Wavelet Spectrogram Visualizer
+### Wavelet Spectrogram Visualizer
 
 2D representation that shows how the signals wavelet spectral coefficients (frequency) 
 vary with time.
@@ -588,7 +583,7 @@ vary with time.
 Preview for Wavelet Visualizer
 ```
 
-## Matrix Visualizer
+### Matrix Visualizer
 
 This is a 2D representation of a generic matrix-like result.
 
@@ -602,7 +597,7 @@ The user can also input the slice manually.
 Preview for Matrix Visualizer
 ```
 
-## Connectivity Edge Bundle Visualizer
+### Connectivity Edge Bundle Visualizer
 
 Shows structural connectivity coming in and out of a brain region by highlighting paths to other regions.
 
@@ -613,7 +608,7 @@ Shows structural connectivity coming in and out of a brain region by highlightin
 Preview for Connectivity Edge Bundle Visualizer
 ```
 
-## Pearson Edge Bundle Visualizer
+### Pearson Edge Bundle Visualizer
 
 Shows functional connectivity coming in and out of a brain region by highlighting paths to other regions.
 

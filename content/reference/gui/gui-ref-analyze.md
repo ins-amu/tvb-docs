@@ -2,9 +2,7 @@
 title: Analysis Area
 ---
 
-# Web Interface: Analysis Area
-
-﻿
+# Analysis Area
 
 ## Analyze
 
@@ -85,8 +83,6 @@ a function of frequency.
 To calculate the cross-coherence of all nodes of a given multi-node time-series, 
 simply select the TimeSeries object from the drop-down list in the `Cross coherence of nodes` 
 interface, select an appropriate measure for data-point per block, and hit `Launch`.
-
-.. The algorithm returns a CoherenceSpectrum object that is a xD-Matrix with the Dimensions {x,x,x…}.
 
 The resulting coherence spectrum can be viewed with the `Cross coherence visualizer`.
 
@@ -204,16 +200,14 @@ in one of our visualizers.
 
 Additional BCT techniques are:
 
-    - Degree and Similarity Algorithms
-    - Centrality Algorithms
-    - Distance Algorithms
-    - Modularity Algorithms
-    - Clustering Algorithms
-    - Density Algorithms
+- Degree and Similarity Algorithms
+- Centrality Algorithms
+- Distance Algorithms
+- Modularity Algorithms
+- Clustering Algorithms
+- Density Algorithms
 
-.. _BCT: https://sites.google.com/site/bctnet/
-
-For more details, please refer to BCT_ web site 
+For more details, please refer to the [BCT](https://sites.google.com/site/bctnet/) web site.
 
 ### Functional Connectivity Dynamics metric
 
@@ -232,18 +226,18 @@ The analyser takes as input a time series region, time window length (in ms), sp
 The code does the following steps:
 
 1. Calculates the FCD:
-     The entire time series is divided in time window of the fixed length (decided by the user)
-     and with an overlap decided by the user ( spanning=[time window length] - [overlapping between consecutive time window]).
-     The data points within each window, centred at time ti, are used to calculate FC(ti).
-     The element ij of the FCD is calculated as the Pearson correlation between the upper triangular part of FC(ti)
-     arranged as a vector and the upper triangular part of FC(tj) arranged as a vector.
+   The entire time series is divided in time window of the fixed length (decided by the user)
+   and with an overlap decided by the user ( spanning=[time window length] - [overlapping between consecutive time window]).
+   The data points within each window, centred at time ti, are used to calculate FC(ti).
+   The element ij of the FCD is calculated as the Pearson correlation between the upper triangular part of FC(ti)
+   arranged as a vector and the upper triangular part of FC(tj) arranged as a vector.
 2. The FCD is segmented in epochs of stability using the spectral embedding algorithm.
-     We call epoch of stability a length of time during which an FC configuration stays stable.
-     It is possible to visualize these epochs of stable FC as blocks of elevated inter-FC(t) correlation around the diagonal of the FCD.
-     We neglect always the first epoch of stability found by the algorithm since should be an artifact caused by the initial condition of the simulated time series.
+   We call epoch of stability a length of time during which an FC configuration stays stable.
+   It is possible to visualize these epochs of stable FC as blocks of elevated inter-FC(t) correlation around the diagonal of the FCD.
+   We neglect always the first epoch of stability found by the algorithm since should be an artifact caused by the initial condition of the simulated time series.
 3. FCs are calculated over the epochs of stability (excluding the first epoch).
-     When the algorithm does not find the epochs the global FC is calculated, i.e. the FC calculated over the entire timeseries.
+   When the algorithm does not find the epochs the global FC is calculated, i.e. the FC calculated over the entire timeseries.
 4. The first three eigenvectors of the FCs calculated at step 3 are extracted.
-     We call the "first" eigenvector the one associated to the largest eigenvalue,
-     the second eigenvector the one associated to the second largest eigenvalue and so on.
-     Eigenvalues are normalized between 0 and 1.
+   We call the "first" eigenvector the one associated to the largest eigenvalue,
+   the second eigenvector the one associated to the second largest eigenvalue and so on.
+   Eigenvalues are normalized between 0 and 1.

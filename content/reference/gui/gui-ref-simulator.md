@@ -2,7 +2,7 @@
 title: Simulator Area
 ---
 
-# Web Interface: Simulator Area
+# Simulator Area
 
 ## Simulator
 
@@ -15,8 +15,6 @@ and visualization capabilities.
 
 Preview for Simulator Area
 ```
-
-.. HISTORY COLUMN
 
 ### Simulation History
 
@@ -37,10 +35,10 @@ accessed at any time.
 
 Each simulation execution has a color label that represents its current status:
 
-    - pale blue: simulation is running,
-    - green: simulation is finished,
-    - gray: simulation has been canceled by the user,
-    - red: an error occurred during the simulation.
+- pale blue: simulation is running,
+- green: simulation is finished,
+- gray: simulation has been canceled by the user,
+- red: an error occurred during the simulation.
 
 Each simulation can be renamed, copied, exported or deleted by clicking on **Edit (pencil)** icon, next to its name.
 
@@ -73,30 +71,25 @@ to actually run this copy of the simulation.
 information (datatypes, models, integrators, etc, in H5 format). This zip file will be downloaded from your browser window, and can be reused later. You could use it
 on the same TVB installation, or on a totally different TVB server, in several manners:
 
-    - from web GUI, using the **Upload** button, on this page (top of column `History`)
-    - in the python console of TVB, for better debugging capabilities. Examples for this later case can be
-      found in the set of examples for COMMAND and LIBRARY profiles.
+- from web GUI, using the **Upload** button, on this page (top of column `History`)
+- in the python console of TVB, for better debugging capabilities. Examples for this later case can be
+  found in the set of examples for COMMAND and LIBRARY profiles.
 
 :::{caution}
 Please notice that **deleting a simulation will remove the parameters configuration, and also delete all
 resulting data that had been produced** in relation to that simulation.
 :::
 
-.. SIMULATOR COLUMN
-
 ### Configure a Simulation
-
-|
 
 A simulation is configured in multiple steps in a wizard-like workflow.
 
 On the top of this column there is:
-  - a dropdown field to choose a connectivity,
-  - a field to enter the conduction speed for the "Long-range connectivity",
-  - a dropdown field to choose the coupling function
-  - a Next button for the next step of the configuration
 
-|
+- a dropdown field to choose a connectivity,
+- a field to enter the conduction speed for the "Long-range connectivity",
+- a dropdown field to choose the coupling function
+- a Next button for the next step of the configuration
 
 ```{figure} figures/configure_new_sim.webp
 :alt: configure new sim
@@ -104,42 +97,36 @@ On the top of this column there is:
 
 ```
 
-|
-
 In this column you can change all the configurable parameters of a simulation:
 
-  - Long Range Connectivity
-  - Long Range Coupling Function
-  - Conduction Speed
-  - Cortical Surface
-  - Stimulus
-  - Local Dynamics Model
+- Long Range Connectivity
+- Long Range Coupling Function
+- Conduction Speed
+- Cortical Surface
+- Stimulus
+- Local Dynamics Model
 
-    - State Variable Range
-    - State Variables to be recorded
-    - Initial Conditions
+  - State Variable Range
+  - State Variables to be recorded
+  - Initial Conditions
 
-  - Integration Scheme
+- Integration Scheme
 
-    - Integration Step Size
+  - Integration Step Size
 
-  - Monitors
-  - Sampling period
-  - Model Variables to watch
-  - Simulation Length
-  - Simulation name
+- Monitors
+- Sampling period
+- Model Variables to watch
+- Simulation Length
+- Simulation name
 
 After choosing "Spatiotemporal stimulus" there will be the option to configure Spatial Vector and set up region Model
-
-|
 
 ```{figure} figures/configure_new_sim_buttons.webp
 :alt: configure new sim buttons
 :width: 85%
 
 ```
-
-|
 
 You can find more detailed information by clicking on the **Help (`?`)** 
 icon next to each element.
@@ -204,6 +191,7 @@ The phase plane.
 You can access specific configuration pages for both types of simulation.
 :::
 
+(region-based-simulations)=
 ### Region-based simulations
 
 The `Set up region Model` button leads you to the region model page.
@@ -279,8 +267,6 @@ Launch a PSE at the end of configuring a simulation.
 A PSE results will be presented in a discrete two dimensional graph. Each point represents the results of a simulation for an unique combination of parameters. The disk size corresponds to Global Variance and the color scale corresponds to Variance of the Variance of nodes.
 ```
 
-.. VIEW COLUMN
-
 ### Display Simulation Results
 
 On the right column you will find an area where you can configure displays to exhibit
@@ -292,21 +278,21 @@ Maximize this column by clicking on the `zoom` icon located in the top right
 corner.
 :::
 
-There are 4 tabs: 
+There are 4 tabs:
 
-  - three `View` tabs you can set up by selecting:
+- three `View` tabs you can set up by selecting:
 
-      - TVB time-series `Visualizers` that directly plot the resulting time-series or
+  - TVB time-series `Visualizers` that directly plot the resulting time-series or
 
-      - `TVB-Visualizers` associated with a `TVB-Analyzer`. In this case, simulation
-        results undergo two steps: they are first analyzed and those secondary results
-        are shown in a corresponding visualizer.
+  - `TVB-Visualizers` associated with a `TVB-Analyzer`. In this case, simulation
+    results undergo two steps: they are first analyzed and those secondary results
+    are shown in a corresponding visualizer.
 
-  - one `Results` tab containing the current simulation data structure tree. You
-    can inspect each element through this tree in the same way as in 
-    `Projects` --> `Data Structure`.
-    A full list of visualizers and analyzers is available from the component 
-    overlay menu.
+- one `Results` tab containing the current simulation data structure tree. You
+  can inspect each element through this tree in the same way as in
+  `Projects` --> `Data Structure`.
+  A full list of visualizers and analyzers is available from the component
+  overlay menu.
 
 :::{tip}
 
@@ -320,19 +306,14 @@ to access a new menu which will allow you to:
 different time-series.
 
 ```{figure} figures/visualizer_save_figure.webp
-:alt: visualizer save figure
+:alt: Preview for Full Visualizer mode.
 :width: 90%
-```
 
 Preview for Full Visualizer mode.
+```
 :::
 
-All the snapshots you save can be managed in  `Projects` --> `Image Archive` 
+All the snapshots you save can be managed in `Projects` --> `Image Archive`
 page.
-
-.. do not move this relationship to a toc tree. The online help for the simulator page
-    assumes that the simulator doc page will contain the visualizers docs
-    This is because the visualizers have no url but live in the context of the
-    project and simulator pages.
 
 For the complete catalog of TVB's interactive brain, time-series, spectral, connectivity, and PSE visualizers, see **[Visualizers Reference](gui-ref-visualizers.md)**.

@@ -4,9 +4,9 @@ bibliography:
   - ../../references.bib
 ---
 
-# Web Interface Reference (`tvb-framework`)
+# Web Interface Reference
 
-This reference documents **The Virtual Brain Web Application** (migrated from the legacy `docs.thevirtualbrain.org` User Guide). For hands-on step-by-step walkthroughs, see the [GUI Tutorials](../../gui/gui-getting-started.md).
+This reference documents **The Virtual Brain Web Application** (`tvb-framework`, migrated from the legacy `docs.thevirtualbrain.org` User Guide). For hands-on step-by-step walkthroughs, see the [GUI Tutorials](../../gui/gui-getting-started.md).
 
 ## Areas of the Web Interface
 
@@ -101,15 +101,14 @@ To install TVB unzip the package and it will create a folder TVB_Distribution.
 
 TVB developers might need to install TVB [TVB source on GitHub](https://github.com/the-virtual-brain/tvb-root).
 
-TVB's interfaces
----
+### TVB's interfaces
 
 TVB has a web application GUI interface that can be accessed remotely.
 See the [Web Interface Reference](gui-ref-overview.md) for how to use it.
 
 It also has several flavors of scripting interfaces. These are powerful programmatic interfaces.
 Unlike the GUI they are not meant be used remotely and their leaning curve is steeper.
-See the [Console Interfaces](gui-ref-overview.md#console-interfaces-of-tvb) for usage.
+See the [Console Interfaces](#console-interfaces-of-tvb) for usage.
 
 ### Launching the application
 
@@ -215,7 +214,7 @@ The default configuration will place TVB projects in a folder named TVB. This fo
 * Mac : `/Users/johndoe/TVB`
 
 However for a client server or cluster setup you will need to take some more time to configure TVB.
-See the [Configuring TVB](gui-ref-overview.md#configuring-tvb) section for details.
+See the [Configuring TVB](#configuring-tvb-section) section for details.
 
 ### Users of TVB (registration and default account)
 
@@ -337,6 +336,7 @@ The current TVB package was tested on :
 
 - Windows 10 and Windows 8.
 
+(application-requirements)=
 ### Application requirements
 
 As TVB redefines what's possible in neuroscience utilizing off-the-shelf computer hardware, a few requirements are essential when using the software.
@@ -369,13 +369,15 @@ Requirements for computation/storage power, dependent on the number of parallel 
 
 ---
 
+(configuring-tvb-section)=
 ## Configuring TVB
 
 The preferred method to configure TVB is from the web interface. See [TVB Settings](gui-ref-user-project.md#tvb-settings).
 
 However if TVB is installed on a headless server (no GUI), then the web interface might not be available remotely.
-See [Configuring a headless TVB](gui-ref-overview.md#configuring-a-headless-tvb).
+See [Configuring a headless TVB](#configuring-a-headless-tvb).
 
+(configuring-a-headless-tvb)=
 ### Configuring a headless TVB
 
 In order to configure TVB in a headless environment, create a file named `.tvb.configuration` in the home directory
@@ -450,6 +452,7 @@ Getting PostgreSQL database up and running isn't too difficult on Windows:
 
 ---
 
+(console-interfaces-of-tvb)=
 ## Console Interfaces of TVB
 
 TVB has several flavors of scripting interfaces. These are powerful programmatic interfaces.

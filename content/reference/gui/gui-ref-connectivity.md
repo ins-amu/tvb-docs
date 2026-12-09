@@ -2,19 +2,17 @@
 title: Connectivity Area
 ---
 
-# Web Interface: Connectivity Area
+# Connectivity Area
 
 ## Connectivity
 
 In this area you can edit two types of TVB connectivity objects:
 
-    - long-range connectivity and,
-    - local connectivity.
+- long-range connectivity and,
+- local connectivity.
 
 You can also download connectomes from the **Allen Mouse Brain Connectivity Atlas** or create structural and
 functional connectivities with data from the **EBRAINS Knowledge Graph** using the **siibra** library.
-
-|
 
 ```{figure} figures/connectivity_area.webp
 :alt: Preview for Connectivity Area
@@ -36,14 +34,14 @@ This page is split in two columns.
 
 The left `View` column contains several Long Range Connectivity visualizations:
 
-    - a 3D view of the nodes and edges
-    - 2D Projections of the connectivity graph
+- a 3D view of the nodes and edges
+- 2D Projections of the connectivity graph
 
-        - Left
-        - Right
-        - Top
+  - Left
+  - Right
+  - Top
 
-    - a 3D view showing the time evolution of the connectivity matrix
+- a 3D view showing the time evolution of the connectivity matrix
 
 The right column contains the connectivity matrix editor.
 
@@ -78,18 +76,18 @@ corresponds one single hemisphere:
 - and quadrants 2 and 3 will be the inter-hemispheric connections. 
 
 ```{figure} figures/connectivity_quadrants.webp
-:alt: connectivity quadrants
+:alt: Preview for Quadrant Selection
 :width: 50%
-```
 
 Preview for Quadrant Selection
+```
 :::
 
 You can create a smaller selection using three methods:
 
-     1. Click on the `Quick-select` button and edit the list of node names.
-     2. Click on the node labels in the matrix to toggle nodes.
-     3. Use the node selection dropdown by clicking the `Select Nodes` button.
+1. Click on the `Quick-select` button and edit the list of node names.
+2. Click on the node labels in the matrix to toggle nodes.
+3. Use the node selection dropdown by clicking the `Select Nodes` button.
 
 ```{figure} figures/connectivity_quick_select.webp
 :alt: Preview for `Quick-select` list
@@ -117,10 +115,10 @@ a group of edges. You can select multiple nodes from the current connectivity
 nodes: the set of **selected nodes** and the set of **un-selected nodes**. These two
 sets of nodes, determine four categories of edges:
 
-    - In --> In:  are only the edges connecting the nodes of the selected set. 
-    - In --> Out: are the edges that connect nodes in the selected set (rows) to nodes in the unselected set (columns).
-    - Out --> In: are the edges connecting nodes in the unselected set (rows) to nodes in the selected set (columns). 
-    - Out --> Out: are edges connecting pair of nodes in the 'unselected set'.
+- In --> In: are only the edges connecting the nodes of the selected set.
+- In --> Out: are the edges that connect nodes in the selected set (rows) to nodes in the unselected set (columns).
+- Out --> In: are the edges connecting nodes in the unselected set (rows) to nodes in the selected set (columns).
+- Out --> Out: are edges connecting pair of nodes in the 'unselected set'.
 
 ```{figure} figures/connectivity3d_edges_operations.webp
 :alt: Preview for Bulk Operations on edges
@@ -177,8 +175,8 @@ Save node selection
 
 4. Move to the third quadrant (Q3).
 
-    The Connectivity editor will be aware of two sets of nodes: the ones in your
-    selection (green nodes) and the ones that are not selected (white nodes).
+   The Connectivity editor will be aware of two sets of nodes: the ones in your
+   selection (green nodes) and the ones that are not selected (white nodes).
 
 ```{figure} figures/connectivityeditor_ShowConnections.webp
 :alt: 3D visualizer zoom-in to show the interhemispheric connections
@@ -189,12 +187,12 @@ Save node selection
 
 5. Then you can proceed to perform some operations on the edge values.
 
-    The four categories of edges in this particular case are:
+   The four categories of edges in this particular case are:
 
-  - edges IN-IN: intrahemispheric edges from the left hemisphere.
-  - edges OUT-OUT: intrahemispheric edges from the right.
-  - edges IN-OUT:  interhemispheric edges in quadrant 2 (Q2)
-  - edges OUT-IN:  interhemispheric edges in quadrant 3 (Q3)
+   - edges IN-IN: intrahemispheric edges from the left hemisphere.
+   - edges OUT-OUT: intrahemispheric edges from the right.
+   - edges IN-OUT: interhemispheric edges in quadrant 2 (Q2)
+   - edges OUT-IN: interhemispheric edges in quadrant 3 (Q3)
 
 6. Select operation "Set(n)" for edges **OUT-IN**, set the value to 0 and then press Apply.
 
@@ -207,8 +205,8 @@ Set OUT-IN edges to 0
 
 7. Repeat for edges **IN-OUT** .
 
-    The inter-hemispheric connections are gone. Do not forget to select all the nodes again before saving your new matrix.
-    To do so click the select all button in the selection dropdown.
+   The inter-hemispheric connections are gone. Do not forget to select all the nodes again before saving your new matrix.
+   To do so click the select all button in the selection dropdown.
 
 ```{figure} figures/connectivityeditor_NewMatrix.webp
 :alt: Select all nodes.
@@ -253,12 +251,9 @@ you should either set these values to zero or an estimated value based
 on your research assumptions. 
 :::
 
-|
-|
-
 ### Viewers
 
-### Connectivity 3D Edges
+#### Connectivity 3D Edges
 
 This connectivity visualizer allows you to see the structural information as a
 base model part of TVB. 
@@ -286,10 +281,7 @@ edges.
 Preview for Connectivity Viewer 3D Edges - Coloring incoming / outgoing edges
 ```
 
-|
-|
-
-### Connectivity 2D Viewer
+#### Connectivity 2D Viewer
 
 A 2D representation of the connectivity matrix nodes and edges. 
 
@@ -318,12 +310,10 @@ There are three main views (projections):
 Preview for Connectivity 2D Viewer
 ```
 
-|
-
 Nodes are drawn as circles and the connections as lines.
 Only the selected nodes are shown.
 
-### Visualizing Connectivity Measures
+#### Visualizing Connectivity Measures
 
 The 3D and 2D Views can be used to visualize two ConnectivityMeasure datatypes.
 These measures can be the output of a BCT Analyzer.
@@ -372,10 +362,7 @@ go to the `brain` menu on the top right corner
 ```
 :::
 
-|
-|
-
-### Space-Time
+#### Space-Time
 
 This is a three-dimensional representation of the delayed-connectivity
 structure (space-time) when combined with spatial separation and a finite
@@ -422,48 +409,42 @@ In this page, you can generate the spatial profile of local connectivity that
 will be used in surface-based simulations.
 
 ```{figure} figures/connectivity_local.webp
-:alt: connectivity local
+:alt: Local Connectivity editing page
 :width: 85%
 
+Local Connectivity editing page
 ```
 
-    Local Connectivity editing page
-
-On the lower right of the browser you will have access to different 
+On the lower right of the browser you will have access to different
 functionalities by clicking on:
 
-    - `Create new Local Connectivity` button: to generate the Local Connectivity entity.
-
-    - `View Local Connectivity` button: to launch a 3D brain visualizer displaying the spatial profile of the newly generated entity.
+- `Create new Local Connectivity` button: to generate the Local Connectivity entity.
+- `View Local Connectivity` button: to launch a 3D brain visualizer displaying the spatial profile of the newly generated entity.
 
 ```{figure} figures/local_connectivity_viewer.webp
-:alt: local connectivity viewer
+:alt: Local Connectivity Viewer
 :width: 85%
 
+Local Connectivity Viewer
 ```
 
-	Local Connectivity Viewer
+- `Edit Local Connectivity` button: to go back to the main Local Connectivity editing page.
 
-    - `Edit Local Connectivity` button: to go back to the main Local Connectivity editing page.
+On the right column there is a display showing different estimations of the
+spatial profile based on the length of:
 
-On the right column there is a display showing different estimations of the 
-spatial profile based on the length of :
-
-  - Theoretical case: is the ideal case.
-  - Most probable case: resolution is based on the mean length of the edges of the surface mesh. 
-  - Worst case: resolution is based on the longest edge in the surface mesh.
-  - Best case: resolution is based on the shortest edge in the surface mesh.
+- Theoretical case: is the ideal case.
+- Most probable case: resolution is based on the mean length of the edges of the surface mesh.
+- Worst case: resolution is based on the longest edge in the surface mesh.
+- Best case: resolution is based on the shortest edge in the surface mesh.
 
 ```{figure} figures/local_connectivity_estimations.webp
-:alt: local connectivity estimations
-:width: 85%
+:alt: Local connectivity profile estimations.
+:width: 70%
+:align: center
 
+Local connectivity profile estimations.
 ```
-
-	 :width: 70%
-         :align: center 
-
-         Local connectivity profile estimations.
 
 and the red-dotted vertical line represents the cut-off distance. 
 
@@ -510,12 +491,12 @@ each other will result in an error after launching the operation.
 The **subjects** field lets you specify the ids of the subjects for which you wish
 to create the connectivities. The ids can be specified in 3 ways:
 
-    - Individual ids, separated by ';'. For example: "000;001" will create
-      connectivities for subjects 000 and 001.
-    - Range of ids, using '-'. For example: "000-002" will create
-      connectivities for subjects 000, 001 and 002.
-    - Combination of the 2 aforementioned methods. For example: "000-002;100"
-      will create connectivities for subjects 000, 001, 002 and 100.
+- Individual ids, separated by ';'. For example: "000;001" will create
+  connectivities for subjects 000 and 001.
+- Range of ids, using '-'. For example: "000-002" will create
+  connectivities for subjects 000, 001 and 002.
+- Combination of the 2 aforementioned methods. For example: "000-002;100"
+  will create connectivities for subjects 000, 001, 002 and 100.
 
 The last parameter, **Compute Functional Connectivities**, which comes in form
 of a checkbox, lets you decide whether or not you wish to also extract the

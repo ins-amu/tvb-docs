@@ -6,8 +6,7 @@ title: User & Project Areas
 
 ## User
 
-TVB Settings
-............
+### TVB Settings
 
 Once started, TVB should automatically open your default browser and start on 
 the default `http://127.0.0.1:8080/settings/settings`. If not, you should 
@@ -95,8 +94,7 @@ Maximum number of vertices:
 After selecting your desired settings press the `Apply` button. This will restart TVB with the
 new settings. The restart could take a few minutes.
 
-Login
-.....
+### Login
 
 In order to access TVB, you need to have a user account.
 
@@ -115,8 +113,7 @@ With the Administrator account you will be able to later validate other TVB acco
 TVB login page
 ```
 
-Register
-........
+### Register
 
 If you want to create a new user in TVB, you should `register` using the corresponding link
 (available on the `User Login` page), which takes you further to the following form:
@@ -133,8 +130,7 @@ address. It is the administrator's task to validate the new account. The
 administrator needs to be logged in to validate an account. Without validation from the administrator, you will not
 be able to use the new accounts. For details on how `validation` is done, see the `User Profile` section.
 
-User Profile
-............
+### User Profile
 
 This area is available after you login and gives you some basic information, such as:
 
@@ -241,8 +237,7 @@ more detail in the sections below:
 The Project second level menu
 ```
 
-List of All Projects
-....................
+### List of All Projects
 
 This page provides an overview of all the existing projects.
     
@@ -253,7 +248,7 @@ The last column shows an estimated total size of a project. It is handy when you
 
 The colored numbers represent the number of completed, in progress, pending, failed and cancelled operations.
 
-The button columns are linking to the `Basic properties`_, `Operations`_ and `Data Structure`_ pages for the project.
+The button columns link to the [Basic Properties](#basic-properties), [Operations](#operations), and [Data Structure](#data-structure) pages for the project.
 Clicking any will also make that project the current one.
 
 In addition to the list of existing projects, the right hand menu provides a
@@ -272,8 +267,7 @@ Upon first user registration, a default project is created for you:
 The default Project
 ```
 
-Basic Properties
-................
+### Basic Properties
 
 From this page you can export the project or delete it.
 
@@ -304,8 +298,7 @@ If you were creating a new project it should now be visible.
 Project properties cannot be edited while operations are running!
 :::
 
-Image Archive
-.............
+### Image Archive
 
 TVB provides you with the possibility of saving image snapshots.
 
@@ -330,8 +323,7 @@ images from another project, you will have to switch to that project.
 The Image Archive page
 ```
 
-Operations
-..........
+### Operations
 
 A table with the history of operations related to the currently selected
 project is displayed. From this board the user can filter, view, reload or
@@ -344,8 +336,7 @@ cancel any operation:
 The operation page with default operations
 ```
 
-Data Structure
-..............
+### Data Structure
 
 This page shows all datatypes of a project in a tree view.
 

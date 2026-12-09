@@ -23,8 +23,7 @@ functional connectivities with data from the **EBRAINS Knowledge Graph** using t
 Preview for Connectivity Area
 ```
 
-Long Range Connectivity
-.......................
+### Long Range Connectivity
 
 ```{figure} figures/connectivity_large_scale.webp
 :alt: Large Scale Connectivity configuration page
@@ -417,8 +416,7 @@ Connections that are between 0 and 2.84 ms, for a conduction speed of 9 mm/ms
 Connections that are between 5.68 and 8.53 ms, for a conduction speed of 9 mm/ms
 ```
 
-Local Connectivity
-..................
+### Local Connectivity
 
 In this page, you can generate the spatial profile of local connectivity that 
 will be used in surface-based simulations.
@@ -471,8 +469,7 @@ and the red-dotted vertical line represents the cut-off distance.
 
 The x-axis range is automatically set to two times the cut-off distance.
 
-Allen Connectome Downloader
-...........................
+### Allen Connectome Downloader
 
 From this page you can initiate an operation which will download data from The Allen Mouse Brain Connectivity Atlas.
 See http://connectivity.brain-map.org
@@ -483,8 +480,7 @@ It will produce a Structural Connectivity in TVB format and a compatible brain V
 Check the Project --> Operations page to see when the import from Allen is done.
 You can also find your resulted Connectivity in Project --> Data Structure area.
 
-Siibra Connectivity Creator
-...........................
+### Siibra Connectivity Creator
 In this page you can use the [siibra library](https://github.com/FZJ-INM1-BDA/siibra-python)
 to create structural and functional connectivities using data from
 to the [EBRAINS Knowledge Graph](https://kg.ebrains.eu/). This knowledge graph

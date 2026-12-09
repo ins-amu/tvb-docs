@@ -462,8 +462,7 @@ script interfaces, or taken as reference for you, when creating TVB compatible d
 
 ## Other datasets
 
-Hagmann
-.......
+### Hagmann
 
 What has been provided/shown :
 
@@ -482,8 +481,7 @@ Permissions:
 
 * On request to the authors
 
-The Human Connectome Project
-............................
+### The Human Connectome Project
 
 So far, it contains the most complete datasets available.  We aim to integrate
 some of the datasets provided by the HCP. Structural connectivity is the

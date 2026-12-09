@@ -25,12 +25,12 @@ The original Tufte-LaTeX workshop handouts from the TVB Node 1 training series a
 
 | Session | Topic | Download |
 | :--- | :--- | :--- |
-| Session 0 | Importing Projects & Configuring TVB | [PDF](/tvb-handout-01-importing-projects.pdf) |
-| Session 1 | Building Your Own Brain Network Model | [PDF](/tvb-handout-02-building-brain-network-model.pdf) |
-| Session 2 | Link and Share (Multi-User & Export) | [PDF](/tvb-handout-03-link-and-share.pdf) |
-| Session 3 | Modelling Structural Lesions | [PDF](/tvb-handout-04-modelling-structural-lesions.pdf) |
-| Session 4 | Stimulation and Heterogeneous Models | [PDF](/tvb-handout-05-stimulation-heterogeneous-models.pdf) |
-| Session 5 | Modelling an Epileptic Patient (Region, Surface & MEG) | [PDF](/tvb-handout-06-modelling-epileptic-patient.pdf) |
+| Session 0 | Importing Projects & Configuring TVB | [PDF](../tvb-handout-01-importing-projects.pdf) |
+| Session 1 | Building Your Own Brain Network Model | [PDF](../tvb-handout-02-building-brain-network-model.pdf) |
+| Session 2 | Link and Share (Multi-User & Export) | [PDF](../tvb-handout-03-link-and-share.pdf) |
+| Session 3 | Modelling Structural Lesions | [PDF](../tvb-handout-04-modelling-structural-lesions.pdf) |
+| Session 4 | Stimulation and Heterogeneous Models | [PDF](../tvb-handout-05-stimulation-heterogeneous-models.pdf) |
+| Session 5 | Modelling an Epileptic Patient (Region, Surface & MEG) | [PDF](../tvb-handout-06-modelling-epileptic-patient.pdf) |
 
 ---
 
@@ -82,7 +82,7 @@ To download TVB check out the [download site](http://www.thevirtualbrain.org/tvb
 The TVB software package can be used in 3 different configurations:
 
 - on a single machine (personal usage).
-  This machine will need to meet the `Application requirements`_ for both the visualization and the computation/storage part.
+  This machine will need to meet the [Application requirements](#application-requirements) for both the visualization and the computation/storage part.
   Any operation launched will use resources from current machine (graphic card, CPU, disk and RAM).
 
 - in a client/server configuration, where TVB is installed on a server and made accessible to an unlimited number of users.
@@ -127,8 +127,7 @@ in this document then tvb_start.bat is meant. The examples below are for Linux.
 
 These scripts will start and control TVB.
 
-Launching the GUI
-.................
+#### Launching the GUI
 
 For Mac users the `TVB_Distribution` folder contains an application file `tvb-[version].dmg`.
 To start TVB in your web browser double click `tvb*.dmg`, and follow the instruction to copy a `tvb-*.app`
@@ -175,8 +174,7 @@ Specify a value for the environment variable `TVB_USER_HOME` in  `distribution` 
 multiple TVB runs.
 :::
 
-Launching scripting interfaces
-..............................
+#### Launching scripting interfaces
 
 There are more scripting interface flavors. They differ in what shell is used and in how many TVB services they use.
 In the COMMAND_PROFILE interfaces you can use the data management facilities of TVB.
@@ -373,7 +371,7 @@ Requirements for computation/storage power, dependent on the number of parallel 
 
 ## Configuring TVB
 
-The preferred method to configure TVB is from the web interface. See [TVB Settings](gui-ref-user-project.md#user).
+The preferred method to configure TVB is from the web interface. See [TVB Settings](gui-ref-user-project.md#tvb-settings).
 
 However if TVB is installed on a headless server (no GUI), then the web interface might not be available remotely.
 See [Configuring a headless TVB](gui-ref-overview.md#configuring-a-headless-tvb).
@@ -432,7 +430,7 @@ postgresql+psycopg://postgres:root@[postresql-server-host]:[postgres-port]/tvb?u
 
     5. Place the concrete connection URI in the TVB configuration using either the GUI or by editing the config file.
 
-### Installing PosgreSQL on Windows
+### Installing PostgreSQL on Windows
 
 Getting PostgreSQL database up and running isn't too difficult on Windows:
 

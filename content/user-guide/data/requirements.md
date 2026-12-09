@@ -10,8 +10,6 @@ This reference details TVB's supported import, export, and project-exchange file
 
 ﻿.. _data_formats:
 
-TVB Data Formats
-==================
 
 The purpose of this chapter is to provide some details about the way TVB
 instance/installation can exchange data with other TVB instances, or with 
@@ -80,8 +78,7 @@ Specifically for the second scenario, there was an important request to allow
 people to exchange data. So, TVB has a mechanism to export and import an entire
 project to another system.
 
-Export Project
-..............
+### Export Project
 
 Using TVB interface, any user can export their projects in a custom format that
 can be transferred to other users.
@@ -105,8 +102,7 @@ TVB Storage section.
 
 |
 
-Import Project
-..............
+### Import Project
 
 A project exported on one system can now be imported on another machine. In the
 projects area, TVB offers the possibility to import a project packed as ZIP
@@ -155,8 +151,7 @@ In the future other data formats might be supported as export format from TVB,
 but for now, the HDF5 is the only format available at export time.
 :::
 
-File Format
-...........
+#### File Format
 
 As a result of a Simulation or Analyze function, TVB can generate either a data
 type or a group of data types. Each of such structures can be exported as follows:
@@ -192,8 +187,7 @@ area, depending on the configuration/performance of your hardware.
 
 |
 
-Import Data in TVB Format
-...........................
+### Import Data in TVB Format
 
 In correlation with export operations, TVB interface allows import of data in
 TVB format that has been exported from other systems. This format applies to any
@@ -216,8 +210,7 @@ follows:
 |
 |
 
-Import Volume Time Series from NIFTI-1 Format
-.............................................
+### Import Volume Time Series from NIFTI-1 Format
 
 NIFTI [http://www.nitrc.org/projects/nifti ] is a standard format maintained by
 "The Neuroimaging Informatics Technology Initiative (NIfTI) and NIfTI Data
@@ -236,8 +229,7 @@ in the format specified by [http://www.nitrc.org/projects/nifti]
 |
 |
 
-Import Sensors
-..............
+### Import Sensors
 
 TVB allows users to import data about sensors used for brain imaging. More
 specifically, TVB supports three types of sensors: EEG, MEG and INTERNAL. During
@@ -261,8 +253,7 @@ follows:
 
 |
 
-Import Connectivity from ZIP
-............................
+### Import Connectivity from ZIP
 
 This feature allows importing a connectivity from a ZIP file. The ZIP file should
 contain files with connectivity details as follows:
@@ -325,8 +316,7 @@ ZIP file should include files with the following naming schema and format:
 
 |
 
-Import Surface from ZIP
-.......................
+### Import Surface from ZIP
 
 Using this option, users have the possibility to import a surface from a more
 human readable format into TVB. Basically users have to upload a zip file
@@ -373,8 +363,7 @@ contain the letter "r" or "l" at the end of the suffix (e.g. <trianglesl.txt> an
 |
 |
 
-Import Surface from wavefront obj
-.................................
+### Import Surface from wavefront obj
 
 OBJ is a generic 3d geometry format. Many 3d authoring tools can export geometry
 in this format.
@@ -390,8 +379,7 @@ We ignore at import time features such as texture coordinates, materials and gro
 
 |
 
-Import Surface and TimeSeries from GIFTI
-........................................
+### Import Surface and TimeSeries from GIFTI
 
 This is a geometry format (http://www.nitrc.org/projects/gifti/) under the 
 Neuroimaging Informatics Technology Initiative (NIfTI) that allows exchange of
@@ -423,8 +411,7 @@ real data in external files.
 |
 |
 
-Import Region Mapping
-.....................
+### Import Region Mapping
 
 A Region Mapping in TVB is a vector, defining a mapping between a Cortical Surface and a Connectivity.
 At import time, you will need to have at least 2 entities in the TVB system: a Connectivity and a Cortical Surface.
@@ -440,8 +427,7 @@ The numeric values should be in the interval (0...n-1), where n is the number of
 
 |
 
-Import Projection Matrix
-........................
+### Import Projection Matrix
 
 A Projection Matrix is intended to define a mapping from a source object and a set of sensors.
 The source entity can be either a Cortical Surface or a Connectivity, in TVB. 

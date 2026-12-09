@@ -18,8 +18,7 @@ Preview for Simulator Area
 
 .. HISTORY COLUMN
 
-Simulation History
-..................
+### Simulation History
 
 We call `History` the most left column on the Simulator page. Along with the `History` title,
 you can observe two buttons on the top bar of this column.
@@ -85,8 +84,7 @@ resulting data that had been produced** in relation to that simulation.
 
 .. SIMULATOR COLUMN
 
-Configure a Simulation
-......................
+### Configure a Simulation
 
 |
 
@@ -190,7 +188,7 @@ For stochastic integrators decreasing the dispersion usually makes sense.
 Below the phase graph you will see the signals for all state variables. These signals belong to the latest trajectory.
 
 Finally to save a parameter configuration give it a name and click `Save new parameter configuration`.
-This saved configuration can be used in `Region-based simulations`_
+This saved configuration can be used in [Region-based simulations](#region-based-simulations).
 
 ```{figure} figures/simulator_phase_plane_interactive.webp
 :alt: The phase plane.
@@ -283,8 +281,7 @@ A PSE results will be presented in a discrete two dimensional graph. Each point 
 
 .. VIEW COLUMN
 
-Display Simulation Results
-..........................
+### Display Simulation Results
 
 On the right column you will find an area where you can configure displays to exhibit
 your simulation results.

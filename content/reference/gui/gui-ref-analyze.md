@@ -39,8 +39,7 @@ for time-series analysis (and not only):
  - Independent Component Analysis
  - Continuous Wavelet Transform
 
-Cross-correlation of nodes
-..........................
+### Cross-correlation of nodes
 
 Compute pairwise temporal cross-correlation of all nodes in a 4D TimeSeries 
 object. Cross-correlation, or normalized cross-covariance, is a measure that 
@@ -54,8 +53,7 @@ The algorithm returns a CrossCorrelation object that contains cross correlation
 coefficients for all possible combinations of nodes. 
 Results are visualized with the `Correlation viewer`.
 
-Fourier Spectral Analysis
-.........................
+### Fourier Spectral Analysis
 
 Compute a fast Fourier transform (FFT) of a TimeSeries object. FFT is an 
 algorithm to compute the discrete Fourier transform (DFT) and its inverse for a 1
@@ -72,13 +70,11 @@ In order to perform a Fourier analysis of your time-series data follow these ste
  - Select a segment length.
  - Hit `Launch`.
 
-TimeSeries Metrics
-..................
+### TimeSeries Metrics
 
 Calculate one scalar metric to characterize the time-series dataset.
 
-Cross coherence of nodes
-........................
+### Cross coherence of nodes
 
 Calculate pairwise temporal coherence of all nodes in a 4D TimeSeries object. 
 Coherence analysis, or cross-spectral analysis, can be used to estimate how two 
@@ -100,8 +96,7 @@ The resulting coherence spectrum can be viewed with the `Cross coherence visuali
 
 ```
 
-Complex coherence of nodes
-...........................
+### Complex coherence of nodes
 
 To calculate the complex-cross-coherence of all nodes of a given multi-node time-series,
 simply select the TimeSeries object from the drop-down list in the `Complex coherence of nodes`
@@ -115,8 +110,7 @@ The resulting coherence spectrum can be viewed with the `Complex coherence visua
 
 ```
 
-Temporal covariance of nodes
-............................
+### Temporal covariance of nodes
 
 Compute pairwise temporal covariance of all nodes in a 4D TimeSeries object. 
 Covariance resembles the un-normalized correlation coefficient and measures how 
@@ -135,8 +129,7 @@ The algorithm returns a Covariance object that is a 4D-Matrix with the Dimension
 
 ```
 
-Principal Component Analysis (PCA)
-..................................
+### Principal Component Analysis (PCA)
 
 Compute a PCA of a 4D TimeSeries object. PCA is a computational method for 
 multivariate data analysis that uses an orthogonal transformation to convert a 
@@ -156,8 +149,7 @@ Dimensions {x,y,z}. The resulting time-series can be viewed with the `Pca viewer
 
 ```
 
-Independent Component Analysis (ICA)
-....................................
+### Independent Component Analysis (ICA)
 
 Compute a time-domain ICA decomposition of a 4D TimeSeries object. ICA is a 
 statistical and computational method for separating a multivariate signal into 
@@ -178,8 +170,7 @@ Dimensions {x,y,z}. The resulting time-series can be viewed with the correspondi
 Preview for Independent Components Analysis Visualizer
 ```
 
-Continuous Wavelet Transform (CWT)
-..................................
+### Continuous Wavelet Transform (CWT)
 
 Compute a CWT of a 4D TimeSeries object. CWT decomposes a signal into wavelets 
 of different frequencies yielding a time-frequency representation of the signal.
@@ -205,8 +196,7 @@ The resulting spectrogram of wavelet power can be viewed with the `Wavelet viewe
 
 ```
 
-Brain Connectivity Toolbox Analyzers
-....................................
+### Brain Connectivity Toolbox Analyzers
 
 All the algorithms offered by `Brain Connectivity Toolbox` (BCT)
 can be used directly from TVB interface and the results can later be displayed
@@ -225,8 +215,7 @@ Additional BCT techniques are:
 
 For more details, please refer to BCT_ web site 
 
-Functional Connectivity Dynamics metric
-.......................................
+### Functional Connectivity Dynamics metric
 
 Analyse functional connectivity dynamics.
 

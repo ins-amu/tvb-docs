@@ -20,8 +20,7 @@ Preview for Stimulus Area. Select the type of stimulus you want to define / insp
 **You can build stimuli for region-based and surface-based simulations**
 :::
 
-Region level stimulus
-.....................
+### Region level stimulus
 
 **Edit Stimulus Equations page**
 
@@ -62,8 +61,7 @@ but before that, do not forget to write a name for the new entity in the left co
 (field *Display name*).
  
 
-Surface level stimulus 
-......................
+### Surface level stimulus
 
 **Edit Stimulus Equations**
 

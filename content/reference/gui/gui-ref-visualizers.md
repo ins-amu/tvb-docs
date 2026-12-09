@@ -17,8 +17,7 @@ TVB provides interactive visualizers for time series, 3D cortical/volumetric act
 
 :orphan:
 
-Simple Visualizers
-..................
+## Simple Visualizers
 
 ## Brain Activity Visualizer
 
@@ -87,7 +86,7 @@ Preview for Time-Series Visualizer (svg/d3)
 Preview for Animated Time Series Visualizer
 ```
 
-This is an alternative for the `Time Series Visualizer (svg/d3)`_.
+This is an alternative for the [Time Series Visualizer (svg/d3)](#time-series-visualizer-svg-d3).
 It is used to display signal lines in 2D.
 
 The label "animated" comes from the red line which will pass the entire signal step by step, at a configurable
@@ -281,7 +280,7 @@ Preview for Topographic Visualizer
 This visualizer can be used for displaying various Brain Surfaces. It is a static view,
 mainly for visual inspecting imported surfaces in TVB.
 Optionally it can display associated RegionMapping entities for a given surface.
-Navigate the 3D scene like in the `Brain Activity Visualizer`_.
+Navigate the 3D scene like in the [Brain Activity Visualizer](#brain-activity-visualizer).
 
 ```{figure} figures/visualizer_surface.webp
 :alt: Surface Visualizer.
@@ -309,7 +308,7 @@ When displaying the EEG sensors on a EEG Cap surface, we are automatically compu
 Currently this parcellation has no anatomical meaning, it is only based on distance (a vertex gets coloured as
 the closest sensor).
 
-Navigate the 3D scene like in the `Brain Activity Visualizer`_.
+Navigate the 3D scene like in the [Brain Activity Visualizer](#brain-activity-visualizer).
 
 ```{figure} figures/sensors_eeg.webp
 :alt: EEG Sensors.
@@ -357,7 +356,7 @@ selected point.
 
 This viewer shows ontology annotations linked with TVB connectivity regions. It is composed of two main display areas:
  - 3D left-side canvas with TVB regions. These regions are color coded, based on the connectivity region index
-   (similar to `Surface Visualizer`_ when a Region Mapping entity is selected). From the most top-right corner menu,
+   (similar to [Surface Visualizer](#surface-visualizer) when a Region Mapping entity is selected). From the most top-right corner menu,
    you can change the color scheme used to draw these regions coloring.
  - 2D tree display of ontology annotations. A tooltip will appear if you go with the mouse over various nodes,
    and will show you details imported from the ontology.
@@ -385,8 +384,7 @@ Hints:
 Select a tree node on the right, and have the linked regions highlighted in 3D.
 ```
 
-Group Display
-.............
+## Group Display
 
 ## Discrete PSE Visualizer
 
@@ -474,8 +472,7 @@ Controls for scaling or zooming the graph are available in this viewer. When you
 window will open, having the possibility to view or further analyze the simulation result closest to the point where
 you clicked.
 
-Analyzers + Visualizers
-.......................
+## Analyzers + Visualizers
 
 ## Covariance Visualizer
 

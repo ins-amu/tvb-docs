@@ -28,3 +28,4 @@ pywavelets
 specparam
 sympy
 emcee
+scikit-learn

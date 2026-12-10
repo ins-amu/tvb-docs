@@ -17,14 +17,13 @@ then follow [Installation](content/getting-started/installation.md) instructions
 
 ## Navigating the documentation
 
-% REVIEW: add links for API reference and Extended tutorials once those sections exist; confirm the final name of Extended tutorials.
 | Section | Contents | Start with |
 | --- | --- | --- |
 | **Getting started** | What TVB is, how to install it, and a first simulation | [What is TVB?](content/getting-started/what-is-tvb.md) |
-| **User guide** | How to build, run and analyse simulations: building blocks, preparing data, understanding output, parameter sweeps, inference, high-performance computing and high-resolution simulations | [Mathematical framework](content/user-guide/mathematical-framework.md) |
+| **User guide** | How to build, run and analyse simulations: building blocks, preparing data, understanding output, parameter sweeps, inference, high-performance computing, high-resolution and Mosaic simulations | [Mathematical framework](content/user-guide/mathematical-framework.md) |
 | **Model zoo** | Detailed explanations of the neural mass models available in TVB, and instructions how to add your own | [Introduction](content/model-zoo/intro.md) |
-| **API reference** | Technical reference for TVB's code | [API reference](content/reference/api/index.md) |
-| **Extended tutorials** | Complete worked examples for specific research applications | Will come soon |
+| **Tutorials and applications** | Live interactive tutorials, worked scripting notebooks, step-by-step Web GUI walkthroughs, structural lesion studies, and EduCase video lectures | [Tutorials](content/tutorials/tut-index.md) |
+| **Reference** | Python API reference for `tvb-library` and Web Interface Reference (`tvb-framework`) with archival workshop handouts | [API reference](content/reference/api/index.md) · [Web GUI reference](content/reference/gui/gui-ref-overview.md) |
 
 Look up unfamiliar terms in the [Glossary](content/glossary.md). If you have an issue or want to contribute to these docs, go to [Community & contributing](content/about/about-this-site.md).
 

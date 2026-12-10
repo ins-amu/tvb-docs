@@ -5,9 +5,8 @@ through a worked example, start to finish, so that you can learn by doing and
 achieve a concrete result.
 
 In this section you will run TVB simulations step by step — from a first
-simulation to exploring the phase-plane — and see how the pieces fit together.
-Tutorials are aimed at learners: they are opinionated, minimal, and guaranteed
-to work as written.
+simulation and interactive phase planes to full clinical applications and Web
+GUI walkthroughs — and see how the pieces fit together.
 
 :::{tip} Open in JupyterLite Lab
 Want to run tutorials live in your browser with zero installation?
@@ -32,16 +31,42 @@ Step-by-step demonstrations walking through fundamental simulation setups:
 - **[Exploring the BOLD Monitor](../demos/exploring_the_bold_monitor.ipynb)** — Modeling the hemodynamic response function (HRF) to compute fMRI BOLD signals.
 - **[Exploring a Surface Mesh](../demos/exploring_a_surface_mesh.ipynb)** — Working with high-resolution triangular cortical meshes.
 
+## Scripting Tutorials (Classic Notebooks)
+
+Pre-rendered worked examples from the original TVB tutorial series — browse all outputs directly or download any notebook to run locally:
+
+- **[Region simulation](region-simulation.ipynb)** — Anatomy of a region-level simulation with `Generic2dOscillator`, `Raw`, and `TemporalAverage` monitors.
+- **[Surface simulation](surface-simulation.ipynb)** — Extending to the folded 16,384-vertex cortical mesh with local connectivity, `SpatialAverage`, and scalp `EEG`.
+- **[Exploring a neural mass model](exploring-a-model.ipynb)** — Inspecting deterministic and stochastic local dynamics before launching a network run.
+- **[Evoked responses in the visual cortex](visual-evoked-responses.ipynb)** — Comparing resting-state and stimulus-evoked activity on 65-channel scalp EEG.
+- **[Modeling resting-state networks](resting-state-networks.ipynb)** — Extended whole-brain simulation, windowed functional connectivity, cortical seed-region correlation maps, and ICA decomposition.
+- **[Modeling epilepsy](epilepsy-modeling.ipynb)** — Spatially heterogeneous `Epileptor` temporal lobe seizures, multi-modal EEG/SEEG forward projections, virtual surgical resection, and seizure triggering by electrical stimulation.
+
 ## Structural Lesion Studies
 
-A three-part tutorial series investigating the structural and functional consequences of brain lesions:
+A three-part tutorial series reproducing Alstott et al. (2009) on the structural and functional consequences of brain lesions:
 
-- **[Structural Lesions Part 1](../demos/sandbox/tutorial_s7_ModelingTheImpactOfStructuralLesionsPart1.ipynb)** — Modeling structural connectivity damage and lesion masks.
-- **[Structural Lesions Part 2](../demos/sandbox/tutorial_s8_ModelingTheImpactOfStructuralLesionsPart2.ipynb)** — Assessing changes in network dynamics and functional connectivity post-lesion.
-- **[Structural Lesions Part 3](../demos/sandbox/tutorial_s9_ModelingTheImpactOfStructuralLesionsPart3.ipynb)** — Modeling compensatory reorganization and structural recovery.
+- **[Structural Lesions Part I](structural-lesions-part1.ipynb)** — Modeling structural connectivity damage and graph-metric lesion masks.
+- **[Structural Lesions Part II](structural-lesions-part2.ipynb)** — Simulating the brain network model (`LarterBreakspear` + BOLD) across lesioned connectomes.
+- **[Structural Lesions Part III](structural-lesions-part3.ipynb)** — Offline BOLD and functional connectivity analysis.
+
+## Web Interface (GUI) Tutorials
+
+Step-by-step walkthroughs for the downloadable TVB Web Application (`tvb-framework`):
+
+- **[Getting Started (GUI)](../gui/gui-getting-started.md)** — Managing users and projects, importing connectomes, linking/sharing data, and exporting HDF5 files for Python, MATLAB, and R.
+- **[Building Your Own Brain Network Model (GUI)](../gui/gui-brain-network-model.md)** — Discrete region simulations, Fourier and wavelet analysis, 2D parameter space exploration, branching, stochastic runs, folded-cortex simulations, and custom local connectivity kernels.
+- **[Modeling Epilepsy (GUI)](../gui/gui-modeling-epilepsy.md)** — Graphical walkthrough of `Epileptor` phase planes, temporal lobe seizure modeling, surgical resection in the Connectivity Editor, and seizure stimulation.
+
+For area-by-area documentation of every button, analyzer, and visualizer in the web application — plus downloadable archival workshop handout PDFs — see the **[Web Interface Reference](../reference/gui/gui-ref-overview.md)**.
+
+## Video Lectures
+
+Browse 16 curated TVB EduCase lectures in **[Video Lectures](video-lectures.md)**.
 
 ---
 
 For in-depth guides see the [User Guide](../user-guide/mathematical-framework.md),
 for neural mass models see the [Model Zoo](../model-zoo/intro.md), and for
-technical details see the [API Reference](../reference/api/index.md).
+technical details see the [API Reference](../reference/api/index.md) or
+[Web Interface Reference](../reference/gui/gui-ref-overview.md).

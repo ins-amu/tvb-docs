@@ -203,6 +203,135 @@ pre.sourceCode,
 }
 
 /* ------------------------------------------------------------------ *
+ * Top navigation bar — keep all 8 top-level nav items on a single row
+ * across desktop/laptop viewports (down to the 1024px lg breakpoint)
+ * without dropping links or overflowing.
+ *
+ * The book-theme applies `mx-2` to both `.myst-top-nav-item` and its
+ * inner `<a>` (plus `w-full` on the `<a>` and `xl:min-w-[19.5rem]` on
+ * the brand wrapper). Removing that double horizontal margin and using
+ * flex nowrap + responsive spacing keeps every link legible on one line.
+ * ------------------------------------------------------------------ */
+@media (min-width: 1024px) {
+  .myst-top-nav:has(.myst-top-nav-bar) {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  .myst-top-nav-bar > div:has(.myst-home-link) {
+    min-width: auto;
+    margin-right: 0.75rem;
+  }
+
+  .myst-top-nav-bar .myst-home-link {
+    margin-left: 0.5rem;
+  }
+
+  .myst-top-nav-bar .myst-home-link-logo {
+    margin-right: 0.5rem;
+  }
+
+  .myst-top-nav-bar .myst-home-link > span {
+    margin-right: 0.25rem;
+    font-size: 1.05rem;
+    white-space: nowrap;
+  }
+
+  .myst-top-nav-bar > div:has(.myst-top-nav-item) {
+    min-width: 0;
+  }
+
+  .myst-top-nav-bar div:has(> .myst-top-nav-item) {
+    display: flex;
+    align-items: center;
+    flex-wrap: nowrap;
+    flex-grow: 0;
+    gap: 0.125rem;
+  }
+
+  .myst-top-nav-bar .myst-top-nav-item {
+    margin-left: 0;
+    margin-right: 0;
+    flex: 0 0 auto;
+  }
+
+  .myst-top-nav-bar .myst-top-nav-item > a {
+    width: auto;
+    margin-left: 0;
+    margin-right: 0;
+    padding: 0.25rem 0.35rem;
+    font-size: 0.84rem;
+    line-height: 1.3;
+    white-space: nowrap;
+  }
+
+  .myst-top-nav-bar .myst-theme-button {
+    margin-left: 0.5rem;
+  }
+}
+
+@media (min-width: 1180px) {
+  .myst-top-nav:has(.myst-top-nav-bar) {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+
+  .myst-top-nav-bar > div:has(.myst-home-link) {
+    margin-right: 1rem;
+  }
+
+  .myst-top-nav-bar .myst-home-link > span {
+    font-size: 1.125rem;
+  }
+
+  .myst-top-nav-bar div:has(> .myst-top-nav-item) {
+    gap: 0.2rem;
+  }
+
+  .myst-top-nav-bar .myst-top-nav-item > a {
+    padding: 0.25rem 0.45rem;
+    font-size: 0.9rem;
+  }
+}
+
+@media (min-width: 1280px) {
+  .myst-top-nav:has(.myst-top-nav-bar) {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+
+  .myst-top-nav-bar > div:has(.myst-home-link) {
+    margin-right: 1.5rem;
+  }
+
+  .myst-top-nav-bar .myst-home-link {
+    margin-left: 0.75rem;
+  }
+
+  .myst-top-nav-bar .myst-home-link-logo {
+    margin-right: 0.75rem;
+  }
+
+  .myst-top-nav-bar .myst-home-link > span {
+    font-size: 1.2rem;
+    margin-right: 0.5rem;
+  }
+
+  .myst-top-nav-bar div:has(> .myst-top-nav-item) {
+    gap: 0.3rem;
+  }
+
+  .myst-top-nav-bar .myst-top-nav-item > a {
+    padding: 0.25rem 0.55rem;
+    font-size: 0.9375rem;
+  }
+
+  .myst-top-nav-bar .myst-theme-button {
+    margin-left: 0.75rem;
+  }
+}
+
+/* ------------------------------------------------------------------ *
  * Compact left book-nav — tighter item spacing.
  * ------------------------------------------------------------------ */
 .myst-primary-sidebar-nav,

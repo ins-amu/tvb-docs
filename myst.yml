@@ -22,6 +22,12 @@ project:
     - _static/the-hillside.jpg
     - _static/the-goat.jpg
     - _static/goat.opus
+    - _static/handouts/tvb-handout-01-importing-projects.pdf
+    - _static/handouts/tvb-handout-02-building-brain-network-model.pdf
+    - _static/handouts/tvb-handout-03-link-and-share.pdf
+    - _static/handouts/tvb-handout-04-modelling-structural-lesions.pdf
+    - _static/handouts/tvb-handout-05-stimulation-heterogeneous-models.pdf
+    - _static/handouts/tvb-handout-06-modelling-epileptic-patient.pdf
 
 site:
   title: TVB Simulation Documentation
@@ -65,6 +71,8 @@ site:
       url: /tut-index
     - title: API reference
       url: /index-1
+    - title: Web GUI
+      url: /gui-ref-overview
     - title: Glossary
       url: /glossary
     - title: Launch Lab

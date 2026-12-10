@@ -412,6 +412,13 @@ class UnifiedDevHandler(SimpleHTTPRequestHandler):
                 self._serve_static_under(self.root / "_static", path_only.lstrip("/"))
                 return
 
+        if path_only.startswith("/tvb-handout-") and path_only.endswith(".pdf"):
+            pdf_name = path_only.lstrip("/")
+            pdf_path = self.root / "_static" / "handouts" / pdf_name
+            if pdf_path.is_file():
+                self._serve_static_under(self.root / "_static" / "handouts", pdf_name)
+                return
+
         if path_only.startswith("/vendor/"):
             self._serve_static_under(
                 self.root / "content" / "_static" / "vendor",

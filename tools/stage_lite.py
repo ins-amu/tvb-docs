@@ -45,7 +45,7 @@ FIGURE_EXTENSIONS = {
     ".png", ".jpg", ".jpeg", ".pdf", ".svg", ".gif", ".webp",
 }
 
-EXCLUDED_TOP_DIRS = {"_code", "_static", "_templates", ".refs-cache.json"}
+EXCLUDED_TOP_DIRS = {"_code", "_static", "_templates", ".refs-cache.json", "gui"}
 
 SYS_PATH_BOILERPLATE_PATTERN = re.compile(
     r'_root\s*=\s*pathlib\.Path\.cwd\(\)\s*\n'
@@ -290,7 +290,7 @@ def write_if_changed(path: Path, text: str, *, force: bool = False) -> bool:
 def is_excluded_content(parts: tuple[str, ...]) -> bool:
     if parts[0] in EXCLUDED_TOP_DIRS:
         return True
-    if parts[:2] == ("reference", "api"):
+    if parts[:2] in {("reference", "api"), ("reference", "gui")}:
         return True
     if any(p.startswith(".") for p in parts):
         return True
@@ -306,6 +306,19 @@ def stage_notebooks_only(
     expected_downloads: set[Path] = set()
     converted = 0
     skipped = 0
+
+    for item in sorted(content_dir.rglob("*.ipynb")):
+        if not item.is_file():
+            continue
+        rel = item.relative_to(content_dir)
+        if is_excluded_content(rel.parts) or rel.parts[0] == "demos":
+            continue
+        download_dest = download_dir / rel
+        expected_downloads.add(download_dest.resolve())
+        if sync_file(item, download_dest, hardlink=True, force=force):
+            converted += 1
+        else:
+            skipped += 1
 
     for item in sorted(content_dir.rglob("*.md")):
         if not item.is_file():
@@ -402,6 +415,10 @@ def stage_lite(
 
         if item.suffix in {".ipynb", ".py"} or item.suffix in DATA_EXTENSIONS or item.suffix in FIGURE_EXTENSIONS or "figures" in parts:
             record_copy(item, dest)
+            if item.suffix == ".ipynb" and parts[0] != "demos":
+                download_dest = download_dir / rel
+                expected_downloads.add(download_dest.resolve())
+                sync_file(item, download_dest, hardlink=True, force=force)
         elif item.suffix == ".md":
             text = item.read_text(encoding="utf-8")
             if "```{code-cell}" in text or "```code-cell" in text:

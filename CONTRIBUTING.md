@@ -158,8 +158,59 @@ The `content/demos/` directory contains 60+ legacy demonstration notebooks from 
    - Strip out extraneous debugging cells and unneeded widgets.
 2. **Curate and modernize in place:**
    - Update deprecated TVB 2.x imports to modern TVB 3.0 / `tvbl` APIs.
-   - Ensure imports and dependencies are pinned in `requirements/uv.lock` or `environment.yml`.
+   - Ensure imports and dependencies are declared in both `requirements/base.txt` (+ `requirements/uv.lock`) and `environment.yml` (see [Adding Python Dependencies](#adding-python-dependencies)).
    - Once the notebook executes cleanly and deterministically within build time limits, remove `"execute": {"skip": true}` from the notebook metadata so CI verifies it on every PR.
+
+---
+
+## Adding Python Dependencies
+
+Executable pages run in **two** environments, so any third-party package imported by a tutorial or notebook must be declared in both:
+
+| Environment | Files | Where it runs |
+|---|---|---|
+| **MyST / local `.venv`** | `requirements/base.txt` → `requirements/uv.lock` | `make dev`, `make docs`, `make check`, and CI `build-docs` |
+| **JupyterLite (WebAssembly)** | `environment.yml` | In-browser `xeus-python` kernel at `/lite/` and CI `build-lite` |
+
+### Worked Example: Adding `scikit-learn` (for `sklearn.decomposition.PCA`)
+
+1. **Check whether the package is already available.**
+   Look in `requirements/base.txt` and `environment.yml` first. Use the **distribution name** on PyPI / conda (`scikit-learn`), not the Python import name (`sklearn`).
+
+2. **Add it to the `uv` environment (`requirements/base.txt` + `requirements/uv.lock`).**
+   Append the package under the scientific packages list in `requirements/base.txt`:
+   ```text
+   # additional scientific / visualization packages shared with the WASM lab env
+   seaborn
+   ...
+   scikit-learn
+   ```
+   Regenerate the universal hashed lockfile (keep all flags so the extra TVB wheel index and hashes are preserved):
+   ```bash
+   uv pip compile --universal --generate-hashes --emit-index-url --index-strategy unsafe-best-match requirements/base.txt -o requirements/uv.lock
+   ```
+   Sync your local `.venv`:
+   ```bash
+   python3 make.py setup
+   ```
+   *(Running `make` or `python3 make.py check` also auto-syncs `.venv` when `requirements/uv.lock` changes, unless `--no-ensure-uv-sync` is enabled.)*
+
+3. **Add it to the JupyterLite WASM environment (`environment.yml`).**
+   - **Packages with C/C++/Cython extensions** (such as `scikit-learn`, `scipy`, or `h5py`) must be added under `dependencies:` as conda packages so they are pulled pre-compiled for `emscripten-wasm32` from `emscripten-forge-4x` / `conda-forge`:
+     ```yaml
+     dependencies:
+       ...
+       - scikit-learn
+     ```
+     Do **not** put compiled packages under `pip:`—the WASM build cannot compile native extensions from source.
+   - **Pure-Python packages** (such as `mne`, `specparam`, or `pooch`) can be listed under `dependencies:` → `pip:` if they are not on `emscripten-forge`, provided all of their transitive dependencies are pure Python or already installed via conda.
+
+   *(Note: `scikit-learn` is already present in both `requirements/base.txt` and `environment.yml`, so it can be imported directly without extra setup.)*
+
+4. **Verify and commit all modified environment files.**
+   - Run `python3 make.py check` to verify your page executes cleanly with the new lockfile.
+   - If you have `micromamba` installed locally, run `python3 make.py lite` to confirm the `emscripten-wasm32` prefix solves and builds cleanly (otherwise the `build-lite` CI job checks it on your PR).
+   - Commit `requirements/base.txt`, `requirements/uv.lock`, and (if modified) `environment.yml` alongside your tutorial. Keep additions lightweight where possible—every package in `environment.yml` increases the WASM bundle downloaded by readers' browsers.
 
 ---
 

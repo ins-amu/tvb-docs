@@ -74,7 +74,7 @@ Serve `_build/html` with any static file server to preview locally.
 After changing `requirements/base.txt`, regenerate the lock file:
 
 ```bash
-uv pip compile --universal --generate-hashes requirements/base.txt -o requirements/uv.lock
+uv pip compile --universal --generate-hashes --emit-index-url --index-strategy unsafe-best-match requirements/base.txt -o requirements/uv.lock
 ```
 
 Local orchestration helpers such as `standup-workflow.js` must remain

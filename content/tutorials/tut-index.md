@@ -10,25 +10,24 @@ GUI walkthroughs — and see how the pieces fit together.
 
 :::{tip} Open in JupyterLite Lab
 Want to run tutorials live in your browser with zero installation?
-[Open in JupyterLite Lab](/lite/lab/index.html) or launch [Your first simulation in Lab](/lite/lab/index.html?path=tutorials/first-simulation.ipynb).
+[Open in JupyterLite Lab](/lite/lab/index.html) or launch [Your first simulation in Lab](/lite/lab/index.html?path=getting-started/quickstart-guide.ipynb).
 :::
 
-## Core Tutorials
+## New here? 
 
-- **[Getting started](getting-started.md)** — Core TVB concepts, simulator anatomy, and architecture overview.
-- **[Your first simulation](first-simulation.md)** — Complete runnable TVB pipeline: connectome, neural mass, coupling, integrator, and monitors.
+- **[Getting started](/what-is-tvb/)** — Core TVB concepts, simulator anatomy, and architecture overview.
+- **[Installation](/installation/)** — Install TVB.
+- **[Your first simulation](/quickstart-guide/)** — Complete runnable TVB pipeline: connectome, neural mass, coupling, integrator, and monitors.
 - **[Interactive phase planes](phase-plane.md)** — Dynamic phase-plane exploration with the interactive anywidget.
-- **[Your first tvb-lite simulation](tvbl-quickstart.md)** — Browser-native TVB simulation with Pyodide and WebAssembly.
 
-## Simulation Tutorials
 
-Step-by-step demonstrations walking through fundamental simulation setups:
+## Simulation setup with different models
+Step-by-step demonstrations walking through fundamental simulation setups with different models:
 
 - **[Simulate Region Jansen-Rit](../demos/simulate_region_jansen_rit.ipynb)** — Simulating the classic Jansen-Rit visual cortex model at the region level.
 - **[Simulate Reduced Wong-Wang](../demos/simulate_reduced_wong_wang.ipynb)** — Simulating the Reduced Wong-Wang model for resting-state dynamics.
 - **[Simulate Mosaic Getting Started](../demos/simulate_mosaic_getting_started.ipynb)** — Getting started with mosaic multiscale modeling in TVB.
 - **[Exploring Longer Time Series](../demos/exploring_longer_time_series.ipynb)** — Managing memory and analyzing long-duration recordings.
-- **[Exploring the BOLD Monitor](../demos/exploring_the_bold_monitor.ipynb)** — Modeling the hemodynamic response function (HRF) to compute fMRI BOLD signals.
 - **[Exploring a Surface Mesh](../demos/exploring_a_surface_mesh.ipynb)** — Working with high-resolution triangular cortical meshes.
 
 ## Scripting Tutorials (Classic Notebooks)

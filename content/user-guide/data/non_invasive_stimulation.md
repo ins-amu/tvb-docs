@@ -365,205 +365,395 @@ This section walks through the full pipeline for F3 — the vector dipole projec
 
 ### Inputs
 
-Two NIfTI files in the same space, sharing header and affine:
+Apart from the usual connectome files (tract count/length) that are required for building a TVB network, we need three NIfTI files in the same space, sharing header and affine:
 
-- `E_field.nii.gz` — 4D, shape `(M, N, L, 3)`. The last axis holds the Cartesian components $(E_x, E_y, E_z)$ of the field in V/m.
-- `parcellation.nii.gz` — 3D integer labels, one value per atlas parcel, `0` for background.
+- Electric field — 4D, shape `(M, N, L, 3)`. The last axis holds the Cartesian components $(E_x, E_y, E_z)$ of the field in V/m. This can be generated e.g. with [SimNIBS](https://simnibs.github.io/simnibs/build/html/index.html).
+- Volumetric parcellation — 3D shape `(M, N, L)`, integer labels, one value per atlas parcel. This can be generated e.g. with [Freesurfer](https://surfer.nmr.mgh.harvard.edu/).
+- Cortical orientation field — 4D, shape `(M, N, L, 3)`. The last axis holds the Cartesian components $(n_x, n_y, n_z)$ of the unit vector that defines the normal direction to the cortical surface in each voxel of the cortical ribbon (since this vector field is defined in a cortical sheet of non-zero thickness, it is the tangent field to the streamlines that flow perpendicuarly from the white matter surface to the pial surface). Such a file can be generated from the aforementioned volumetric parcellation with the help of [LAYNII](https://github.com/layerfMRI/LAYNII).
 
-The parcellation must use the same label values as the region ordering of your TVB `Connectivity`. If your atlas is numbered 1..N and TVB expects 0..N-1, shift the labels.
-
-### Step 1 — load the field and the parcellation
+### Step 1: Load the data
 
 ```python
 import numpy as np
 import nibabel as nib
 
-efield_img = nib.load("E_field.nii.gz")
-parc_img = nib.load("parcellation.nii.gz")
+# Load E-field (nifti file) in subject space, shape (M, N, L, 3), containing cartesian components E_x, E_y, E_z of the E-field vector in every voxel of gray matter
+efield_img = nib.load(efield_file)
 
-# (M, N, L, 3) float array, V/m
-E = efield_img.get_fdata()
-# (M, N, L) integer labels; get_fdata() always returns float64
-labels = parc_img.get_fdata().astype(int)
+# Load anatomical parcellation (nifti file) in subject space, shape (M, N, L) containing integer labels
+parc_img = nib.load(anatomical_segmentation_file)
 
-assert E.shape[:3] == labels.shape, "field and parcellation must share a grid"
+# Load cortical orientation field (nifti file) in subject space, shape (M, N, L, 3) containing cartesian components n_x, n_y, n_z of normal vector at every voxel of the cortical sheet (0 elsewhere)
+normals_img = nib.load(normals_file)
+
+# Get the numerical data of the images
+E_field = efield_img.get_fdata()
+voxel_labels = parc_img.get_fdata().astype(int)
+normals = normals_img.get_fdata()
+
+# Check for potential mismatches of voxel space in the three data sets
+assert E_field.shape[:3] == voxel_labels.shape, "E-field and parcellation must share a grid"
+assert E_field.shape[:3] == normals.shape[:3], "E-field and normals must share a grid"
 assert np.allclose(efield_img.affine, parc_img.affine), "affines must match"
+assert np.allclose(efield_img.affine, normals_img.affine), "affines must match"
 ```
 
-The affine check matters: if the two files were resampled independently, the voxel indices no longer refer to the same anatomical location and every downstream average is silently wrong.
+The affine check matters: if the three files were resampled independently, the voxel indices no longer refer to the same anatomical location and every downstream average is silently wrong.
 
-### Step 2 — load the cortical surface and its normals
+### Step 2: Average stimulation weight over parcels
 
-F3 projects the field onto the dipole coupling vector of the population. For a cortical parcel the dominant direction is the cortical surface normal, so we take the normals from the FreeSurfer surface rather than estimating them from the parcellation.
+In each cortical parcel (corresponding to a neural mass node later on), there exists a distribution of values for the membrane polarization induced by the E-field, given by $\lambda_p\hat{\mathbf{n}}\cdot\vec{E}_0$, where $\vec{E}_0$ the electric field, $\hat{\mathbf{n}}$ the cortical orientation vector, and $\lambda_p$ a polarization length (or coupling sensitivity). For this example we assume that all cortical parcels share the same $\lambda_p$, hence it can be factored out and be multiplied with the stimulus vector later on.
 
-The FreeSurfer pipeline produces, per hemisphere, a triangulated surface (`?h.white`, `?h.pial`) and a per-vertex annotation of the cortical parcellation (`?h.aparc.annot`). Vertex normals are not stored on disk. Rather than computing them by hand, read the surface with `pyvista`, which computes them from the mesh geometry:
-
+First we have to find which are the anatomical regions contained in our parcellation:
 ```python
-import pyvista as pv
-from nibabel.freesurfer.io import read_annot
-
-def load_surface(subject, hemi):
-    """Surface mesh with vertex normals, plus per-vertex parcel labels."""
-    mesh = pv.read(f"{subject}/surf/{hemi}.white")
-    mesh.compute_normals(point_normals=True, cell_normals=False, inplace=True)
-
-    labels, _, names = read_annot(f"{subject}/label/{hemi}.aparc.annot")
-    return mesh, labels, names
+# Find unique indices in cortical ribbon
+mask = np.linalg.norm(normals, axis=-1)>0
+cortical_ribbon_labels = np.unique(voxel_labels[mask]).astype(int)
 ```
 
-`compute_normals` returns area-weighted vertex normals, which is what you want: each triangle contributes in proportion to its area, so large triangles count more than slivers. The result is available as `mesh.point_data["Normals"]`, and the vertex coordinates as `mesh.points`.
-
+Then we have to average the quantity $\hat{\mathbf{n}}\cdot\vec{E}_0$ inside each unique parcel:
 ```python
-mesh, labels, names = load_surface(subject, "lh")
-coords = mesh.points                      # (n_vert, 3), mm, RAS
-vn = mesh.point_data["Normals"]           # (n_vert, 3), unit length
+# Compute voxel-wise dot products without an intermediate array
+inner_products = np.einsum('...i,...i->...', E_field, normals)
+
+# Flatten arrays
+labels = voxel_labels.ravel()
+values = inner_products.ravel()
+
+# Compute sums and voxel counts for every label
+sums = np.bincount(labels, weights=values)
+counts = np.bincount(labels)
+
+# Compute regional means
+input_currents = {
+    cr_label: sums[cr_label] / counts[cr_label]
+    for cr_label in cortical_ribbon_labels
+    if counts[cr_label] > 0
+}
 ```
 
-The vertex coordinates are in FreeSurfer surface space (mm, RAS). They must be in the same space as the field, so check the transform before using them — see step 3.
 
-### Step 3 — map the surface onto the field grid
+### Step 3: Build connectome
 
-The surface vertices and the field voxels live in different coordinate systems unless you have resampled one onto the other. The mapping is a voxel lookup: transform each vertex into voxel indices with the field's affine, round, and read the field there.
+We assume that we have already performed tractography (e.g with the FSL/Mrtrix3 pipeline) and the we have the connectome weights and lengths in the form of symmetric matrices in `*.csv` format. Furthermore, we have the centroids of each anatomical segment.
 
-```python
-def vertices_to_voxels(coords, img):
-    """FreeSurfer surface coords -> nearest voxel indices in img."""
-    # FreeSurfer surface space is RAS; nibabel affines are RAS too,
-    # so the inverse affine maps world mm -> voxel indices directly.
-    inv = np.linalg.inv(img.affine)
-    homog = np.c_[coords, np.ones(len(coords))]
-    vox = (inv @ homog.T).T[:, :3]
-    return np.rint(vox).astype(int)
+``` Python
+# Load weights and normalize them
+weights = np.loadtxt(connectome_weights, delimiter=",")
+weights /= weights.max()
+
+# Load tract lengths
+tract_lengths = np.loadtxt(connectome_lengths, delimiter=",")
+
+# Load centroids of each parcel
+centres = np.loadtxt(centroids, delimiter=",")
 ```
 
-If your FreeSurfer subject was reconstructed from the same T1 that the field was computed on, this is exact up to rounding. If the two were processed separately, register them first — a mismatch here silently misassigns every vertex.
+Now we have to do the mapping between Mrtrix3 connectome labels and the Freesurfer anatomical labels. First we read the labels from the native conversion table of Mrtrix3:
 
-Guard against vertices that fall outside the field volume:
+```Python
+# Read the MRtrix lookup table, ignoring comments and blank lines
+mrtrix_lut_path ='/path/to/env/mrtrix3/share/mrtrix3/labelconvert/fs_default.txt'
+lut_rows = []
+conind2atlas = {} # Map from connectome index to atlas label
 
-```python
-vox = vertices_to_voxels(coords, efield_img)
-inside = np.all((vox >= 0) & (vox < np.array(E.shape[:3])), axis=1)
-```
+with open(mrtrix_lut_path, 'r') as f:
+    for line in f:
+        line = line.strip()
 
-Vertices outside the grid are usually a sign of a space mismatch rather than a genuinely out-of-brain vertex, so check the count before dropping them.
-
-### Step 4 — project per vertex, then average over each parcel
-
-The reduction is over the vertices belonging to each label. Project the field onto each vertex normal first, then average the resulting scalars:
-
-```python
-def parcel_projection(E, vox, vn, labels, n_parcels, inside):
-    """Signed normal projection of the field, averaged per parcel."""
-    E_vert = E[vox[inside, 0], vox[inside, 1], vox[inside, 2]]   # (n_vert, 3)
-    n_vert = vn[inside]
-    lab = labels[inside]
-
-    w = np.zeros(n_parcels)
-    for p in range(n_parcels):
-        m = lab == p
-        if not m.any():
+        if not line or line.startswith("#"):
             continue
-        # project per vertex, then average the scalars
-        w[p] = np.mean(np.einsum("vd,vd->v", E_vert[m], n_vert[m]))
-    return w
+
+        columns = line.split()
+
+        if columns[0].isdigit():
+            node = int(columns[0])
+            abbreviation = columns[1]
+            region = columns[2]
+
+            if node in conind2atlas:
+                print(
+                    f"Warning: duplicate node index {node}: "
+                    f"'{conind2atlas[node]}' and '{region}'. "
+                    f"Keeping '{conind2atlas[node]}'."
+                )
+                continue
+
+            lut_rows.append({
+                "node": node,
+                "abbreviation": abbreviation,
+                "region": region,
+            })
+            conind2atlas[node] = region
+
+atlas2conind = {val:key for key, val in conind2atlas.items()} # map from atlas label to connectome index
+
+region_labels = [item['region'] for item in sorted(lut_rows, key=lambda x: x['node'])][1:]
+
+cortical = np.array([
+    label.startswith(("ctx-lh-", "ctx-rh-"))
+    for label in region_labels
+], dtype=bool)
 ```
 
-This computes $\langle\hat{\mathbf{n}}\cdot\vec{E}_0\rangle_{V_i}$ directly. Because $\lambda$ is a scalar constant it factors out, and is applied in step 5.
+Now we are ready to build the connectivity object of our TVB simulation:
+```Python
+from tvb.datatypes.connectivity import Connectivity
 
-What this step cannot fix is a parcel whose normals genuinely oppose each other. There the signed average cancels, because the underlying effect cancels: opposite walls of a sulcus are polarized in opposite directions. If that matters for your question, the remedy is a finer parcellation or sub-parcel orientation binning.
-
-### Step 5 — apply the coupling constant
-
-```python
-LAMBDA = 0.13          # mV per (V/m); see the Magnitudes section
-N_PARCELS = int(labels.max()) + 1
-
-w = LAMBDA * parcel_projection(E, vox, vn, labels, N_PARCELS, inside)
+connectivity = Connectivity(
+    weights=weights,
+    tract_lengths=tract_lengths,
+    region_labels=np.asarray(region_labels, dtype=str),
+    centres=centres,
+    cortical=cortical
+)
+connectivity.configure()
 ```
 
-At this point `w` is the stimulation weight per parcel, in mV. Two checks are worth running before going further:
+### Step 4: Map the stimulation weights to the connectome regions
 
-```python
-print("parcels with no vertices:", np.sum(w == 0))
-print("w range (mV):", w.min(), w.max())
+The stimulation weights are mapped to Freesurfer integer labels. Thus, we need to establish the correspondence between these labels and our connectome indices. First we read the native Freesurfer lookup table:
+
+```Python
+label_dict_fs = {}
+
+with open("/usr/local/freesurfer/8.2.0/FreeSurferColorLUT.txt") as f:
+    for line in f:
+        line = line.strip()
+        if not line or line.startswith("#"):
+            continue
+
+        parts = line.split()
+        label_dict_fs[parts[1]] = int(parts[0])
 ```
 
-A large number of empty parcels usually means the annotation labels and the connectivity region ordering disagree. A `w` range far outside ±4 mV means `LAMBDA` is wrong for your units.
+Then we perform the mapping between freesurfer anatomical integer labels and connectome indices:
 
-### Step 6 — fix the normal orientation
-
-The sign of `w` determines whether a parcel is depolarized or hyperpolarized, so the normal convention must be pinned down. FreeSurfer surface normals are not consistently oriented outwards, so this step is not optional.
-
-The physically motivated choice is that the normal points from white matter towards the cortical surface, so that a field along it depolarizes the pyramidal cells. `pyvista` can orient the mesh consistently for you:
-
-```python
-mesh = pv.read(f"{subject}/surf/{hemi}.white")
-mesh.compute_normals(point_normals=True, cell_normals=False,
-                     consistent_normals=True, auto_orient_normals=True,
-                     inplace=True)
-vn = mesh.point_data["Normals"]
+```Python
+# Map from freesurfer index to connectome index
+fsind2connind = {}
+for anatomical_area, connectome_index in atlas2conind.items():
+    fsind2connind[label_dict_fs[anatomical_area]] = connectome_index
 ```
 
-`auto_orient_normals` orients the mesh so that normals point outwards from the enclosed volume, which is the convention we want. If you prefer to anchor the orientation to the white-to-pial direction instead, `pyvista` also exposes `mesh.flip_normals()` for a global flip, and you can select the vertices to flip yourself:
-
-```python
-pial = pv.read(f"{subject}/surf/{hemi}.pial")
-outward = pial.points - mesh.points
-flip = np.einsum("vd,vd->v", vn, outward) < 0
-vn[flip] *= -1
+Armed with this correspondence we can now build our stimulation weight array, which will contain the stimulation weights for each cortical region contained in the connectome:
+```Python
+# Build stimulation weight array
+stim_weight = np.zeros(weights.shape[0])
+for fsind, connind in fsind2connind.items():
+    if fsind in input_currents:
+        stim_weight[connind-1] = input_currents[fsind] # Regions are 1-based because region 0 is usually assigned to 'Unknown'. Verify this.
 ```
 
-The white-to-pial reference is more trustworthy than orienting relative to a brain centroid, which fails near the midline and in deep sulci.
+### Step 5: Define the neural mass model
 
-State whichever convention you use, and check the sign of `w` in a parcel where you know the expected polarity.
+For this example we will use the MPR model:
 
-### Step 7 — build the stimulus
+```Python
+from tvb.simulator.models.infinite_theta import MontbrioPazoRoxin
 
-tDCS is constant in time, so the temporal profile is a constant. `StimuliRegion` expects a weight of shape `(n_regions, 1)`:
+model = MontbrioPazoRoxin()
+```
 
-```python
-import numpy as np
-from tvb.datatypes import patterns, equations
-from tvb.simulator.lab import connectivity
+From the definition of the model we know that the external stimulus is applied to the voltage equation. We can make sure that this is the case by testing whether the `stvar` of our model corresponds to the voltage state equation:
+```Python
+assert model.state_variables.index('V')==model.stvar
+```
 
-conn = connectivity.Connectivity.from_file("connectivity_76.zip")
-conn.configure()
+### Step 6: configure the rest of the simulator's building blocks
+Now we configure the rest of the building blocks of our TVB simulation.
+Our model needs noise to be driven, hence we use a stochastic integrator with noise:
 
-assert conn.number_of_regions == N_PARCELS, (
-    f"connectivity has {conn.number_of_regions} regions, "
-    f"parcellation has {N_PARCELS}"
+```Python
+from tvb.simulator.integrators import HeunDeterministic, HeunStochastic
+from tvb.simulator import noise
+dt =0.01
+
+noise_level = 0.04
+
+integrator = HeunStochastic(
+        dt=dt,
+        noise=noise.Additive(
+            nsig=np.array([noise_level, 2*noise_level]), ntau=0.0, noise_seed=7
+        ),
+    )
+```
+
+Then we define initial conditions, let's start all nodes at the low-firing rate fixed point of the MPR model. We can either copy this value from the literature, or calculate it for any parameter combination we wish with the following function:
+
+```Python
+def mpr_fixed_points(model, stable_only=False, return_stability=False,
+                     tol=1e-8):
+
+    tau = float(model.tau[0])
+    Delta = float(model.Delta[0])
+    J = float(model.J[0])
+    eta = float(model.eta[0])
+    I = float(model.I[0])
+
+    # Quartic equation for the fixed-point firing rates
+    coeffs = [
+        np.pi**2 * tau**2,
+        -J * tau,
+        -(eta + I),
+        0.0,
+        -Delta**2 / (4 * np.pi**2 * tau**2)
+    ]
+
+    roots = np.roots(coeffs)
+
+    r_values = roots[
+        (np.abs(roots.imag) < tol) &
+        (roots.real > 0)
+    ].real
+
+    V_values = -Delta / (2 * np.pi * tau * r_values)
+
+    # Sort fixed points by firing rate
+    order = np.argsort(r_values)
+    r_values = r_values[order]
+    V_values = V_values[order]
+
+    # Calculate stability from Jacobian eigenvalues
+    eigenvalues = []
+    stability = []
+
+    for r, V in zip(r_values, V_values):
+
+        jacobian = np.array([
+            [2 * V / tau, 2 * r / tau],
+            [J - 2 * np.pi**2 * tau * r, 2 * V / tau]
+        ])
+
+        eigvals = np.linalg.eigvals(jacobian)
+        eigenvalues.append(eigvals)
+
+        real_parts = np.real(eigvals)
+
+        if np.all(real_parts < -tol):
+            stability.append("stable")
+        elif np.any(real_parts > tol):
+            if np.any(real_parts < -tol):
+                stability.append("saddle")
+            else:
+                stability.append("unstable")
+        else:
+            stability.append("non-hyperbolic")
+
+    eigenvalues = np.asarray(eigenvalues)
+    stability = np.asarray(stability)
+
+    # Optionally retain only stable fixed points
+    if stable_only:
+        mask = stability == "stable"
+        r_values = r_values[mask]
+        V_values = V_values[mask]
+        eigenvalues = eigenvalues[mask]
+        stability = stability[mask]
+
+    if return_stability:
+        return r_values, V_values, stability, eigenvalues
+
+    return r_values, V_values
+```
+
+We calculate the fixed points and use the first pair:
+
+```Python
+r_values, V_values = mpr_fixed_points(model, stable_only=True)
+
+n_nodes = connectivity.number_of_regions
+n_history = int(np.max(connectivity.delays) / dt) + 2
+n_modes = 1
+
+r_rest = r_values[0]
+V_rest = V_values[0]
+
+initial_conditions = np.empty(
+    (n_history, 2, n_nodes, n_modes),
+    dtype=np.float64
 )
 
-weights = w.reshape(-1, 1)          # (n_regions, 1)
+# Entire network at rest throughout the history
+initial_conditions[:, 0, :, :] = r_rest
+initial_conditions[:, 1, :, :] = V_rest
+```
+
+Finally we choose monitors and coupling:
+```Python
+from tvb.simulator.monitors import Raw
+from tvb.simulator.coupling import Linear
+
+monitors = (Raw(),)
+
+G = 1.2
+
+coupling = Linear(
+    a=np.array([G]),
+    b=np.array([0.0])
+)
+```
+### Step 7: Configure the stimulation
+In order to simulate tDCS we need constant field, which is a subclass of the linear temporal evolution $at+b$, with $a=0$ and $b=1$. In the literature the parameter $b$ that determines the membrane polarization per unit of E-field is sometimes denoted as $\lambda_p$ and is called polarization length or coupling sensitivity. Often its units are expressed in $mV/(V/m)$, which simplifies to $mm$. Its value depends heavily on the neuron's morphology, ranging from 0 for spherically symmetric neurons to 0.49 or more for extremely elongated pyramidal neurons (for some typical values see @radman2009role).
+
+Thus, our stimulus object can be constructed as follows:
+
+```Python
+from tvb.datatypes import patterns, equations
 
 stimulus = patterns.StimuliRegion(
-    temporal=equations.Linear(parameters={"a": 0.0, "b": 1.0}),   # constant 1.0
-    connectivity=conn,
-    weight=weights,
+    temporal=equations.Linear(parameters={"a": 0.0, "b": 1.0}),   # b is polarization length
+    connectivity=connectivity,
+    weight=stim_weight,
 )
 ```
 
-`equations.Linear` with `a=0, b=1` evaluates to a constant `1.0` at every time step, which is what a DC field requires. The field magnitude is already folded into `w`, so the temporal factor must be unity; changing `b` rescales the whole stimulation.
+### Step 8: Put everything together and start the simulation
+```Python
+from tvb.simulator.simulator import Simulator
 
-### Step 8 — configure the simulator
-
-MPR's `stvar` defaults to `[1]`, which is the mean-potential equation — exactly the target for F3. No change is needed:
-
-```python
-from tvb.simulator.lab import models, simulator, integrators, monitors
-
-model = models.MontbrioPazoRoxin()
-assert list(model.stvar) == [1], "F3 targets the V equation"
-
-sim = simulator.Simulator(
+sim = Simulator(
     model=model,
-    connectivity=conn,
-    integrator=integrators.HeunDeterministic(dt=0.1),
-    monitors=[monitors.TemporalAverage(period=1.0)],
-    stimulus=stimulus,
-).configure()
+    connectivity=connectivity,
+    coupling=coupling,
+    integrator=integrator,
+    monitors=monitors,
+    initial_conditions=initial_conditions
+)
 
-# the stimulus is now applied to dV/dt in every parcel
+sim.configure()
+
+# Simulation duration
+simulation_length = 2000.0
+
+# Run simulation
+(t, data), = sim.run(simulation_length=simulation_length)
+```
+
+### Step 9: Visualize results (firing rate)
+
+```Python
+import matplotlib.pyplot as plt
+
+r = data[:, 0, :, 0]
+
+fig, ax = plt.subplots(figsize=(12, 6))
+
+im = ax.imshow(
+    r.T,
+    aspect="auto",
+    origin="lower",
+    extent=[t[0], t[-1], 0, r.shape[1]],
+    interpolation="none"
+)
+
+ax.set_xlabel("Time")
+ax.set_ylabel("Region index")
+ax.set_title("MPR firing-rate activity")
+
+fig.colorbar(im, ax=ax, label="Firing rate r")
+plt.tight_layout()
+plt.show()
 ```
 
 ### What this pipeline does and does not do
@@ -572,6 +762,6 @@ It implements F3: a vector dipole projection, averaged over the parcel, entering
 
 Three things to watch:
 
-- **Units.** `LAMBDA` is in mV per (V/m). If your NIfTI stores V/mm, multiply by 1000 before step 5.
-- **Sign.** The result is only as good as the normal convention in step 6. Verify against a montage with a known polarity before trusting the sign of any downstream effect.
-- **Space.** Steps 3 and 6 both assume the FreeSurfer surface and the field share a coordinate system. If they were reconstructed or resampled independently, register them first; a mismatch misassigns every vertex without raising an error.
+- **Units.** Polarization length is in mV per (V/m). If your NIfTI stores V/mm, multiply by 1000.
+- **Sign.** Be careful to verify the direction of the normals in the cortical normal nifti file (usually they point from white matter to pial surface), with respect to the polarity of the stimulation.
+- **Space.** The above pipeline assumes that the FreeSurfer parcellation and the field share a coordinate system. If they were reconstructed or resampled independently, co-register and resample to a common space.

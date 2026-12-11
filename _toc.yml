@@ -126,8 +126,6 @@ parts:
           - file: content/tutorials/visual-evoked-responses.ipynb
           - file: content/tutorials/resting-state-networks.ipynb
           - file: content/tutorials/epilepsy-modeling.ipynb
-      - title: Full Workflows
-        sections:
           - file: content/demos/finding_the_MPR_Fluidity_Workingzone.ipynb
       - title: Structural Lesion Studies
         sections:

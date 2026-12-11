@@ -54,7 +54,7 @@ dependencies:
     # Pin the ref to a commit for reproducible deploys, e.g.
     #   git ls-remote https://github.com/the-virtual-brain/tvb-root.git refs/heads/master
     # and append @<sha> before the "#".
-    - "tvb-library @ git+https://github.com/the-virtual-brain/tvb-root.git@6ab8236677f4912167ead6cc76b2cd70143cc7fa#subdirectory=tvb_library"
+    - "tvb-library @ git+https://github.com/the-virtual-brain/tvb-root.git@ff4aa9efd54278394ab70d416a7b9f1ecc835b09#subdirectory=tvb_library"
     - tvb-data
     # the demos use %matplotlib widget
     - ipympl

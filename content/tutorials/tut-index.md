@@ -32,6 +32,18 @@ Step-by-step demonstrations walking through fundamental simulation setups:
 - **[Exploring the BOLD Monitor](../demos/exploring_the_bold_monitor.ipynb)** — Modeling the hemodynamic response function (HRF) to compute fMRI BOLD signals.
 - **[Exploring a Surface Mesh](../demos/exploring_a_surface_mesh.ipynb)** — Working with high-resolution triangular cortical meshes.
 
+## Optimization
+
+Gradient-based parameter fitting and autodiff demonstrations using `tvb.simulator.fit` and the C++17 backend:
+
+- **[Classic Evoked Stimulus & Heterogeneity](../demos/optimization/fit_classic_evoked_and_heterogeneity.ipynb)** — Direct classic `Simulator` SIMD sweep and joint gradient recovery of regional excitability and stimulus scaling.
+- **[Resting-State FC, FCD & PSD Fitting](../demos/optimization/fit_resting_state_fc_fcd.ipynb)** — Two-phase resting-state summary-statistic fitting with `LinearizedMoments` warm-start and `AdamWOptimizer`.
+- **[Conduction Velocity & Axonal Delays](../demos/optimization/fit_conduction_velocity_and_delays.ipynb)** — Differentiating axonal delays with `CubicHermite` adjoints versus the `Nearest` sweep staircase.
+- **[Sparse Effective Connectivity (Horseshoe Prior)](../demos/optimization/fit_effective_connectivity_horseshoe.ipynb)** — Recovering sparse directed connectivity deviations with `RegularizedHorseshoePrior` versus dense $L_2$ shrinkage.
+- **[Multimodal Mosaic (EEG + BOLD) & Multiple Shooting](../demos/optimization/fit_multimodal_mosaic_bold_eeg.ipynb)** — Multi-rate EEG + `BalloonWindkessel` fitting and parallel multiple shooting (`ShootingProblem`).
+- **[Multi-Start Global Basin Search](../demos/optimization/fit_sweep_warmstart_multistart.ipynb)** — Combining coarse 2D SIMD parameter sweeps (`grid=True`) with multi-start `L-BFGS-B` adjoint refinement.
+- **[Model Jacobians & Optional JAX Bridge](../demos/optimization/fit_model_jacobians_and_jax_bridge.ipynb)** — Exact forward-mode `Dual` Jacobians, equilibrium continuation, resolvent PSDs, and optional `tvb.simulator.jax` integration.
+
 ## Structural Lesion Studies
 
 A three-part tutorial series investigating the structural and functional consequences of brain lesions:

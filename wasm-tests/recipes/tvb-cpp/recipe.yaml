@@ -3,7 +3,7 @@ context:
   name: tvb-cpp
   local_src: ${{ env.get("TVB_LIBRARY_SRC", default="") }}
   git_url: ${{ env.get("TVB_ROOT_GIT_URL", default="https://github.com/the-virtual-brain/tvb-root.git") }}
-  git_rev: ${{ env.get("TVB_ROOT_GIT_REV", default="6ab8236677f4912167ead6cc76b2cd70143cc7fa") }}
+  git_rev: ${{ env.get("TVB_ROOT_GIT_REV", default="ff4aa9efd54278394ab70d416a7b9f1ecc835b09") }}
   pregen_dir: ${{ env.get("TVB_CPP_PREGENERATED_DIR", default="") }}
 
 package:

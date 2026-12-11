@@ -19,7 +19,21 @@ Most domain-specific demonstration notebooks have been organized into the four [
 - **[Reference](../reference/index.md)**: Detailed model cards and interactive explorers for model phase planes, power spectra, and state variables.
 - **[Explanation](../explanation/index.md)**: Deep dives into numerical integrators, resting-state dynamics in epilepsy, mouse brain simulations, and reproductions of published papers.
 
-Below are the specialized **TVB-Lite** in-browser notebooks and the **Sandbox** experimental prototypes.
+Below are the **Optimization** demos (`tvb.simulator.fit`), the specialized **TVB-Lite** in-browser notebooks, and the **Sandbox** experimental prototypes.
+
+---
+
+## Optimization
+
+Gradient-based parameter fitting and autodiff notebooks powered by `tvb.simulator.fit` and the C++17 backend:
+
+- **[Classic Evoked Stimulus & Heterogeneity](optimization/fit_classic_evoked_and_heterogeneity.ipynb)** — Classic `Simulator` SIMD stimulus sweep and joint recovery of regional excitability and stimulus scale.
+- **[Resting-State FC, FCD & PSD Fitting](optimization/fit_resting_state_fc_fcd.ipynb)** — Two-phase resting-state summary-statistic fitting with `LinearizedMoments` warm-start and `AdamWOptimizer`.
+- **[Conduction Velocity & Axonal Delays](optimization/fit_conduction_velocity_and_delays.ipynb)** — Fitting conduction velocity and axonal delays via `CubicHermite` adjoints.
+- **[Sparse Effective Connectivity (Horseshoe Prior)](optimization/fit_effective_connectivity_horseshoe.ipynb)** — Sparse directed connectivity deviations with `RegularizedHorseshoePrior`.
+- **[Multimodal Mosaic (EEG + BOLD) & Multiple Shooting](optimization/fit_multimodal_mosaic_bold_eeg.ipynb)** — Multi-rate EEG + `BalloonWindkessel` fitting and parallel multiple shooting.
+- **[Multi-Start Global Basin Search](optimization/fit_sweep_warmstart_multistart.ipynb)** — Coarse 2D SIMD sweep warm-starting multi-start `L-BFGS-B` adjoint refinement.
+- **[Model Jacobians & Optional JAX Bridge](optimization/fit_model_jacobians_and_jax_bridge.ipynb)** — Forward-mode `Dual` Jacobians, continuation/spectra, and optional `tvb.simulator.jax` integration.
 
 ---
 

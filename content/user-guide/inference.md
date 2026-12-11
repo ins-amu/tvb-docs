@@ -152,3 +152,6 @@ unchanged.
   an ERP model.
 - [Parameter sweeps](sweep/theory.md) explore how a model's behaviour changes
   across parameter space, which is a useful first step before choosing priors.
+- [Gradient-based parameter fitting](inference/gradient-optimization.md)
+  introduces `tvb.simulator.fit` for exact C++ autodiff, MAP optimisation, and
+  links to the worked Optimization demos.

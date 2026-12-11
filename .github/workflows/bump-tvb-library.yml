@@ -26,8 +26,12 @@ jobs:
 
       - name: Check latest wheel on ins-amu/tvb-wheels index
         id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json
+          import os
           import re
           import sys
           import urllib.request
@@ -73,9 +77,58 @@ jobs:
               flags=re.MULTILINE,
           )
           req_path.write_text(updated, encoding="utf-8")
+
+          # Sync WASM / JupyterLite pins to the upstream tvb-root commit recorded on the wheel release.
+          upstream_sha = ""
+          try:
+              headers = {
+                  "Accept": "application/vnd.github+json",
+                  "User-Agent": "tvb-docs-bump-tvb-library",
+              }
+              token = os.environ.get("GH_TOKEN")
+              if token:
+                  headers["Authorization"] = f"Bearer {token}"
+              rel_req = urllib.request.Request(
+                  f"https://api.github.com/repos/ins-amu/tvb-wheels/releases/tags/v{latest_ver}",
+                  headers=headers,
+              )
+              with urllib.request.urlopen(rel_req) as resp:
+                  rel_data = json.loads(resp.read().decode("utf-8"))
+              m_sha = re.search(r"tvb-root@([0-9a-f]{40})", rel_data.get("body") or "")
+              if m_sha:
+                  upstream_sha = m_sha.group(1)
+          except Exception as exc:
+              print(f"Warning: could not resolve upstream tvb-root SHA for v{latest_ver}: {exc}", file=sys.stderr)
+
+          if upstream_sha:
+              wasm_updates = [
+                  (
+                      Path("environment.yml"),
+                      r"(tvb-library\s*@\s*git\+https://github\.com/the-virtual-brain/tvb-root\.git@)[0-9a-f]{40}(#subdirectory=tvb_library)",
+                      rf"\g<1>{upstream_sha}\g<2>",
+                  ),
+                  (
+                      Path("wasm-tests/recipes/tvb-cpp/recipe.yaml"),
+                      r'(TVB_ROOT_GIT_REV",\s*default=")[0-9a-f]{40}(")',
+                      rf"\g<1>{upstream_sha}\g<2>",
+                  ),
+                  (
+                      Path("wasm-tests/run.sh"),
+                      r"(tvb-library\s*@\s*git\+https://github\.com/the-virtual-brain/tvb-root\.git@)[0-9a-f]{40}(#subdirectory=tvb_library)",
+                      rf"\g<1>{upstream_sha}\g<2>",
+                  ),
+              ]
+              for path, pattern, repl in wasm_updates:
+                  if path.is_file():
+                      orig = path.read_text(encoding="utf-8")
+                      new_text = re.sub(pattern, repl, orig, count=1)
+                      if new_text != orig:
+                          path.write_text(new_text, encoding="utf-8")
+
           print("changed=true")
           print(f"old_ver={current_ver}")
           print(f"new_ver={latest_ver}")
+          print(f"upstream_sha={upstream_sha}")
           PY
 
       - name: Regenerate requirements/uv.lock
@@ -89,9 +142,11 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           OLD_VER: ${{ steps.check.outputs.old_ver }}
           NEW_VER: ${{ steps.check.outputs.new_ver }}
+          UPSTREAM_SHA: ${{ steps.check.outputs.upstream_sha }}
         run: |
-          if git diff --quiet requirements/base.txt requirements/uv.lock; then
-            echo "No lockfile diff; skipping PR."
+          FILES=(requirements/base.txt requirements/uv.lock environment.yml wasm-tests/recipes/tvb-cpp/recipe.yaml wasm-tests/run.sh)
+          if git diff --quiet -- "${FILES[@]}"; then
+            echo "No dependency diff; skipping PR."
             exit 0
           fi
 
@@ -99,13 +154,16 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout -B "$BRANCH"
-          git add requirements/base.txt requirements/uv.lock
+          git add -- "${FILES[@]}"
           git commit -m "Bump tvb-library wheel to ${NEW_VER}"
           git fetch origin "refs/heads/${BRANCH}:refs/remotes/origin/${BRANCH}" 2>/dev/null || true
           git push --force-with-lease origin "$BRANCH"
 
           TITLE="Bump tvb-library wheel to ${NEW_VER}"
           BODY="Automated bump of \`tvb-library\` from \`${OLD_VER}\` to \`${NEW_VER}\` from [\`ins-amu/tvb-wheels\`](https://github.com/ins-amu/tvb-wheels/releases/tag/v${NEW_VER})."
+          if [[ -n "$UPSTREAM_SHA" ]]; then
+            BODY="${BODY}"$'\n\n'"Also updated WASM / JupyterLite pins (\`environment.yml\`, \`wasm-tests/recipes/tvb-cpp/recipe.yaml\`, \`wasm-tests/run.sh\`) to upstream \`the-virtual-brain/tvb-root@${UPSTREAM_SHA}\`."
+          fi
 
           EXISTING_PR=$(gh pr list --repo "${{ github.repository }}" --head "$BRANCH" --state open --json number --jq '.[0].number // empty')
           if [[ -n "$EXISTING_PR" ]]; then

@@ -11,6 +11,7 @@ parts:
       
   - caption: User Guide
     chapters:
+      - file: content/user-guide/userguide-index.md
       - title: Mathematical Framework
         sections:
           - file: content/user-guide/mathematical-framework.md

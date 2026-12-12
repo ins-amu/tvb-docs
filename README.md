@@ -20,7 +20,7 @@ then follow [Installation](content/getting-started/installation.md) instructions
 | Section | Contents | Start with |
 | --- | --- | --- |
 | **Getting started** | What TVB is, how to install it, and a first simulation | [What is TVB?](content/getting-started/what-is-tvb.md) |
-| **User guide** | How to build, run and analyse simulations: building blocks, preparing data, understanding output, parameter sweeps, inference, high-performance computing, high-resolution and Mosaic simulations | [Mathematical framework](content/user-guide/mathematical-framework.md) |
+| **User guide** | How to build, run and analyse simulations: building blocks, preparing data, understanding output, parameter sweeps, inference, high-performance computing, high-resolution and Mosaic simulations | [User Guide](content/user-guide/userguide-index.md)|
 | **Model zoo** | Detailed explanations of the neural mass models available in TVB, and instructions how to add your own | [Introduction](content/model-zoo/intro.md) |
 | **Tutorials and applications** | Live interactive tutorials, worked scripting notebooks, step-by-step Web GUI walkthroughs, structural lesion studies, and EduCase video lectures | [Tutorials](content/tutorials/tut-index.md) |
 | **Reference** | Python API reference for `tvb-library` and Web Interface Reference (`tvb-framework`) with archival workshop handouts | [API reference](content/reference/api/index.md) · [Web GUI reference](content/reference/gui/gui-ref-overview.md) |

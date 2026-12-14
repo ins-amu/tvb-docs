@@ -20,7 +20,7 @@ Gradient optimisation complements {term}`parameter sweep <Parameter sweep>`s and
 | **Gradient fitting** (`tvb.simulator.fit`) | Fast MAP / least-squares fitting, regional heterogeneity, sparse edge deviations, warm-starting | 1–1,000+ | Point estimate (or local curvature / multi-start) |
 | **Bayesian inference** (SBI, MCMC, Laplace) | Full {term}`posterior`, {term}`degeneracy <Identifiability>`, model comparison | 1–20 (or higher with HMC) | Calibrated posterior distribution |
 
-In practice these stages combine cleanly: a coarse SIMD sweep identifies promising {term}`basin of attraction <Basin of attraction>` candidates, gradient refinement converges to machine-precision optima in seconds, and Bayesian inference characterises uncertainty around the fitted regime.
+In practice these stages combine cleanly: a coarse SIMD sweep identifies promising {term}`basin of attraction <Basin of attraction>` candidates, gradient refinement quickly locates a local optimum (tightly recovering planted parameters in noiseless synthetic tests), and Bayesian inference characterises uncertainty around the fitted regime.
 
 ## Building blocks in `tvb.simulator.fit`
 

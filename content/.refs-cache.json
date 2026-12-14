@@ -93,6 +93,16 @@
     "title": "Self-entrainment of a population of coupled non-linear oscillators",
     "year": null
   },
+  "10.1007/s00422-022-00952-7": {
+    "authors": [
+      "Clusella",
+      "Garcia-Ojalvo",
+      "Köksal-Ersöz",
+      "Ruffini"
+    ],
+    "title": "Comparison between an exact and a heuristic neural mass model with second-order synapses",
+    "year": 2022
+  },
   "10.1007/s10827-017-0668-2": {
     "authors": [
       "Chavane",
@@ -161,6 +171,32 @@
     ],
     "title": "Modulation of excitatory synaptic coupling facilitates synchronization and complex dynamics in a nonlinear model of neuronal dynamics",
     "year": 2003
+  },
+  "10.1016/j.brs.2009.03.007": {
+    "authors": [
+      "Bikson",
+      "Brumberg",
+      "Radman",
+      "Ramos"
+    ],
+    "title": "Role of cortical cell type and morphology in subthreshold and suprathreshold uniform electric field stimulation in vitro",
+    "year": 2009
+  },
+  "10.1016/j.brs.2011.12.006": {
+    "authors": [
+      "Birot",
+      "Delgado-García",
+      "Gruart",
+      "Leal-Campanario",
+      "Merlet",
+      "Molaee-Ardekani",
+      "Márquez-Ruiz",
+      "Ruffini",
+      "Sánchez-Campusano",
+      "Wendling"
+    ],
+    "title": "Effects of transcranial Direct Current Stimulation (tDCS) on cortical activity: A computational modeling study",
+    "year": 2013
   },
   "10.1016/j.jneumeth.2009.07.007": {
     "authors": [
@@ -302,6 +338,17 @@
     "title": "Can sliding-window correlations reveal dynamic functional connectivity in resting-state fMRI?",
     "year": 2016
   },
+  "10.1016/j.neuroimage.2016.02.015": {
+    "authors": [
+      "Haueisen",
+      "Hunold",
+      "Jirsa",
+      "Kunze",
+      "Spiegler"
+    ],
+    "title": "Transcranial direct current stimulation changes resting state functional connectivity: A large-scale brain network modeling study",
+    "year": 2016
+  },
   "10.1016/j.neuroimage.2020.117156": {
     "authors": [
       "Battaglia",
@@ -368,6 +415,20 @@
     "title": "Brain simulation as a cloud service: The Virtual Brain on EBRAINS",
     "year": 2022
   },
+  "10.1016/j.neuroimage.2023.119938": {
+    "authors": [
+      "Bastos",
+      "Deco",
+      "Lopez-Sola",
+      "Mercadal",
+      "Miller",
+      "Ruffini",
+      "Sanchez-Todo",
+      "Santarnecchi"
+    ],
+    "title": "A physical neural mass model framework for the analysis of oscillatory generators from laminar electrophysiological recordings",
+    "year": 2023
+  },
   "10.1016/j.neuroimage.2023.120403": {
     "authors": [
       "Bittner",
@@ -404,6 +465,16 @@
     "title": "Neurophysiological investigation of the basis of the fMRI signal",
     "year": 2001
   },
+  "10.1038/80676": {
+    "authors": [
+      "Blake",
+      "Braun",
+      "Heeger",
+      "Polonsky"
+    ],
+    "title": "Neuronal activity in human primary visual cortex correlates with perception during binocular rivalry",
+    "year": 2000
+  },
   "10.1038/s41540-025-00543-9": {
     "authors": [
       "Casellato",
@@ -424,6 +495,18 @@
     ],
     "title": "The dynamics of resting fluctuations in the brain: metastability and its dynamical cortical core",
     "year": 2017
+  },
+  "10.1038/s41598-024-83542-w": {
+    "authors": [
+      "Fousek",
+      "Gudibanda",
+      "Jirsa",
+      "Petkoski",
+      "Rabuffo",
+      "Sheheitli"
+    ],
+    "title": "Symmetry breaking organizes the brain’s resting state manifold",
+    "year": 2024
   },
   "10.1063/1.166453": {
     "authors": [
@@ -470,6 +553,19 @@
     "title": "Modulation of excitatory synaptic coupling facilitates synchronization and complex dynamics in a biophysical model of neuronal dynamics",
     "year": 2003
   },
+  "10.1088/1361-6560/adae4b": {
+    "authors": [
+      "Apollonio",
+      "Carducci",
+      "Colella",
+      "Leodori",
+      "Liberti",
+      "Paffi",
+      "Russo"
+    ],
+    "title": "Optimizing TMS dosimetry: evaluating the effective electric field as a novel metric",
+    "year": 2025
+  },
   "10.1088/1741-2552/ab208d": {
     "authors": [
       "Bikson",
@@ -479,6 +575,17 @@
     ],
     "title": "Realistic volumetric-approach to simulate transcranial electric stimulation—ROAST—a fully automated open-source pipeline",
     "year": 2019
+  },
+  "10.1088/1741-2552/acbabd": {
+    "authors": [
+      "Bartolomei",
+      "Galan-Gadea",
+      "Ruffini",
+      "Salvador",
+      "Wendling"
+    ],
+    "title": "Spherical harmonics representation of the steady-state membrane potential shift induced by tDCS in realistic neuron models",
+    "year": 2023
   },
   "10.1088/2632-2153/ad6230": {
     "authors": [
@@ -682,6 +789,13 @@
     "title": "A model of neuronal bursting using three coupled first order differential equations",
     "year": 1984
   },
+  "10.1101/2021.09.01.458563": {
+    "authors": [
+      "Ruffini"
+    ],
+    "title": "Analysis and extension of exact mean-field theory with dynamic synaptic currents",
+    "year": 2021
+  },
   "10.1103/PhysRevE.91.010701": {
     "authors": [
       "Bernard",
@@ -755,6 +869,35 @@
     ],
     "title": "A new look at the statistical model identification",
     "year": 1974
+  },
+  "10.1109/TNSRE.2012.2200046": {
+    "authors": [
+      "Dunne",
+      "Grau",
+      "Mekonnen",
+      "Merlet",
+      "Miranda",
+      "Molaee-Ardekani",
+      "Ruffini",
+      "Salvador",
+      "Soria-Frisch",
+      "Wendling"
+    ],
+    "title": "Transcranial Current Brain Stimulation (tCS): Models and Technologies",
+    "year": 2013
+  },
+  "10.1113/jphysiol.2003.055772": {
+    "authors": [
+      "Akiyama",
+      "Bikson",
+      "Deans",
+      "Fox",
+      "Inoue",
+      "Jefferys",
+      "Miyakawa"
+    ],
+    "title": "Effects of uniform extracellular DC electric fields on excitability in rat hippocampal slices\n                    <i>in vitro</i>",
+    "year": 2004
   },
   "10.1126/sciadv.abf4752": {
     "authors": [
@@ -943,6 +1086,15 @@
     "title": "Computational Modeling of Seizure Dynamics Using Coupled Neuronal Networks: Factors Shaping Epileptiform Activity",
     "year": 2015
   },
+  "10.1371/journal.pcbi.1005206": {
+    "authors": [
+      "Aspart",
+      "Ladenbauer",
+      "Obermayer"
+    ],
+    "title": "Extending Integrate-and-Fire Model Neurons to Account for the Effects of Weak Electric Fields and Input Filtering Mediated by the Dendrite",
+    "year": 2016
+  },
   "10.1371/journal.pcbi.1007019": {
     "authors": [
       "Dumont",
@@ -950,6 +1102,56 @@
     ],
     "title": "Macroscopic phase resetting-curves determine oscillatory coherence and signal transfer in inter-coupled neural circuits",
     "year": 2019
+  },
+  "10.1371/journal.pcbi.1007822": {
+    "authors": [
+      "Cakan",
+      "Obermayer"
+    ],
+    "title": "Biophysically grounded mean-field models of neural populations under electrical stimulation",
+    "year": 2020
+  },
+  "10.1371/journal.pcbi.1013486": {
+    "authors": [
+      "Dong",
+      "Feng",
+      "Jirsa",
+      "Peng",
+      "Wei",
+      "Wu",
+      "Xiang",
+      "Xu",
+      "Zhang"
+    ],
+    "title": "Effects of tDCS of the DLPFC on brain networks: A hybrid brain modeling study",
+    "year": 2025
+  },
+  "10.1371/journal.pone.0057330": {
+    "authors": [
+      "Birot",
+      "Mekonnen",
+      "Merlet",
+      "Miranda",
+      "Molaee-Ardekani",
+      "Ruffini",
+      "Salvador",
+      "Soria-Frish",
+      "Wendling"
+    ],
+    "title": "From Oscillatory Transcranial Current Stimulation to Scalp EEG Changes: A Biophysical and Physiological Modeling Study",
+    "year": 2013
+  },
+  "10.1523/JNEUROSCI.1091-13.2013": {
+    "authors": [
+      "Corbetta",
+      "Deco",
+      "Hagmann",
+      "Mantini",
+      "Ponce-Alvarez",
+      "Romani"
+    ],
+    "title": "Resting-State Functional Connectivity Emerges from Structurally and Dynamically Shaped Slow Linear Fluctuations",
+    "year": 2013
   },
   "10.1523/JNEUROSCI.1570-14.2014": {
     "authors": [
@@ -961,6 +1163,16 @@
     ],
     "title": "Permittivity Coupling across Brain Regions Determines Seizure Recruitment in Partial Epilepsy",
     "year": 2014
+  },
+  "10.1523/JNEUROSCI.16-13-04207.1996": {
+    "authors": [
+      "Boynton",
+      "Engel",
+      "Glover",
+      "Heeger"
+    ],
+    "title": "Linear Systems Analysis of Functional Magnetic Resonance Imaging in Human V1",
+    "year": 1996
   },
   "10.1523/JNEUROSCI.3733-05.2006": {
     "authors": [
@@ -1088,6 +1300,19 @@
       "Ziaeemehr"
     ],
     "title": "Virtual brain twins guide personalized treatment decision in schizophrenia",
+    "year": 2026
+  },
+  "10.64898/2026.09.22.26363221": {
+    "authors": [
+      "Bartolomei",
+      "Lopez-Sola",
+      "Makhalova",
+      "Mercadal",
+      "Pizzo",
+      "Ruffini",
+      "Salvador"
+    ],
+    "title": "A whole-brain modeling framework for tDCS montage optimization in drug-resistant epilepsy",
     "year": 2026
   },
   "10.7554/eLife.104249": {

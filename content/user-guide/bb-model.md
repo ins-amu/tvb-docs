@@ -11,8 +11,8 @@ every node, every step. The `Subnetwork` decides *which* nodes and *which*
 integrator; the model decides how many {term}`state variables <State variable>` 
 it carries, how many {term}`modes <Mode>` and which variables are used for coupling.
 
-The {term}`hybrid simulation <Hybrid simulation>` has no single model: it has one
-per subnetwork, and they may differ. A `NetworkSet` can mix 1-mode and 3-mode
+A {term}`mosaic simulation <Mosaic simulation>` has no single model: it has
+one per subnetwork, and they may differ. A `NetworkSet` can mix 1-mode and 3-mode
 models, and subnetworks can run at different time steps.
 
 This page covers what the model does in the simulation, what it declares,
@@ -20,7 +20,7 @@ and how to pick, attach and verify one.
 
 ---
 
-(hybrid-model-role)=
+(mosaic-model-role)=
 ## What the model does in the simulation
 
 Every node of a subnetwork carries the same set of
@@ -50,7 +50,7 @@ the state is clamped to `state_variable_boundaries` where the model declares
 them, and `observe(nx)` selects `variables_of_interest` for monitors.
 
 The simulator fills `c` through [Connectivity](bb-connectivity.md) and
-[projections](hybrid/hybrid-concepts.md). The rest of this section covers the
+[projections](mosaic/mosaic-concepts.md). The rest of this section covers the
 model side: what reaches `dfun`, and what happens to its output.
 
 ### The coupling array `dfun` receives
@@ -65,7 +65,7 @@ Declaring a slot is not the same as reading it. `JansenRit` declares
 but its `dfun` reads only `c[0]`. A projection with `target_cvar=1` therefore
 writes into the `y2` slot and changes nothing. Use `target_cvar=0` (or
 `target_cvar="y1"`) to drive a `JansenRit` target. See
-[API contracts](hybrid/hybrid-contracts.md) for the resolution rules and the
+[API contracts](mosaic/mosaic-contracts.md) for the resolution rules and the
 `source_cvar` / `target_cvar` asymmetry.
 
 ### Coupling in terms of the model
@@ -90,14 +90,14 @@ the local connectivity matrix), with its own coupling function.
 
 Any model whose equations contain a local term — `JansenRit`'s `local_coupling * (y1 - y2)`,
 the `LarterBreakspear` and `Zerlaut` local drives — silently loses it inside a
-hybrid simulation.
+mosaic simulation.
 
 ---
 
-(hybrid-model-class)=
+(mosaic-model-class)=
 ## What a model declares
 
-Everything the hybrid framework needs from a model is a class-level or
+Everything the mosaic framework needs from a model is a class-level or
 configure-time declaration. `Subnetwork.model` accepts any
 `tvb.simulator.models` instance, and `Subnetwork.configure()` calls
 `model.configure()` before anything else.
@@ -107,7 +107,7 @@ configure-time declaration. `Subnetwork.model` accepts any
 | `state_variables`, `nvar` | State array shape `(nvar, nnodes, M)`; history layout |
 | `cvar` | Number of coupling slots; source variables that can be routed |
 | `number_of_modes` | Mode axis; `mode_map` shape; mode summation in monitors |
-| `stvar` | Nothing — ignored in hybrid (stimuli target `cvar` slots) |
+| `stvar` | Nothing — ignored in mosaic (stimuli target `cvar` slots) |
 | `state_variable_range` | Initial conditions: each variable is drawn uniformly from its `[lo, hi]` |
 | `state_variable_boundaries` | Per-variable clamps the integrator applies after each step |
 | `non_integrated_variables`, `nintvar` | Boundary/clamp re-indexing; no built-in model uses it |
@@ -149,8 +149,8 @@ state = cortex.initial_state()    # shape (nvar, nnodes, modes)
 ```
 
 To set exact starting values, pass `initial_conditions` to `sim.run()`; see
-[initial conditions](bb-initial-conditions.md) and the
-[hybrid tutorials](hybrid/hybrid-tutorials.md).
+[initial conditions](bb-simulator.md#initial-conditions) and the
+[mosaic tutorials](mosaic/mosaic-tutorials.md).
 
 ### Built-in models
 
@@ -183,9 +183,9 @@ Only the fields that matter for routing are shown. `n` is `nvar`, `M` is
 | `ReducedSetFitzHughNagumo` | 4 | 3 | 2 → `xi`, `alpha` | Mode gain trap (`mode_map`) |
 | `ReducedSetHindmarshRose` | 6 | 3 | 2 → `xi`, `alpha` | As above |
 | `CerebellarMF` | 5 | 1 | 2 → `GrC`, `GoC` | Slots mean *mossy* / *parallel*; integer slots only |
-| `Dody` | 6 | 1 | 3 → `r`, `V`, `u` | Custom hybrid-era model |
+| `Dody` | 6 | 1 | 3 → `r`, `V`, `u` | Custom model |
 
-(hybrid-model-parameters)=
+(mosaic-model-parameters)=
 ### Parameters
 
 Parameters belong to the model instance, and each subnetwork holds its own
@@ -193,7 +193,7 @@ instance.
 
 Parameter sweeps address models by subnetwork-qualified name, e.g.
 `cortex.mu`, through the unified sweep API described in
-[Backends and parameter sweeps](hybrid/hybrid-backends-and-sweeps.md).
+[Backends and parameter sweeps](mosaic/mosaic-backends-and-sweeps.md).
 
 ### One model instance per subnetwork
 
@@ -218,7 +218,7 @@ thalamus = Subnetwork(name="thalamus", model=JansenRit(), scheme=HeunDeterminist
 
 ---
 
-(hybrid-model-setup-guide)=
+(mosaic-model-setup-guide)=
 ## Setup guide
 
 ### 1. One model per subnetwork
@@ -240,7 +240,7 @@ import numpy as np
 import scipy.sparse as sp
 
 from tvb.datatypes.connectivity import Connectivity
-from tvb.simulator.hybrid import Subnetwork, NetworkSet, InterProjection, Simulator
+from tvb.simulator.mosaic import Subnetwork, NetworkSet, InterProjection, Simulator
 from tvb.simulator.integrators import HeunDeterministic
 from tvb.simulator.models import JansenRit, ReducedSetFitzHughNagumo
 from tvb.simulator.monitors import AfferentCoupling, TemporalAverage
@@ -297,22 +297,22 @@ ic = [np.zeros((6, n_ctx, 1)), np.zeros((4, n_thal, n_modes))]
 
 ---
 
-(hybrid-model-api-reference)=
+(mosaic-model-api-reference)=
 ## API reference
 
 - [`tvb.simulator.models.base`](../reference/api/tvb.simulator.models.base.md) —
   the `Model` base class consumed by `Subnetwork.model`.
 - [`tvb.simulator.models`](../reference/api/tvb.simulator.models.md) — the
   built-in models.
-- [`tvb.simulator.hybrid.cvar_utils`](../reference/api/tvb.simulator.hybrid.cvar_utils.md) —
-  cvar name resolution used by projections and stimuli.
+- [`tvb.simulator.mosaic`](../reference/api/tvb.simulator.mosaic.md) —
+  `Subnetwork`, `NetworkSet`, `IntraProjection`, `InterProjection`, and `Simulator`.
 
 ---
 
 ## Next steps
 
-- [Conceptual model](hybrid/hybrid-concepts.md) — ownership seams and multirate clocks.
-- [API contracts and common pitfalls](hybrid/hybrid-contracts.md) — matrix orientation, slot indexing.
-- [Hands-on tutorials](hybrid/hybrid-tutorials.md) — mixed-model, multi-slot and sweep scripts.
+- [Conceptual model](mosaic/mosaic-concepts.md) — ownership seams and multirate clocks.
+- [API contracts and common pitfalls](mosaic/mosaic-contracts.md) — matrix orientation, slot indexing.
+- [Hands-on tutorials](mosaic/mosaic-tutorials.md) — mixed-model, multi-slot and sweep scripts.
 - [Coupling functions](bb-coupling.md) — what happens to the value on each edge.
 - [Model zoo](../model-zoo/intro.md) — per-model background and equations.

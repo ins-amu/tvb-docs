@@ -221,42 +221,41 @@ thalamus = Subnetwork(name="thalamus", model=JansenRit(), scheme=HeunDeterminist
 (hybrid-model-setup-guide)=
 ## Setup guide
 
-### 1. Pick one model per subnetwork
+### 1. One model per subnetwork
 
-Decide the mechanism each block must carry. Write down each model's `n`, `M` and slot count before writing projection code — the projections are shaped by those numbers.
+Decide the mechanism each block must carry. Write down each model's `n`, `M` and
+slot count before writing projection code — the projections are shaped by those
+numbers.
+
+This walk-through uses `JansenRit` (6 variables, 1 mode, 2 slots) for a cortical
+block and `ReducedSetFitzHughNagumo` (4 variables, 3 modes, 2 slots) for a
+thalamic block.
 
 ### 2. Attach the model to a subnetwork
+
+The blocks below are one script, run in order.
 
 ```python
 import numpy as np
 import scipy.sparse as sp
+
+from tvb.datatypes.connectivity import Connectivity
 from tvb.simulator.hybrid import Subnetwork, NetworkSet, InterProjection, Simulator
 from tvb.simulator.integrators import HeunDeterministic
 from tvb.simulator.models import JansenRit, ReducedSetFitzHughNagumo
-from tvb.simulator.monitors import TemporalAverage
+from tvb.simulator.monitors import AfferentCoupling, TemporalAverage
 
 dt = 0.1
+n_ctx, n_thal, n_modes = 38, 8, 3
+
+conn = Connectivity.from_file("connectivity_76.zip")
+conn.configure()
+assert conn.number_of_regions >= n_ctx + n_thal
+
 cortex = Subnetwork(name="cortex", model=JansenRit(),
-                    scheme=HeunDeterministic(dt=dt), nnodes=38).configure()
+                    scheme=HeunDeterministic(dt=dt), nnodes=n_ctx).configure()
 thalamus = Subnetwork(name="thalamus", model=ReducedSetFitzHughNagumo(),
-                      scheme=HeunDeterministic(dt=dt), nnodes=8).configure()
-
-# Slice the connectome strictly as (n_target, n_source) = (8, 38)
-w_thalamus_cortex = sp.csr_matrix(conn.weights[38:46, :38].astype(np.float32))
-l_thalamus_cortex = sp.csr_matrix(conn.tract_lengths[38:46, :38].astype(np.float32))
-
-proj = InterProjection(
-    source=cortex, target=thalamus,
-    source_cvar="y1",          # a coupling variable of the *source* model
-    target_cvar=0,             # slot 0 of the *target* coupling array
-    weights=w_thalamus_cortex,
-    lengths=l_thalamus_cortex,
-    cv=7.0, dt=dt, scale=0.1,
-)
-nets = NetworkSet(subnets=[cortex, thalamus], projections=[proj])
-sim = Simulator(nets=nets, simulation_length=500.0, monitors=[TemporalAverage(period=1.0)])
-sim.configure()
-((t, y),) = sim.run(initial_conditions=[np.zeros((6, 38, 1)), np.zeros((4, 8, 3))])
+                      scheme=HeunDeterministic(dt=dt), nnodes=n_thal).configure()
 ```
 
 Let `Subnetwork.configure()` own the operative `configure()` call: it runs the
@@ -264,28 +263,37 @@ model's `configure()` and also configures the integrator boundaries that
 depend on the model. Call `model.configure()` yourself only to inspect
 declarations.
 
-### 3. Verify what the model actually received
-
-Attach an `AfferentCoupling` monitor to the subnetwork. It records the summed
-coupling array — all slots, external plus intra plus stimuli — rather than the
-state, which is exactly what `dfun` sees.
+### 3. Set up projections between models
 
 ```python
-from tvb.simulator.monitors import AfferentCoupling
+# Slice the connectome strictly as (n_target, n_source) = (8, 38)
+w_thalamus_cortex = sp.csr_matrix(conn.weights[n_ctx:n_ctx + n_thal, :n_ctx].astype(np.float32))
+l_thalamus_cortex = sp.csr_matrix(conn.tract_lengths[n_ctx:n_ctx + n_thal, :n_ctx].astype(np.float32))
 
-thalamus.add_monitor(AfferentCoupling())
-thalamus.monitors[-1].configure(sim.simulation_length)
-sim.configure()
-sim.run(initial_conditions=[...])
-
-t, c = thalamus.monitors[-1].to_arrays()   # shape (T, n_slots, nnodes, M)
+proj = InterProjection(
+    source=cortex, target=thalamus,
+    source_cvar="y1",          # state index 1 of the *source* model
+    target_cvar=0,             # slot 0 of the *target* coupling array
+    weights=w_thalamus_cortex,
+    lengths=l_thalamus_cortex,
+    cv=7.0, dt=dt, scale=0.1,
+)
+nets = NetworkSet(subnets=[cortex, thalamus], projections=[proj])
 ```
 
-Check three things: the slot axis length equals `len(model.cvar)`; the slot you
-intended to drive is the one that is non-zero; and the magnitude is comparable
-to the terms the model's equations expect. Coupling input orders of magnitude
-larger than the local dynamics means the network is driving the model, not
-perturbing it.
+### 4. Configure and run
+
+```python
+# Attach monitors before configuring, so Simulator.configure() sees them
+thalamus.add_monitor(AfferentCoupling())
+sim = Simulator(nets=nets, simulation_length=500.0,
+                monitors=[TemporalAverage(period=1.0)])
+sim.configure()
+
+# One block per subnetwork, each shaped (nvar, nnodes, M)
+ic = [np.zeros((6, n_ctx, 1)), np.zeros((4, n_thal, n_modes))]
+((t, y),) = sim.run(initial_conditions=ic)
+```
 
 ---
 

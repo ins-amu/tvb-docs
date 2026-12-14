@@ -22,7 +22,7 @@
 #
 # **Setup:** use a compatible development checkout or native wheel containing
 # the C++ BW sweep API. Ordinary released PyPI packages may predate it.
-# From the root of this `tvbkh` checkout, for example (Python 3.12 or newer):
+# From the root of this `tvb-root` checkout, for example (Python 3.12 or newer):
 #
 # ```bash
 # python3.12 -m venv .venv

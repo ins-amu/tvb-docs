@@ -184,6 +184,6 @@ an independent run, create a new simulator.
 
 The [connectivity](bb-connectivity.md), [model](bb-model.md),
 [coupling](bb-coupling.md), [integrator](bb-integrators.md), and
-[monitor](bb-monitors.md) pages discuss each component in more detail. The
+[monitor](bb-monitors.ipynb) pages discuss each component in more detail. The
 [first-simulation tutorial](../tutorials/first-simulation.md) extends this
 example to a longer run with two monitors.

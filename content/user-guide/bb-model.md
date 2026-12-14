@@ -6,4 +6,313 @@ bibliography:
 
 # Model
 
-Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+The model is the local dynamics of one subnetwork: the equations solved at
+every node, every step. The `Subnetwork` decides *which* nodes and *which*
+integrator; the model decides how many {term}`state variables <State variable>` 
+it carries, how many {term}`modes <Mode>` and which variables are used for coupling.
+
+A {term}`mosaic simulation <Mosaic simulation>` has no single model: it has
+one per subnetwork, and they may differ. A `NetworkSet` can mix 1-mode and 3-mode
+models, and subnetworks can run at different time steps.
+
+This page covers what the model does in the simulation, what it declares,
+and how to pick, attach and verify one.
+
+---
+
+(mosaic-model-role)=
+## What the model does in the simulation
+
+Every node of a subnetwork carries the same set of
+{term}`state variables <State variable>` — potentials, firing rates, synaptic
+gates, whatever the model's equations describe. The model owns
+that state and does four things with it:
+
+- **Holds the state.** One value per variable per node, laid out as
+  `(nvar, nnodes, modes)`. Modes are parallel copies of the model per node —
+  `1` everywhere except `ReducedSetFitzHughNagumo` and
+  `ReducedSetHindmarshRose`, which use `3`.
+- **Computes the derivative.** `dfun` is the model's equations: given the
+  current state and everything arriving from the network, the rate of change
+  of each state variable. The integrator then advances the state.
+- **Declares the coupling variables.** `cvar` selects which state variables affect the rest of the network and which coupling slots its `dfun` reads.
+- **Reports the output.** `variables_of_interest` picks what `observe(nx)`
+  returns and monitors record.
+
+Each integration step the model's dfun is called once, as `dfun(x, c)`:
+
+- `x` is the current node state.
+- `c` is the coupling array, shape `(len(cvar), nnodes, modes)`. It represents
+  the state of the rest of the network, and its effect on this node.
+
+The derivative `dfun` returns is integrated by the subnetwork's scheme, then
+the state is clamped to `state_variable_boundaries` where the model declares
+them, and `observe(nx)` selects `variables_of_interest` for monitors.
+
+The simulator fills `c` through [Connectivity](bb-connectivity.md) and
+[projections](mosaic/mosaic-concepts.md). The rest of this section covers the
+model side: what reaches `dfun`, and what happens to its output.
+
+### The coupling array `dfun` receives
+
+The array `c`, in `dfun(x, c)`, has the shape `(len(cvar), nnodes, modes)`.
+Its first axis is coupling slots, not state-variable indices. 
+Slot `i` corresponds to `model.cvar[i]`: a model declaring `cvar = [0, 3]` has two slots,
+and slot `1` maps to state index `3`.
+
+Declaring a slot is not the same as reading it. `JansenRit` declares
+`cvar = [1, 2]`, giving it two slots — slot `0` for `y1`, slot `1` for `y2` —
+but its `dfun` reads only `c[0]`. A projection with `target_cvar=1` therefore
+writes into the `y2` slot and changes nothing. Use `target_cvar=0` (or
+`target_cvar="y1"`) to drive a `JansenRit` target. See
+[API contracts](mosaic/mosaic-contracts.md) for the resolution rules and the
+`source_cvar` / `target_cvar` asymmetry.
+
+### Coupling in terms of the model
+
+`cvar` declares the model's coupling capacity and the vocabulary of `cvar` names. It also declares the order of coupling, although that order is not enforced against `coupling_terms`. It is enforced for sizing, validation and naming, but it does not bind a slot to a particular equation in `dfun`. Each model's `coupling_terms` and `dfun` itself do that, related but unverified against `cvar`.
+
+### Stimuli enter through coupling slots
+
+A stimulus targets one of the model's `cvar` slots and arrives inside `c`, so the model's equations see it as coupling.
+
+### Modes
+
+One mode for every model except `ReducedSetFitzHughNagumo` and
+`ReducedSetHindmarshRose`, which have three. See those models for more details.
+
+### Local coupling is always zero
+
+`local_coupling` is effectively deprecated with this version of TVB. The `local_coupling` argument `dfun` receives is always `0.0`. 
+If you need local coupling, express it as an
+`IntraProjection` over the neighbourhood weights (for a surface simulation,
+the local connectivity matrix), with its own coupling function.
+
+Any model whose equations contain a local term — `JansenRit`'s `local_coupling * (y1 - y2)`,
+the `LarterBreakspear` and `Zerlaut` local drives — silently loses it inside a
+mosaic simulation.
+
+---
+
+(mosaic-model-class)=
+## What a model declares
+
+Everything the mosaic framework needs from a model is a class-level or
+configure-time declaration. `Subnetwork.model` accepts any
+`tvb.simulator.models` instance, and `Subnetwork.configure()` calls
+`model.configure()` before anything else.
+
+| Declaration | Used for |
+|---|---|
+| `state_variables`, `nvar` | State array shape `(nvar, nnodes, M)`; history layout |
+| `cvar` | Number of coupling slots; source variables that can be routed |
+| `number_of_modes` | Mode axis; `mode_map` shape; mode summation in monitors |
+| `stvar` | Nothing — ignored in mosaic (stimuli target `cvar` slots) |
+| `state_variable_range` | Initial conditions: each variable is drawn uniformly from its `[lo, hi]` |
+| `state_variable_boundaries` | Per-variable clamps the integrator applies after each step |
+| `non_integrated_variables`, `nintvar` | Boundary/clamp re-indexing; no built-in model uses it |
+| `variables_of_interest` | What `observe(x)` returns and monitors record |
+| `coupling_terms` | Nothing — documentation only; string resolution uses `cvar` |
+| `dfun(x, c)` | Local derivative; must broadcast over nodes and modes |
+| `observe(x)` | Selection of `variables_of_interest`, built during `configure()` |
+| `update_derived_parameters()` | Derived matrices and tables used by `dfun` |
+
+Additional notes:
+
+- **`state_variable_range` and `state_variable_boundaries` are different
+  things.** The range bounds *initial conditions only*. The boundaries are
+  clamps the integrator applies *after each step*, and only in models that
+  declare them: `ReducedWongWang*`, `Zerlaut*`, `MontbrioPazoRoxin`,
+  `KIonEx`, `CerebellarMF`, `CoombesByrne*`, `DecoBalancedExcInh`,
+  `DumontGutkin`, `Gast*`. Clamping is a post-hoc clip of the state, not a
+  constraint inside `dfun`.
+- **`variables_of_interest` has a per-model default, usually a subset.** The
+  model decides what monitors see. The base class default is empty. Set the list yourself when the default is not what you want to measure.
+- **`nvar` is a plain attribute each model sets by hand** `Hopfield` rewrites `_nvar` and `cvar` inside `configure()` when `dynamic=True` — read those attributes *after* configuring, never from the class.
+- **`coupling_terms` in `CerebellarMF`** names its slots
+  `["mossy", "parallel"]`, but string resolution looks at `cvar`, i.e.
+  `["GrC", "GoC"]`. Pass integer slots `0` and `1` for that model.
+
+### Initial conditions
+
+With no initial conditions supplied, `Subnetwork.initial_state` calls
+`model.initial(dt, history_shape, rng)`, which draws each state variable
+uniformly from its `state_variable_range` entry, independently for every node
+and mode. The draw always uses `numpy.random`, not the integrator's noise
+stream, so seed it for reproducible runs:
+
+```python
+import numpy as np
+
+np.random.seed(42)
+state = cortex.initial_state()    # shape (nvar, nnodes, modes)
+```
+
+To set exact starting values, pass `initial_conditions` to `sim.run()`; see
+[initial conditions](bb-simulator.md#initial-conditions) and the
+[mosaic tutorials](mosaic/mosaic-tutorials.md).
+
+### Built-in models
+
+Only the fields that matter for routing are shown. `n` is `nvar`, `M` is
+`number_of_modes`; the last column lists the state variables behind each slot.
+
+| Model | `n` | `M` | Slots (`cvar`) | Notes |
+|---|---|---|---|---|
+| `Linear` | 1 | 1 | 1 → `x` | Driver/source subnetwork |
+| `ReducedWongWang` | 1 | 1 | 1 → `S` | Sigmoid already inside `dfun` |
+| `ReducedWongWangExcInh` | 2 | 1 | 1 → `S_e` | One slot shared by both populations |
+| `Kuramoto` | 1 | 1 | 1 → `theta` | Pair with `Kuramoto`/`Difference` coupling |
+| `Generic2dOscillator` | 2 | 1 | 1 → `V` | Cheap stand-in dynamics |
+| `SupHopf` | 2 | 1 | 2 → `x`, `y` | |
+| `MontbrioPazoRoxin` | 2 | 1 | 2 → `r`, `V` | Used in the multirate examples |
+| `JansenRit` | 6 | 1 | 2 → `y1`, `y2` | `dfun` reads slot 0 only |
+| `ZetterbergJansen` | 12 | 1 | 1 → `v6` | |
+| `WilsonCowan` | 2 | 1 | 2 → `E`, `I` | |
+| `Epileptor` | 6 | 1 | 2 → `x1`, `x2` | `modification=True` unsupported on accelerated backends |
+| `Epileptor2D` | 2 | 1 | 1 → `x1` | As above |
+| `EpileptorRestingState` | 8 | 1 | 3 → `x1`, `x2`, `x_rs` | As above |
+| `LarterBreakspear` | 3 | 1 | 1 → `V` | Local term lost (see above) |
+| `Hopfield` | 2 | 1 | 1 → `x`; 2 when `dynamic=True` | Slot count depends on a parameter |
+| `KIonEx` | 5 | 1 | 1 → `x` | |
+| `CoombesByrne` | 4 | 1 | 4 → `r`, `V`, `g`, `q` | Four-slot target |
+| `CoombesByrne2D` | 2 | 1 | 2 → `r`, `V` | |
+| `GastSchmidtKnosche_SD` / `_SF` | 4 | 1 | 4 → `r`, `V`, `A`, `B` | |
+| `DumontGutkin` | 8 | 1 | 4 → `r_e`, `V_e`, `r_i`, `V_i` | |
+| `ZerlautAdaptationFirstOrder` | 5 | 1 | 1 → `E` | Second order: `n = 8`, same slot |
+| `ReducedSetFitzHughNagumo` | 4 | 3 | 2 → `xi`, `alpha` | Mode gain trap (`mode_map`) |
+| `ReducedSetHindmarshRose` | 6 | 3 | 2 → `xi`, `alpha` | As above |
+| `CerebellarMF` | 5 | 1 | 2 → `GrC`, `GoC` | Slots mean *mossy* / *parallel*; integer slots only |
+| `Dody` | 6 | 1 | 3 → `r`, `V`, `u` | Custom model |
+
+(mosaic-model-parameters)=
+### Parameters
+
+Parameters belong to the model instance, and each subnetwork holds its own
+instance.
+
+Parameter sweeps address models by subnetwork-qualified name, e.g.
+`cortex.mu`, through the unified sweep API described in
+[Backends and parameter sweeps](mosaic/mosaic-backends-and-sweeps.md).
+
+### One model instance per subnetwork
+
+A model instance is mutable state: `configure()` writes `stvar`,
+`state_variable_mask`, `nintvar` and rebuilds `observe`. Two subnetworks that
+share one instance share that state, and any later `configure()` overwrites
+it. Instantiate per subnetwork, exactly as you would for integrators:
+
+```python
+jansen_rit = JansenRit() # WRONG, sharing instance
+
+cortex = Subnetwork(name="cortex", model=jansen_rit, scheme=HeunDeterministic(dt=0.1), nnodes=38)
+thalamus = Subnetwork(name="thalamus", model=jansen_rit, scheme=HeunDeterministic(dt=0.1), nnodes=38)
+```
+
+```python
+# CORRECT, individual instance per Subnetwork
+
+cortex = Subnetwork(name="cortex", model=JansenRit(), scheme=HeunDeterministic(dt=0.1), nnodes=38)
+thalamus = Subnetwork(name="thalamus", model=JansenRit(), scheme=HeunDeterministic(dt=0.1), nnodes=38)
+```
+
+---
+
+(mosaic-model-setup-guide)=
+## Setup guide
+
+### 1. One model per subnetwork
+
+Decide the mechanism each block must carry. Write down each model's `n`, `M` and
+slot count before writing projection code — the projections are shaped by those
+numbers.
+
+This walk-through uses `JansenRit` (6 variables, 1 mode, 2 slots) for a cortical
+block and `ReducedSetFitzHughNagumo` (4 variables, 3 modes, 2 slots) for a
+thalamic block.
+
+### 2. Attach the model to a subnetwork
+
+The blocks below are one script, run in order.
+
+```python
+import numpy as np
+import scipy.sparse as sp
+
+from tvb.datatypes.connectivity import Connectivity
+from tvb.simulator.mosaic import Subnetwork, NetworkSet, InterProjection, Simulator
+from tvb.simulator.integrators import HeunDeterministic
+from tvb.simulator.models import JansenRit, ReducedSetFitzHughNagumo
+from tvb.simulator.monitors import AfferentCoupling, TemporalAverage
+
+dt = 0.1
+n_ctx, n_thal, n_modes = 38, 8, 3
+
+conn = Connectivity.from_file("connectivity_76.zip")
+conn.configure()
+assert conn.number_of_regions >= n_ctx + n_thal
+
+cortex = Subnetwork(name="cortex", model=JansenRit(),
+                    scheme=HeunDeterministic(dt=dt), nnodes=n_ctx).configure()
+thalamus = Subnetwork(name="thalamus", model=ReducedSetFitzHughNagumo(),
+                      scheme=HeunDeterministic(dt=dt), nnodes=n_thal).configure()
+```
+
+Let `Subnetwork.configure()` own the operative `configure()` call: it runs the
+model's `configure()` and also configures the integrator boundaries that
+depend on the model. Call `model.configure()` yourself only to inspect
+declarations.
+
+### 3. Set up projections between models
+
+```python
+# Slice the connectome strictly as (n_target, n_source) = (8, 38)
+w_thalamus_cortex = sp.csr_matrix(conn.weights[n_ctx:n_ctx + n_thal, :n_ctx].astype(np.float32))
+l_thalamus_cortex = sp.csr_matrix(conn.tract_lengths[n_ctx:n_ctx + n_thal, :n_ctx].astype(np.float32))
+
+proj = InterProjection(
+    source=cortex, target=thalamus,
+    source_cvar="y1",          # state index 1 of the *source* model
+    target_cvar=0,             # slot 0 of the *target* coupling array
+    weights=w_thalamus_cortex,
+    lengths=l_thalamus_cortex,
+    cv=7.0, dt=dt, scale=0.1,
+)
+nets = NetworkSet(subnets=[cortex, thalamus], projections=[proj])
+```
+
+### 4. Configure and run
+
+```python
+# Attach monitors before configuring, so Simulator.configure() sees them
+thalamus.add_monitor(AfferentCoupling())
+sim = Simulator(nets=nets, simulation_length=500.0,
+                monitors=[TemporalAverage(period=1.0)])
+sim.configure()
+
+# One block per subnetwork, each shaped (nvar, nnodes, M)
+ic = [np.zeros((6, n_ctx, 1)), np.zeros((4, n_thal, n_modes))]
+((t, y),) = sim.run(initial_conditions=ic)
+```
+
+---
+
+(mosaic-model-api-reference)=
+## API reference
+
+- [`tvb.simulator.models.base`](../reference/api/tvb.simulator.models.base.md) —
+  the `Model` base class consumed by `Subnetwork.model`.
+- [`tvb.simulator.models`](../reference/api/tvb.simulator.models.md) — the
+  built-in models.
+- [`tvb.simulator.mosaic`](../reference/api/tvb.simulator.mosaic.md) —
+  `Subnetwork`, `NetworkSet`, `IntraProjection`, `InterProjection`, and `Simulator`.
+
+---
+
+## Next steps
+
+- [Conceptual model](mosaic/mosaic-concepts.md) — ownership seams and multirate clocks.
+- [API contracts and common pitfalls](mosaic/mosaic-contracts.md) — matrix orientation, slot indexing.
+- [Hands-on tutorials](mosaic/mosaic-tutorials.md) — mixed-model, multi-slot and sweep scripts.
+- [Coupling functions](bb-coupling.md) — what happens to the value on each edge.
+- [Model zoo](../model-zoo/intro.md) — per-model background and equations.

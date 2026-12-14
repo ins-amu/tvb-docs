@@ -35,8 +35,7 @@ that state and does four things with it:
 - **Computes the derivative.** `dfun` is the model's equations: given the
   current state and everything arriving from the network, the rate of change
   of each state variable. The integrator then advances the state.
-- **Declares the coupling variables.** cvar selects which state variables affect the rest of the network,
-   and which coupling slots its dfun reads.
+- **Declares the coupling variables.** `cvar` selects which state variables affect the rest of the network and which coupling slots its `dfun` reads.
 - **Reports the output.** `variables_of_interest` picks what `observe(nx)`
   returns and monitors record.
 
@@ -44,15 +43,15 @@ Each integration step the model's dfun is called once, as `dfun(x, c)`:
 
 - `x` is the current node state.
 - `c` is the coupling array, shape `(len(cvar), nnodes, modes)`. It represents
-  the state of the rest of the network, and it's effects on the node.
+  the state of the rest of the network, and its effect on this node.
 
 The derivative `dfun` returns is integrated by the subnetwork's scheme, then
 the state is clamped to `state_variable_boundaries` where the model declares
 them, and `observe(nx)` selects `variables_of_interest` for monitors.
 
-`c` is filled by the simulator, through [Connectivity](bb-connectivity.md) and/or [Conceptual model](hybrid/hybrid-concepts.md) 
-for more details. The rest of this section covers the model side: what reaches `dfun`, and what
-happens to its output.
+The simulator fills `c` through [Connectivity](bb-connectivity.md) and
+[projections](hybrid/hybrid-concepts.md). The rest of this section covers the
+model side: what reaches `dfun`, and what happens to its output.
 
 ### The coupling array `dfun` receives
 
@@ -92,9 +91,6 @@ the local connectivity matrix), with its own coupling function.
 Any model whose equations contain a local term — `JansenRit`'s `local_coupling * (y1 - y2)`,
 the `LarterBreakspear` and `Zerlaut` local drives — silently loses it inside a
 hybrid simulation.
-
-TODO @maedoc how is this fixed?
-
 
 ---
 
@@ -188,33 +184,6 @@ Only the fields that matter for routing are shown. `n` is `nvar`, `M` is
 | `ReducedSetHindmarshRose` | 6 | 3 | 2 → `xi`, `alpha` | As above |
 | `CerebellarMF` | 5 | 1 | 2 → `GrC`, `GoC` | Slots mean *mossy* / *parallel*; integer slots only |
 | `Dody` | 6 | 1 | 3 → `r`, `V`, `u` | Custom hybrid-era model |
-
-### Choosing a model per subnetwork
-TODO maybe remove?
-- **Prefer the smallest model that carries the mechanism.** A `Linear` driver
-  subnetwork is often enough to test a projection topology before using a
-  second `JansenRit` block.
-- **Keep mode counts deliberate.** Mixing $M = 1$ and $M = 3$ is supported, but it changes the gain through `mode_map` unless compensated.
-
-### Backend support
-
-TODO move to backend file? reference from here?
-
-The pure-Python path accepts any Python model. Accelerated backends do not:
-
-- **Numba** (`backend="numba"`, `cpu-seq`, `cpu-prange`) — 29 built-in models,
-  Heun/Euler deterministic or stochastic, uniform `dt`; rejects
-  `modification=True` on `Epileptor*`, `dynamic=True` on `Hopfield`,
-  `shift_sigmoid=False` on `WilsonCowan`, non-`"combined"` `dfun_mode` on
-  `ReducedSet*`, and nonzero `local_coupling`.
-- **C++** (`CppHybridBackend`) — 13 core plus 25 built-in models, with a custom
-  symbolic fallback.
-- **CUDA** (`backend="cuda"`, `"auto"`) — uniform `dt` only, no `CerebellarMF`.
-
-A custom model needs `state_variable_dfuns` (or a custom Mako template, as
-`CerebellarMF` does) to run outside the Python path. See
-[Backends and parameter sweeps](hybrid/hybrid-backends-and-sweeps.md) for the
-full matrix.
 
 (hybrid-model-parameters)=
 ### Parameters

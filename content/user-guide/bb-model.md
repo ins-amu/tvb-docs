@@ -117,7 +117,7 @@ configure-time declaration. `Subnetwork.model` accepts any
 | `observe(x)` | Selection of `variables_of_interest`, built during `configure()` |
 | `update_derived_parameters()` | Derived matrices and tables used by `dfun` |
 
-Points worth knowing beyond the table:
+Additional notes:
 
 - **`state_variable_range` and `state_variable_boundaries` are different
   things.** The range bounds *initial conditions only*. The boundaries are
@@ -189,24 +189,7 @@ Only the fields that matter for routing are shown. `n` is `nvar`, `M` is
 ### Parameters
 
 Parameters belong to the model instance, and each subnetwork holds its own
-instance. Two rules:
-
-**No spatialisation pass.** Classic TVB reshapes region-sized parameter
-arrays to `(nnodes, 1)` inside `Simulator.configure()`. The hybrid simulator
-does not. Scalars broadcast fine; a per-node parameter must already have shape
-`(nnodes, 1)` to align with `(nvar, nnodes, M)`. A flat `(nnodes,)` array
-broadcasts along the wrong axis and produces silently wrong dynamics.
-
-TODO verify this behavior
-
-```python
-import numpy as np
-
-jr = JansenRit(mu=np.array([[0.0]] * 38))   # per-node, shape (38, 1)
-jr = JansenRit(mu=np.array([0.1]))          # single value, broadcasts
-```
-
-**Configure before use.** `model.configure()` fills derived parameters, but `Subnetwork.configure()` does it for you.
+instance.
 
 Parameter sweeps address models by subnetwork-qualified name, e.g.
 `cortex.mu`, through the unified sweep API described in

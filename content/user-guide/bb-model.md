@@ -79,17 +79,8 @@ A stimulus targets one of the model's `cvar` slots and arrives inside `c`, so th
 
 ### Modes
 
-`model.number_of_modes` is read per subnetwork. Three things follow:
-
-- **`mode_map` on inter-projections** defaults to an all-ones $(M_a, M_b)$
-  matrix, so a 1-mode source is replicated into all $M_b$ target modes.
-  `ReducedSet*` targets then sum incoming slots across modes, multiplying the
-  effective gain by $M_b$.
-- **Monitors sum over modes.** `NetworkSet.observe` calls
-  `model.observe(x).sum(axis=-1)`, so global monitors never show individual
-  modes. Attach a per-subnetwork `Recorder` to keep them.
-- **`dfun_mode`.** `ReducedSet*` models must keep the default
-  `dfun_mode = "combined"`; accelerated backends reject the alternatives.
+One mode for every model except `ReducedSetFitzHughNagumo` and
+`ReducedSetHindmarshRose`, which have three. See those models for more details.
 
 ### Local coupling is always zero
 

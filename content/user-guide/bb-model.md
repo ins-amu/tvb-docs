@@ -70,29 +70,8 @@ writes into the `y2` slot and changes nothing. Use `target_cvar=0` (or
 `source_cvar` / `target_cvar` asymmetry.
 
 ### Coupling in terms of the model
-TODO review
 
-A model's `cvar` sets both ends of a projection. The two ends are not
-symmetric.
-
-**As a source**, `cvar` lists the state variables the model can send. Name a
-source variable as a string and it must be in `cvar`, or the projection is
-rejected. An integer `source_cvar` skips that check and indexes the state
-directly.
-
-**As a target**, `cvar` sets how much the model can receive: exactly
-`len(cvar)` slots, and no projection can create more.
-
-The two ends need not match in size, so:
-
-- **The projection addresses fewer slots than the target has.** Only the
-  addressed slots receive input; the others stay at zero until another
-  projection or a stimulus writes into them.
-- **One source variable, several target slots.** The same value lands in every
-  slot listed. Supply as many source variables as slots to map them one to one.
-- **A coupling function expects more variables than the target has slots.**
-  `SigmoidalJansenRit` and dynamic `PreSigmoidal` both expect two and misbehave
-  with fewer. See [coupling functions](bb-coupling.md).
+`cvar` declares the model's coupling capacity and the vocabulary of `cvar` names. It also declares the order of coupling, although that order is not enforced against `coupling_terms`. It is enforced for sizing, validation and naming, but it does not bind a slot to a particular equation in `dfun`. Each model's `coupling_terms` and `dfun` itself do that, related but unverified against `cvar`.
 
 ### Stimuli enter through coupling slots
 

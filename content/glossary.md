@@ -66,7 +66,7 @@ Brain atlas
 
 :::{glossary}
 CEM
-: Acronym or Computational Electromagnetics. The branch of scientific computing dealing with the numerical solution of Maxwell's equations.
+: Acronym for Computational Electromagnetics. The branch of scientific computing dealing with the numerical solution of Maxwell's equations.
 
 Coloured noise
 : Temporally correlated noise; TVB generates exponentially correlated noise when `ntau` is positive.

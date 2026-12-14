@@ -465,6 +465,16 @@
     "title": "Neurophysiological investigation of the basis of the fMRI signal",
     "year": 2001
   },
+  "10.1038/80676": {
+    "authors": [
+      "Blake",
+      "Braun",
+      "Heeger",
+      "Polonsky"
+    ],
+    "title": "Neuronal activity in human primary visual cortex correlates with perception during binocular rivalry",
+    "year": 2000
+  },
   "10.1038/s41540-025-00543-9": {
     "authors": [
       "Casellato",
@@ -1153,6 +1163,16 @@
     ],
     "title": "Permittivity Coupling across Brain Regions Determines Seizure Recruitment in Partial Epilepsy",
     "year": 2014
+  },
+  "10.1523/JNEUROSCI.16-13-04207.1996": {
+    "authors": [
+      "Boynton",
+      "Engel",
+      "Glover",
+      "Heeger"
+    ],
+    "title": "Linear Systems Analysis of Functional Magnetic Resonance Imaging in Human V1",
+    "year": 1996
   },
   "10.1523/JNEUROSCI.3733-05.2006": {
     "authors": [

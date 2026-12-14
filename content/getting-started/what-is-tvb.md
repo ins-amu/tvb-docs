@@ -27,7 +27,7 @@ The main components of a TVB simulation are:
    region's input. See [Coupling](../user-guide/bb-coupling.md).
 4. **Monitors:** turn the simulated activity into the signals you analyse,
    such as raw time series, or BOLD, EEG and MEG signals.
-   See [Monitors](../user-guide/bb-monitors.md) and
+   See [Monitors](../user-guide/bb-monitors.ipynb) and
    [Understanding output](../user-guide/outward/states-observables.md).
 
 ## Ways to use TVB

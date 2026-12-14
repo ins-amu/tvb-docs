@@ -446,6 +446,15 @@
     "title": "The virtual aging brain: Causal inference supports interhemispheric dedifferentiation in healthy aging",
     "year": 2023
   },
+  "10.1016/j.yebeh.2009.12.023": {
+    "authors": [
+      "Kalitzin",
+      "Lopes da Silva",
+      "Velis"
+    ],
+    "title": "Stimulation-based anticipation and control of state transitions in the epileptic brain",
+    "year": 2010
+  },
   "10.1023/A:1008202821328": {
     "authors": [
       "Price",
@@ -453,6 +462,14 @@
     ],
     "title": "Differential Evolution – A Simple and Efficient Heuristic for global Optimization over Continuous Spaces",
     "year": 1997
+  },
+  "10.1023/A:1011204814320": {
+    "authors": [
+      "Brunel",
+      "Wang"
+    ],
+    "title": "Effects of Neuromodulation in a Cortical Network Model of Object Working Memory Dominated by Recurrent Inhibition",
+    "year": 2001
   },
   "10.1038/35084005": {
     "authors": [
@@ -508,6 +525,16 @@
     "title": "Symmetry breaking organizes the brain’s resting state manifold",
     "year": 2024
   },
+  "10.1046/j.1460-9568.2002.01985.x": {
+    "authors": [
+      "Bartolomei",
+      "Bellanger",
+      "Chauvel",
+      "Wendling"
+    ],
+    "title": "Epileptic fast activity can be explained by a model of impaired GABAergic dendritic inhibition",
+    "year": 2002
+  },
   "10.1063/1.166453": {
     "authors": [
       "Larter",
@@ -533,6 +560,15 @@
     ],
     "title": "Bayes Factors",
     "year": 1995
+  },
+  "10.1080/net.13.1.67.113": {
+    "authors": [
+      "Cadusch",
+      "Dafilis",
+      "Liley"
+    ],
+    "title": "A spatially continuous mean field theory of electrocortical activity",
+    "year": 2002
   },
   "10.1086/670067": {
     "authors": [
@@ -985,6 +1021,16 @@
     ],
     "title": "Dynamics and Bifurcation Structure of a Mean-Field Model of Adaptive Exponential Integrate-and-Fire Networks",
     "year": 2025
+  },
+  "10.1186/s13408-017-0050-8": {
+    "authors": [
+      "Bernard",
+      "Jirsa",
+      "Saggio",
+      "Spiegler"
+    ],
+    "title": "Fast–Slow Bursters in the Unfolding of a High Codimension Singularity and the Ultra-slow Transitions of Classes",
+    "year": 2017
   },
   "10.1214/20-BA1221": {
     "authors": [

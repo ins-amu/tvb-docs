@@ -125,6 +125,15 @@ parts:
           - file: content/demos/optimization/fit_multimodal_mosaic_bold_eeg.ipynb
           - file: content/demos/optimization/fit_sweep_warmstart_multistart.ipynb
           - file: content/demos/optimization/fit_model_jacobians_and_jax_bridge.ipynb
+          - file: content/demos/optimization/fit_hopf_fcd_sbi_vs_laplace.ipynb
+          - file: content/demos/optimization/fit_laplace_posterior_and_comparison.ipynb
+          - file: content/demos/optimization/fit_neural_ode_whole_brain.ipynb
+          - file: content/demos/optimization/fit_pathfinder_nuts_76_connectome.ipynb
+          - file: content/demos/optimization/fit_pathfinder_nuts_neural_field_patch.ipynb
+          - file: content/demos/optimization/fit_sbi_global_to_local_refinement.ipynb
+          - file: content/demos/optimization/sbi_jansen_rit_cde_comparison.ipynb
+          - file: content/demos/optimization/sbi_montbrio_evoked.ipynb
+          - file: content/demos/optimization/sbi_mosaic_whole_brain_bold.ipynb
       - title: Scripting Tutorials
         sections:
           - file: content/tutorials/region-simulation.ipynb

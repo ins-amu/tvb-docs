@@ -67,19 +67,20 @@ plt.rcParams.update(
     }
 )
 
-_BASE_DIR = (
-    pathlib.Path(__file__).resolve().parent
-    if "__file__" in globals()
-    else (
-        pathlib.Path("tvb_documentation/demos")
-        if pathlib.Path("tvb_documentation/demos/data/hcp_84_connectome.npz").exists()
-        else (
-            pathlib.Path("content/demos")
-            if pathlib.Path("content/demos/data/hcp_84_connectome.npz").exists()
-            else pathlib.Path(".")
-        )
-    )
-)
+def _find_repo_root():
+    """Find the tvb-docs repo root by walking up from CWD looking for myst.yml."""
+    if "__file__" in globals():
+        start = pathlib.Path(__file__).resolve().parent
+    else:
+        start = pathlib.Path.cwd()
+    for parent in [start, *start.parents]:
+        if (parent / "myst.yml").is_file() or (parent / ".git").is_dir():
+            return parent
+    return pathlib.Path.cwd()
+
+
+_REPO_ROOT = _find_repo_root()
+_BASE_DIR = _REPO_ROOT / "content" / "demos"
 _DATA_PATH = _BASE_DIR / "data" / "hcp_84_connectome.npz"
 _FIG_DIR = _BASE_DIR / "figures"
 _FIG_DIR.mkdir(parents=True, exist_ok=True)

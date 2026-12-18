@@ -73,7 +73,11 @@ _BASE_DIR = (
     else (
         pathlib.Path("tvb_documentation/demos")
         if pathlib.Path("tvb_documentation/demos/data/hcp_84_connectome.npz").exists()
-        else pathlib.Path(".")
+        else (
+            pathlib.Path("content/demos")
+            if pathlib.Path("content/demos/data/hcp_84_connectome.npz").exists()
+            else pathlib.Path(".")
+        )
     )
 )
 _DATA_PATH = _BASE_DIR / "data" / "hcp_84_connectome.npz"

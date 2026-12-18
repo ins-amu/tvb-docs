@@ -29,3 +29,4 @@ specparam
 sympy
 emcee
 scikit-learn
+h5py

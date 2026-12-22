@@ -288,5 +288,5 @@ nullcline into an up state. Adaptation then builds up until the up state
 disappears and activity falls back to the down state, and $W_e$ must decay
 over $\tau_{w,e}$ before another up state can be triggered.
 
-See the [bifurcation analysis](../../user-guide/sweep/bifurcation.md) page
+See the [bifurcation analysis](../../user-guide/sweep/bifurcation.ipynb) page
 for how to perform bifurcation analysis yourself.

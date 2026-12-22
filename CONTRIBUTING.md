@@ -108,6 +108,12 @@ it needs a definition, an alias, or an explicit link.
 `python3 make.py docs` runs the same check and adds the glossary search field. After a
 manual MyST HTML build, run `node tools/build_glossary.mjs` to do both.
 
+`python3 make.py docs` also fails if an internal link in the built pages points to a
+page or file that does not exist. A common cause is a relative page link such as
+`tvb-simulator-monitors/`, which resolves against the current page; use
+`/tvb-simulator-monitors/` instead. Links into JupyterLite (`/lite/`) and external
+links are not checked. To check a local build, run `node tools/check_links.mjs`.
+
 ## How to Contribute Content
 
 There are two primary ways to contribute:

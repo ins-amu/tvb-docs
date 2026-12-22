@@ -40,7 +40,7 @@ TASKS = {
     "dev": "Ensure setup and start live incremental dev server on http://localhost:8000 (default)",
     "apidoc": "Generate native MyST API reference pages for tvb",
     "contributors": "Generate git-blame page attribution and Contributors dashboard",
-    "docs": "Build MyST HTML docs with API reference, glossary check, and downloadable notebooks",
+    "docs": "Build MyST HTML docs with API reference, glossary and link checks, and downloadable notebooks",
     "lite": "Incrementally build JupyterLite into _build/lite (and sync to _build/html/lite)",
     "all": "Build complete unified static site (_build/html with MyST docs and JupyterLite)",
     "serve": "Serve unified site at http://localhost:8000 (live reload, or --static for _build/html)",
@@ -473,6 +473,7 @@ def fp_docs() -> str:
             "README.md",
             "tools/build_glossary.mjs",
             "tools/build_site_search.mjs",
+            "tools/check_links.mjs",
             "tools/stage_about_mascot.mjs",
             "tools/stage_lite_links.mjs",
             "tools/build_contributors.py",
@@ -940,6 +941,7 @@ def task_docs() -> None:
         ]
     )
     sync_tree("_build/notebooks", "_build/html/notebooks")
+    run(["node", "tools/check_links.mjs"])
     if (ROOT / LITE_DIR).is_dir():
         sync_tree(LITE_DIR, "_build/html/lite")
         copy(".nojekyll", "_build/html/.nojekyll")
@@ -948,7 +950,16 @@ def task_docs() -> None:
 
 def task_test() -> None:
     ensure_venv()
-    run(["node", "--test", "tests/test_site_search.mjs", "tests/test_about_mascot.mjs", "tests/test_lite_links.mjs"])
+    run(
+        [
+            "node",
+            "--test",
+            "tests/test_site_search.mjs",
+            "tests/test_about_mascot.mjs",
+            "tests/test_lite_links.mjs",
+            "tests/test_check_links.mjs",
+        ]
+    )
     run(
         ["uv", "run", "--with", "pytest", "pytest", "-q", "tests", tvbl_test_dir()],
         env=build_env({"PYTHONPATH": f".{os.pathsep}content/_code"}),

@@ -29,6 +29,43 @@ def _write_minimal_ipynb(path: Path) -> None:
     path.write_text(json.dumps(nb), encoding="utf-8")
 
 
+MYST_PAGE = """---
+kernelspec:
+  name: python3
+  display_name: Python 3
+  language: python
+---
+
+# Page
+
+:::{tip} Open in Lab
+Run it in the [Lab](/lite/lab/index.html).
+:::
+
+Recorded by {term}`monitors <Monitor>` with a {term}`Connectivity`.
+
+```python
+text = ":::{tip} stays"  # {term}`stays`
+```
+
+```{code-cell} ipython3
+label = ":::{note} code is not touched {term}`x`"
+print(label)
+```
+"""
+
+CODE_CELL = 'label = ":::{note} code is not touched {term}`x`"\nprint(label)'
+
+
+def _markdown_and_code(ipynb_path: Path) -> tuple[str, list[str]]:
+    nb = json.loads(ipynb_path.read_text(encoding="utf-8"))
+    markdown = "".join(
+        "".join(cell["source"]) for cell in nb["cells"] if cell["cell_type"] == "markdown"
+    )
+    code = ["".join(cell["source"]).strip() for cell in nb["cells"] if cell["cell_type"] == "code"]
+    return markdown, code
+
+
 class StageLiteTests(unittest.TestCase):
     def test_gui_and_reference_gui_are_excluded(self) -> None:
         self.assertTrue(stage_lite.is_excluded_content(("gui", "gui-getting-started.md")))
@@ -89,6 +126,55 @@ class StageLiteTests(unittest.TestCase):
             # GUI & Web UI Reference screenshots are completely excluded from Lite
             self.assertFalse((lite_dir / "gui").exists())
             self.assertFalse((lite_dir / "reference" / "gui").exists())
+
+
+    def test_myst_markdown_to_notebook_rewrites_admonitions_and_roles(self) -> None:
+        text = (
+            ":::{note}\n:class: dropdown\nPlain note.\n\nSecond line.\n:::\n"
+            "```{warning} Careful\nBody\n```\n"
+            "See {term}`Monitor`, {term}`monitors <Monitor>`, {attr}`~tvb.simulator.Simulator.dt`"
+            " and {math}`x^2`.\n"
+        )
+        self.assertEqual(
+            stage_lite.myst_markdown_to_notebook(text),
+            "> **Note**\n>\n> Plain note.\n>\n> Second line.\n"
+            "> **Warning: Careful**\n>\n> Body\n"
+            "See Monitor, monitors, `dt` and $x^2$.\n",
+        )
+
+    def test_myst_markdown_to_notebook_keeps_code_blocks_and_unknown_directives(self) -> None:
+        text = (
+            "```python\n:::{tip} not an admonition\n{term}`x`\n:::\n```\n"
+            ":::{iframe} https://example.org\n:width: 100%\n:::\n"
+            ":::{tip} never closed\n"
+        )
+        self.assertEqual(stage_lite.myst_markdown_to_notebook(text), text)
+
+    def _check_converted_page(self, convert) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            md_path = Path(tmp) / "page.md"
+            md_path.write_text(MYST_PAGE, encoding="utf-8")
+            ipynb_path = Path(tmp) / "page.ipynb"
+            convert(md_path, ipynb_path)
+            markdown, code = _markdown_and_code(ipynb_path)
+
+        self.assertNotIn(":::{tip} Open in Lab", markdown)
+        self.assertNotIn("{term}`monitors", markdown)
+        self.assertIn("> **Tip: Open in Lab**", markdown)
+        self.assertIn("> Run it in the [Lab](/lite/lab/index.html).", markdown)
+        self.assertIn("Recorded by monitors with a Connectivity.", markdown)
+        self.assertIn('```python\ntext = ":::{tip} stays"  # {term}`stays`\n```', markdown)
+        self.assertEqual(code, [CODE_CELL])
+
+    def test_fallback_converter_rewrites_myst_markdown(self) -> None:
+        self._check_converted_page(stage_lite.convert_with_fallback)
+
+    @unittest.skipIf(stage_lite._get_jupytext() is None, "jupytext is not installed")
+    def test_jupytext_converter_rewrites_myst_markdown(self) -> None:
+        jupytext_mod = stage_lite._get_jupytext()
+        self._check_converted_page(
+            lambda md, nb: stage_lite.convert_with_jupytext(md, nb, jupytext_mod)
+        )
 
 
 if __name__ == "__main__":

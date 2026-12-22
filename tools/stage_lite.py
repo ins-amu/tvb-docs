@@ -76,6 +76,106 @@ SITECUSTOMIZE_TEXT = (
 
 SCRIPT_MTIME_NS = Path(__file__).resolve().stat().st_mtime_ns
 
+ADMONITIONS = {
+    "admonition", "attention", "caution", "danger", "error", "hint",
+    "important", "note", "seealso", "tip", "warning",
+}
+
+ADMONITION_START = re.compile(r"^(:{3,}|`{3,})\{([a-z]+)\}[ \t]*(.*?)\s*$")
+CODE_FENCE = re.compile(r"^\s*(`{3,}|~{3,})")
+TEXT_ROLE = re.compile(r"\{(term|ref|doc|numref|abbr)\}`([^`]+)`")
+CODE_ROLE = re.compile(r"\{(attr|param|class|func|meth|mod|obj|data|const|exc|py:[a-z]+)\}`([^`]+)`")
+MATH_ROLE = re.compile(r"\{math\}`([^`]+)`")
+EXPLICIT_TARGET = re.compile(r"^(.*?)\s*<([^<>]+)>$")
+
+
+def _role_text(content: str) -> str:
+    match = EXPLICIT_TARGET.match(content)
+    if match:
+        return match.group(1) or match.group(2)
+    return content
+
+
+def _code_role_text(content: str) -> str:
+    text = _role_text(content)
+    if text.startswith("~"):
+        text = text[1:].rsplit(".", 1)[-1]
+    return f"`{text}`"
+
+
+def _convert_roles(line: str) -> str:
+    line = TEXT_ROLE.sub(lambda m: _role_text(m.group(2)), line)
+    line = CODE_ROLE.sub(lambda m: _code_role_text(m.group(2)), line)
+    return MATH_ROLE.sub(lambda m: f"${m.group(1)}$", line)
+
+
+def _admonition_lines(name: str, title: str, body: list[str]) -> list[str]:
+    if name == "admonition":
+        heading = title or "Note"
+    elif title:
+        heading = f"{name.capitalize()}: {title}"
+    else:
+        heading = name.capitalize()
+    while body and body[0].lstrip().startswith(":") and not body[0].lstrip().startswith("::"):
+        body = body[1:]
+    out = [f"> **{heading}**\n"]
+    inner = myst_markdown_to_notebook("".join(body)).splitlines()
+    if inner:
+        out.append(">\n")
+    out.extend((f"> {line}" if line.strip() else ">") + "\n" for line in inner)
+    return out
+
+
+def myst_markdown_to_notebook(text: str) -> str:
+    """Rewrite MyST-only markdown into plain Markdown that Jupyter can render.
+
+    Admonitions such as ``:::{tip}`` become blockquotes and roles such as
+    ``{term}`` become plain text. Fenced code blocks and directives that have
+    no Markdown equivalent are left untouched.
+    """
+    lines = text.splitlines(keepends=True)
+    out: list[str] = []
+    i = 0
+    fence = None
+    while i < len(lines):
+        line = lines[i]
+        stripped = line.strip()
+        if fence is not None:
+            out.append(line)
+            if stripped == fence:
+                fence = None
+            i += 1
+            continue
+        start = ADMONITION_START.match(stripped)
+        if start and start.group(2) in ADMONITIONS:
+            close = start.group(1)
+            end = i + 1
+            while end < len(lines) and lines[end].strip() != close:
+                end += 1
+            if end < len(lines):
+                out.extend(_admonition_lines(start.group(2), start.group(3), lines[i + 1:end]))
+                i = end + 1
+                continue
+        code = CODE_FENCE.match(line)
+        if code:
+            fence = code.group(1)
+            out.append(line)
+            i += 1
+            continue
+        out.append(_convert_roles(line))
+        i += 1
+    result = "".join(out)
+    if result.endswith("\n") and not text.endswith("\n"):
+        result = result[:-1]
+    return result
+
+
+def patch_markdown_cell(source: str | list[str]) -> str | list[str]:
+    """Apply myst_markdown_to_notebook to a markdown cell source."""
+    if isinstance(source, list):
+        return myst_markdown_to_notebook("".join(source)).splitlines(keepends=True)
+    return myst_markdown_to_notebook(source)
+
 
 def patch_code_cell(source: str | list[str]) -> str | list[str]:
     """Adapt sys.path search in code cells so tvbl/tvbl_docs work in Lite and MyST."""
@@ -109,6 +209,8 @@ def convert_with_jupytext(md_path: Path, ipynb_path: Path, jupytext_mod) -> None
     for cell in nb.cells:
         if cell.get("cell_type") == "code":
             cell["source"] = patch_code_cell(cell.get("source", ""))
+        elif cell.get("cell_type") == "markdown":
+            cell["source"] = patch_markdown_cell(cell.get("source", ""))
     jupytext_mod.write(nb, ipynb_path, fmt="notebook")
 
 
@@ -147,7 +249,7 @@ def convert_with_fallback(md_path: Path, ipynb_path: Path) -> None:
                 cells.append({
                     "cell_type": "markdown",
                     "metadata": {},
-                    "source": list(current_md),
+                    "source": patch_markdown_cell(list(current_md)),
                 })
             current_md.clear()
 
